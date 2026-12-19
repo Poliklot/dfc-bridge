@@ -1,9 +1,9 @@
 {
   "$schema": "./section-check-coverage.schema.json",
   "methodology": "Actoglyph",
-  "pluginVersion": "0.13.0",
+  "pluginVersion": "1.0.0",
   "catalogVersion": "0.5.1",
-  "verifiedAt": "2026-10-22",
+  "verifiedAt": "2026-12-19",
   "implementation": {
     "product": "Actoglyph Figma plugin",
     "feature": "Check selected section",

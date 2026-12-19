@@ -1,9 +1,9 @@
 {
   "$schema": "./page-check-coverage.schema.json",
   "methodology": "Actoglyph",
-  "pluginVersion": "0.13.0",
+  "pluginVersion": "1.0.0",
   "catalogVersion": "0.5.1",
-  "verifiedAt": "2026-10-22",
+  "verifiedAt": "2026-12-19",
   "counts": {
     "catalogRules": 107,
     "pageCheckRules": 42,
