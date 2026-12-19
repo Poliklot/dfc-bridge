@@ -44,6 +44,22 @@ test('the installed Figma handoff skill works with just its declared files', asy
   await cp('skills/actoglyph', clean, {recursive:true});
   const script = 'scripts/actoglyph.mjs';
   const guide = await readFile(resolve(clean,'SKILL.md'), 'utf8');
+  const manifest = JSON.parse(await readFile('dist/agent.json','utf8'));
+  const directory = JSON.parse(await readFile(resolve('dist',manifest.skillIndex),'utf8'));
+  assert.equal(directory.$schema,'https://schemas.agentskills.io/discovery/0.2.0/schema.json');
+  const [entry] = directory.skills;
+  assert.equal(entry.name, 'actoglyph');
+  assert.equal(entry.type, 'archive');
+  assert.ok(guide.includes('description: '+entry.description+'\n'));
+  assert.match(entry.url,/^actoglyph-[a-f0-9]{16}\.zip$/u);
+  const archive = resolve('dist/.well-known/agent-skills',entry.url);
+  assert.equal('sha256:'+createHash('sha256').update(await readFile(archive)).digest('hex'),entry.digest);
+  const members = execFileSync('unzip',['-Z1',archive],{encoding:'utf8'}).trim().split('\n');
+  assert.deepEqual(members,['SKILL.md','LICENSE',script]);
+  for (const file of members) {
+    const bytes = execFileSync('unzip',['-p',archive,file],{maxBuffer:2*1024*1024});
+    assert.deepEqual(bytes,await readFile(resolve(clean,file)));
+  }
   assert.match(guide, /^---\nname: actoglyph\ndescription: .*Figma.*handoff/u);
   assert.ok(guide.includes('node '+script+' demo auto | node '+script+' inspect hero'));
   assert.ok(!guide.includes('node bin/'));
@@ -54,7 +70,6 @@ test('the installed Figma handoff skill works with just its declared files', asy
     cwd:clean, input, encoding:'utf8', env:{}
   }));
   const help = run(['--help']);
-  const manifest = JSON.parse(await readFile('dist/agent.json','utf8'));
   for (const [key,value] of Object.entries(help)) assert.deepEqual(manifest[key], value);
   const [demo,inspect] = help.example;
   const bundle = JSON.stringify(run(demo));

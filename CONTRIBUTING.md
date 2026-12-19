@@ -47,7 +47,7 @@ npm audit
 
 ### Portable agent skill
 
-The GitHub skill includes its standalone CLI so a project can use it without cloning the methodology. Edit `bin/` and `validator/`, then run `node scripts/agent-build.mjs --sync-skill` after `npm run content:sync`. Commit the regenerated CLI and license with their sources. The normal build checks the published files against the skill without rewriting it.
+The GitHub skill includes its standalone CLI so a project can use it without cloning the methodology. Edit `bin/` and `validator/`, then run `node scripts/agent-build.mjs --sync-skill` after `npm run content:sync`. Commit the regenerated CLI and license with their sources. The site build uses Python 3 to package the skill under `dist/.well-known/agent-skills/`. The built-site tests verify the archive, digest and CLI against the installation files. For the domain-level catalog, copy the new archive and index together into `.well-known/agent-skills/` in Poliklot/poliklot.github.io. Preserve other projects when updating that index.
 
 ### Localized interface
 

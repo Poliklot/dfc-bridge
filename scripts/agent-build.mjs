@@ -40,7 +40,7 @@ for (const path of ['actoglyph.mjs','actoglyph-mcp.mjs','SKILL.md','examples/aut
 }
 await writeFile(resolve(dist,'agent.json'),JSON.stringify({
   name:'Actoglyph',formerly:'DFC Bridge', source:repository,
-  skill:'SKILL.md', cli:'actoglyph.mjs',
+  skill:'SKILL.md', skillIndex:'.well-known/agent-skills/index.json', cli:'actoglyph.mjs',
   mcp:{server:'actoglyph-mcp.mjs',transport:'stdio',command:'node',args:['actoglyph-mcp.mjs','<bundle.json>'],
     tools:['actoglyph_index','actoglyph_plan','actoglyph_inspect','actoglyph_draft'],readOnly:true},
   ...usage, files

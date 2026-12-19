@@ -18,6 +18,7 @@
     "dev": "astro dev",
     "prebuild": "npm run content:sync && node scripts/agent-build.mjs",
     "build": "astro build",
+    "postbuild": "python3 scripts/export-skill-directory.py",
     "check": "npm run test:content && npm run content:sync && npm run lint:contracts && npm run lint:association && npm run lint:handoff && npm run lint:ru && npm run lint:rules && npm run lint:locale && npm run lint:docs && npm run lint:coverage && npm run lint:links && npm run lint:tutorial && npm run content:check && astro check",
     "preview": "astro preview",
     "test": "npm run check && npm run build && npm run content:check && npm run lint:built && npm run build:legacy",
