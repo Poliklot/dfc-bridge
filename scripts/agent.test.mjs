@@ -309,3 +309,44 @@ test('SPEC-28 shared prerequisites, requirement strings and stale authorization 
   await assert.rejects(planForAgent(demo,undefined,plan),/stale-plan/);
   await assert.rejects(planForAgent(edited,undefined,{digest:plan.digest}),/stale-plan/);
 });
+
+test('SPEC-28 T01 T02 T03 T06 T07 localizes external and requirement blockers, preserves independent work',async()=>{
+  const edited=await revise(b=>{
+    b.context.externalDependencies=[{id:'support-kit',kind:'component',reference:'10:1',
+      status:'unverified',owner:'designer',reviewAt:'release'}];
+    const q=b.openQuestions[0];
+    q.scope=['support-kit'];
+    b.lifecycle.deviations.push({id:'extra',requirement:'REQ-CONTACT',scope:['hero'],reason:'review',
+      impact:'unknown',mitigation:'review',owner:'designer',status:'proposed'});
+    b.openQuestions.push({...q,id:'second',scope:['REQ-CONTACT']});
+  });
+  const result=await planForAgent(edited);
+  const unit=(plan,ref)=>plan.work.units.find(u=>u.ref===ref);
+  for (const [ref,via] of [['contact','support-kit'],['hero','REQ-CONTACT']]) {
+    assert.equal(unit(result,ref).eligibility,'blocked');
+    assert.ok(unit(result,ref).reasons.some(r=>r.via===via));
+  }
+  assert.equal(unit(result,'home').eligibility,'scoped-work');
+  assert.equal(result.status,'partial');
+  assert.equal(result.lifecycle,'draft');
+  const stale=await revise(b=>Object.assign(b.openQuestions[0],{status:'answered',decisionLink:'https://example.invalid/stale'}));
+  const next=await planForAgent(stale);
+  assert.equal(unit(next,'contact').eligibility,'needs-review');
+  assert.deepEqual(unit(next,'home'),unit(result,'home'));
+  const partial=await revise((b,s)=>{s.scope.completeness='partial';});
+  assert.equal(unit(await planForAgent(partial),'home').eligibility,'needs-review');
+});
+
+test('SPEC-28 T04 T05 T08 fallback has a gate, large cyclic scopes terminate with deterministic causes',async()=>{
+  await assert.rejects(revise(b=>Object.assign(b.openQuestions[0],{blocking:false,fallback:' '})),/fallback/);
+  const graph=await revise(b=>{
+    b.lifecycle.requirements=Array.from({length:400},(_,i)=>'r-'+i);
+    b.lifecycle.deviations=b.lifecycle.requirements.map((requirement,i)=>({id:'d-'+i,requirement,
+      scope:['r-'+((i+1)%400)],reason:'review',impact:'unknown',mitigation:'review',owner:'owner',status:'proposed'}));
+    b.openQuestions[0].scope=['r-0'];
+  });
+  const result=await planForAgent(graph);
+  assert.equal(result.work.units.filter(u=>u.eligibility==='blocked').length,400);
+  assert.deepEqual(await planForAgent(graph,undefined,result),result);
+  await assert.rejects(planForAgent(demo,undefined,result),/stale-plan/);
+});

@@ -17,7 +17,7 @@ function indexBundle({snapshot,contract}) {
     if (!byRef.has(ref)) byRef.set(ref,[]);
     byRef.get(ref).push(q);
   }
-  return {b,nodes,elements,questions,byRef};
+  return {b,nodes,elements,questions,byRef,unavailable:new Set(snapshot.coverage.unavailable.map(item=>item.nodeId))};
 }
 
 const explicit = tags=>['control','link','action','href'].some(k=>Object.hasOwn(tags,k));
@@ -147,9 +147,8 @@ function matchDecision(text,index,plan) {
 }
 
 // Build only directed, authored dependencies. Tree containment and matching
-// labels are not consumption. Keep one predecessor per unit and all original
-// edges so explanations remain bounded even in cycles and diamonds.
-function workGraph({b,nodes,elements,questions},report,plan) {
+// labels are not consumption. Bound edges and retain every incoming cause.
+function workGraph({b,nodes,elements,questions,unavailable},report,plan) {
   const edges=[],consumers=new Map(), units=new Map(),queue=[];
   const add = (ref,kind)=>{
     if (units.has(ref)) units.get(ref).ambiguous=true;
@@ -173,8 +172,13 @@ function workGraph({b,nodes,elements,questions},report,plan) {
   for (const id of elements.keys()) add(id,'identity');
   for (const c of b.structure.contexts) add(c.id,'context');
   for (const r of b.lifecycle.requirements) add(typeof r==='string'?r:r.id,'requirement');
+  const externalByNode=new Map();
   for (const d of b.context.externalDependencies || []) {
     add(d.id,'external');
+    if (nodes.has(d.reference)) {
+      if (!externalByNode.has(d.reference)) externalByNode.set(d.reference,[]);
+      externalByNode.get(d.reference).push(d.id);
+    }
     flag(d.id,{kind:'external',status:d.status});
   }
   for (const m of b.interaction?.stateMachines || []) {
@@ -183,24 +187,36 @@ function workGraph({b,nodes,elements,questions},report,plan) {
     else flag(m.id,{kind:'unscoped-machine'});
     for (const t of m.transitions) if (typeof t.event==='object') edge(t.event.source,m.id,'event-source');
   }
+  for (const entry of [...b.lifecycle.deviations,...(b.exceptions||[])]) {
+    if (entry.status==='rejected' || entry.status==='resolved') continue;
+    for (const ref of entry.scope) {
+      edge(entry.requirement,ref,'requirement-scope');
+      flag(ref,{kind:'deviation',id:entry.id,status:entry.status});
+    }
+  }
   const sourceOwners=new Map();
   for (const [ref,e] of elements) for (const {nodeId} of e.designInstance.sourceNodes) {
     if (!sourceOwners.has(nodeId)) sourceOwners.set(nodeId,new Set());
     sourceOwners.get(nodeId).add(ref);
   }
   for (const [ref,e] of elements) {
+    const sources=new Set();
+    if (e.template?.sourceComponentId) sources.add(e.template.sourceComponentId);
     for (const {contextId,nodeId} of e.designInstance.sourceNodes) {
+      sources.add(nodeId);
       edge(contextId,ref,'source-context');
       const n = nodes.get(nodeId);
-      if (n?.type==='INSTANCE') {
-        for (const owner of sourceOwners.get(n.mainComponentId)||[]) if (owner!==ref) edge(owner,ref,'main-component');
-      }
-      if (!n || (n.type==='INSTANCE' && !nodes.has(n.mainComponentId))) flag(ref,{kind:'unavailable-node',nodeId});
+      if (n?.type==='INSTANCE') sources.add(n.mainComponentId);
+    }
+    for (const nodeId of sources) {
+      for (const owner of sourceOwners.get(nodeId)||[]) if (owner!==ref) edge(owner,ref,'main-component');
+      for (const external of externalByNode.get(nodeId)||[]) edge(external,ref,'external-source');
+      if (!nodes.has(nodeId) || unavailable.has(nodeId)) flag(ref,{kind:'unavailable-node',nodeId});
     }
   }
   for (const unit of units.values()) {
     if (unit.ambiguous) flag(unit.ref,{kind:'ambiguous-namespace'});
-    if (report.status==='unverified' || report.unsupported.length) flag(unit.ref,{kind:'source-review'});
+    if (plan.scope.completeness!=='full' || report.status==='unverified' || report.unsupported.length) flag(unit.ref,{kind:'source-review'});
   }
   const matched=new Set(plan.answers.filter(a=>a.evidence==='matched').map(a=>a.id));
   for (const q of questions) {
