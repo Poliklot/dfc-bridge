@@ -72,6 +72,7 @@ export default defineConfig({
           items: [
             { slug: 'start/designer-quick-start' },
             { slug: 'start/visual-walkthrough' },
+            { slug: 'start/figma-handoff' },
             { slug: 'examples' },
             { slug: 'check' },
           ],

@@ -419,6 +419,25 @@
         "ru": "Зачем Actoglyph дизайнеру, frontend, backend и ИИ: одна история связывает каждый вопрос передачи с решением и его пользой.",
         "zh": "为什么设计师、前端、后端与 AI 需要 Actoglyph：一个交付故事说明疑问、决策与各方收益之间的关系。"
       }
+    },
+    {
+      "route": "start/figma-handoff",
+      "order": 29,
+      "source": {
+        "en": "docs/26-figma-handoff.md",
+        "ru": "docs/ru/26-figma-handoff.md",
+        "zh": "docs/zh/26-figma-handoff.md"
+      },
+      "sidebarLabel": {
+        "en": "Figma handoff for AI agents",
+        "ru": "Макет Figma для ИИ-агента",
+        "zh": "将 Figma 设计交给 AI 智能体"
+      },
+      "description": {
+        "en": "Give a coding agent Figma interactions, data and motion. Install the Actoglyph skill, compare retry states offline and find the missing button destination before coding.",
+        "ru": "Как передать ИИ-агенту действия, данные и анимацию из Figma. Установите навык Actoglyph, сравните два сценария повтора и найдите кнопку без назначения до начала разработки.",
+        "zh": "如何把 Figma 中的交互、数据和动效交给编程智能体。安装 Actoglyph 技能，在本地比较两种重试方式，找出尚未确认的按钮目标。"
+      }
     }
   ]
 }
