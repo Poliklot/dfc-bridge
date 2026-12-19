@@ -1,5 +1,7 @@
 # 为何用 Actoglyph
 
+设计：
+
 <figure class="bridge-lesson-figure bridge-lesson-screenshot">
 <img src="../../assets/tutorial/screenshots/figma-before-overview.png" width="1600" height="1488" alt="Figma 页面 01：两种宽度，根节点为 desktop 和 mobile-final-2" loading="eager" />
 <figcaption>交付对象不明。</figcaption>
