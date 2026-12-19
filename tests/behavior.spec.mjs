@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { inspectContractAssociation } from '../validator/contract-association.mjs';
+import { inspectContractAssociation, readHandoffBundle } from '../validator/contract-association.mjs';
 
 for (const locale of ['ru', 'en', 'zh']) {
   test(locale + ' demo matches its linked draft, cancels old requests and preserves open questions', async ({ page, request }) => {
@@ -10,9 +10,12 @@ for (const locale of ['ru', 'en', 'zh']) {
       const panel = page.locator('[data-policy="' + mode + '"]');
       await panel.locator('summary').click();
       const links = await panel.locator('a[download]').evaluateAll(nodes => nodes.map(n => n.href));
-      expect(links).toHaveLength(3);
-      const [snapshot, contract, association] = await Promise.all(links.map(async url => (await request.get(url)).text()));
+      expect(links).toHaveLength(4);
+      const [combined, snapshot, contract, association] = await Promise.all(links.map(async url => (await request.get(url)).text()));
       const report = await inspectContractAssociation(snapshot, contract, association);
+      const checked = await readHandoffBundle(combined);
+      expect(checked.bundle).toEqual({ snapshot: JSON.parse(snapshot), contract: JSON.parse(contract), association: JSON.parse(association) });
+      expect(checked.report).toEqual(report);
       expect(report.status).toBe('linked');
       expect(report.handoffReady).toBe(false);
       const { bridge } = JSON.parse(contract);

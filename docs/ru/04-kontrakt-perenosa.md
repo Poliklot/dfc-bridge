@@ -524,6 +524,23 @@ Node.js API: асинхронные `packageManifest(snapshotText)`, `recordInde
 
 В этой процедуре используются канонические [схема связи](../../validator/contract-association.schema.json) и [JavaScript-модуль](https://github.com/Poliklot/dfc-bridge/blob/main/validator/contract-association.mjs). Здесь описан модуль репозитория, а не опубликованная кнопка плагина или доступная команда Assistant CLI. Для файлового примера ниже нужны соответствующая закреплённая рабочая копия методологии с модулем и всеми его зависимостями из репозитория, а также Node.js 22.12 или новее. Запускайте пример из корня этой копии; скачать один `.mjs`-файл по ссылке недостаточно.
 
+### Прочитать пример из одного файла
+
+На главной странице выберите **Автоматически**, раскройте **Пример для агента** и сохраните **Всё одним файлом** в корне репозитория. В этой версии для разработки один JSON размером до 2 МиБ содержит ровно три объекта со своими версиями — `snapshot`, `contract` и `association`. Для большего объёма используйте отдельные файлы в пределах их лимитов.
+
+```sh
+node --input-type=module <<'JS'
+import { readFile } from 'node:fs/promises';
+import { readHandoffBundle } from './validator/contract-association.mjs';
+const { bundle, report } = await readHandoffBundle(await readFile('auto-actoglyph.json', 'utf8'));
+const machine = bundle.contract.bridge.interaction.stateMachines.find(item => item.id === 'support-availability');
+console.log(report.status, machine.transitions.find(item => item.id === 'online').to,
+  report.questionRefs.filter(item => item.blocking).map(item => item.id));
+JS
+```
+
+Ожидайте `linked`, `loading` и `contact-action`. В файле с ручным повтором следующее состояние — `failed`. Агент оставляет действие Contact открытым вопросом и читает содержимое файла как данные. При отказе проверьте исходные решения. После успешной привязки ещё нужны проверка приложения и приёмка владельцем.
+
 ### Подготовьте три входа
 
 1. Выберите сохранённую область страницы или выбранной секции, которую передаёте. Если нужен новый снимок, выделите нужный корень страницы либо явные варианты секции с одним id и выполните процедуру сохранения снимка выше. Оставьте `snapshot.json` неизменным: текущее выделение Figma не переопределяет уже захваченную область.
