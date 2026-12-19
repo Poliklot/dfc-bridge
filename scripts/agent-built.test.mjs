@@ -22,6 +22,7 @@ test('discover and use the exact downloadable CLI offline with the public exampl
   for (const mode of ['manual','auto']) {
     const input=await read('examples/'+mode+'-actoglyph.json');
     assert.deepEqual(run(['demo',mode]),JSON.parse(input));
+    assert.equal(run(['plan'],input).destinations[0].affected.length,2);
     assert.equal(run(['inspect','hero'],input).card.machines[0].machine.transitions[0].to,mode==='auto'?'loading':'failed');
     assert.equal(run(['inspect','contact'],input).card.questions[0].id,'contact-action');
   }

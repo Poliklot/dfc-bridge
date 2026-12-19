@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { createContractAssociation, MAX_CONTRACT_ASSOCIATION_BYTES as limit, readHandoffBundle } from '../validator/contract-association.mjs';
+import { planForAgent } from '../validator/agent-plan.mjs';
 import { inspectForAgent } from '../validator/behavior.mjs';
 import { supportPolicy } from '../src/support-policy.js';
 import snapshot from '../validator/examples/handoff.valid.json' with {type:'json'};
@@ -26,9 +27,12 @@ async function bind(input) {
 
 try {
   const [command, key, ...extra] = process.argv.slice(2);
-  if (extra.length || key === '' || (command === 'bind' && key !== undefined)) throw new Error('invalid-arguments');
+  if (extra.length || key === '' || (['bind','plan'].includes(command) && key !== undefined)) throw new Error('invalid-arguments');
   let result, status;
-  if (command === 'inspect') {
+  if (command === 'plan') {
+    result = await planForAgent(await stdin());
+    status = result.status;
+  } else if (command === 'inspect') {
     result = await inspectForAgent(await stdin(),key);
     status = result.status;
   } else if (command === 'bind' || command === 'demo') {
@@ -43,7 +47,7 @@ try {
     const {bundle,report} = await bind(source);
     result = bundle;
     status = report.status;
-  } else throw new Error('Usage: node bin/actoglyph.mjs demo manual|auto OR inspect [bridgeKey] < bundle.json OR bind < source.json');
+  } else throw new Error('Usage: node bin/actoglyph.mjs demo manual|auto OR inspect [bridgeKey] < bundle.json OR plan < bundle.json OR bind < source.json');
   const bytes = JSON.stringify(result)+'\n';
   if (Buffer.byteLength(bytes) > limit) throw new Error('output-limit');
   process.stdout.write(bytes);
