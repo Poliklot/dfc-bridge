@@ -5,32 +5,34 @@
 :root {
   --sl-font: 'Golos Text Variable', sans-serif;
   --sl-font-mono: 'IBM Plex Mono', monospace;
-  --sl-color-accent-low: #073653;
-  --sl-color-accent: #0d99ff;
-  --sl-color-accent-high: #b8e3ff;
-  --sl-color-text-accent: #0d99ff;
+  --sl-color-accent-low: #183d30;
+  --sl-color-accent: #c1fa62;
+  --sl-color-accent-high: #dcff9f;
+  --sl-color-text-accent: #c1fa62;
   --sl-content-width: 52rem;
   --sl-sidebar-width: 18.5rem;
-  --bridge-ink: #1e1e1e;
-  --bridge-blue: #0d99ff;
-  --bridge-blue-deep: #006fc4;
-  --bridge-paper: #fbfcfd;
-  --bridge-surface: #f2f6f8;
+  --bridge-ink: #102620;
+  --bridge-blue: #c1fa62;
+  --bridge-blue-deep: #00694f;
+  --bridge-paper: #fcfff8;
+  --bridge-surface: #eff6ed;
   --bridge-line: #dce4e9;
   --bridge-muted: #5c6874;
-  --bridge-sky: #eaf6ff;
+  --bridge-sky: #e5f6df;
   --bridge-error: #d83a3a;
   --bridge-warning: #b46a09;
   --bridge-success: #16845b;
   --bridge-container: 82rem;
   --bridge-gutter: clamp(1rem, 3vw, 2.5rem);
   --bridge-control-height: 3rem;
-  --bridge-focus: #0d99ff;
+  --bridge-focus: #c1fa62;
 }
 
 :root[data-theme='light'] {
+  --bridge-focus: #00694f;
+  --sl-color-accent: #00694f;
   --sl-color-bg: var(--bridge-paper);
-  --sl-color-bg-nav: rgb(251 252 253 / 92%);
+  --sl-color-bg-nav: rgb(252 255 248 / 92%);
   --sl-color-bg-sidebar: #f7f9fa;
   --sl-color-bg-inline-code: #edf2f5;
   --sl-color-text: #262a2d;
@@ -49,15 +51,15 @@
 }
 
 :root[data-theme='dark'] {
-  --bridge-blue-deep: #0d99ff;
-  --bridge-paper: #121517;
-  --bridge-surface: #191e21;
+  --bridge-blue-deep: #c1fa62;
+  --bridge-paper: #0e1915;
+  --bridge-surface: #16251f;
   --bridge-line: #30383d;
   --bridge-muted: #9aa7af;
-  --bridge-sky: #092c43;
-  --sl-color-bg: #121517;
-  --sl-color-bg-nav: rgb(18 21 23 / 92%);
-  --sl-color-bg-sidebar: #15191c;
+  --bridge-sky: #203d30;
+  --sl-color-bg: #0e1915;
+  --sl-color-bg-nav: rgb(14 25 21 / 92%);
+  --sl-color-bg-sidebar: #111f19;
   --sl-color-bg-inline-code: #20272b;
   --sl-color-text: #dce4e9;
   --sl-color-hairline: #30383d;
@@ -237,7 +239,7 @@ main:is(:has(.bridge-home), :has(.plugin-page), :has(.preflight), :has(.rules-ex
 }
 
 :root[data-theme='dark'] .bridge-eyebrow {
-  color: #64bdff;
+  color: #c1fa62;
 }
 
 .bridge-eyebrow::before {
@@ -260,6 +262,7 @@ main:is(:has(.bridge-home), :has(.plugin-page), :has(.preflight), :has(.rules-ex
   max-width: none;
   margin: 0;
   color: var(--sl-color-white);
+  text-wrap: balance;
   font-size: clamp(3.1rem, 4.2vw, 4.35rem);
   font-weight: 690;
   letter-spacing: -0.05em;
@@ -309,7 +312,7 @@ main:is(:has(.bridge-home), :has(.plugin-page), :has(.preflight), :has(.rules-ex
 }
 
 .bridge-button-primary:hover {
-  background: #42adfa;
+  background: #d7ff98;
   color: #061016;
 }
 
@@ -489,7 +492,7 @@ main:is(:has(.bridge-home), :has(.plugin-page), :has(.preflight), :has(.rules-ex
 
 .bridge-layer-glyph.is-frame,
 .bridge-layer-glyph.is-section {
-  color: #0d99ff;
+  color: #c1fa62;
   font-weight: 500;
 }
 
@@ -538,9 +541,9 @@ main:is(:has(.bridge-home), :has(.plugin-page), :has(.preflight), :has(.rules-ex
   width: 100%;
   min-width: 0;
   height: 1.35rem;
-  border: 1px solid #0d99ff;
+  border: 1px solid #c1fa62;
   border-radius: 0.18rem;
-  background: #1e1e1e;
+  background: #102620;
   padding: 0 0.2rem;
   color: #ffffff;
   font: inherit;
@@ -557,7 +560,7 @@ main:is(:has(.bridge-home), :has(.plugin-page), :has(.preflight), :has(.rules-ex
   overflow: hidden;
   border: 0;
   background: transparent;
-  color: #5cc3ff;
+  color: #c1fa62;
   font-family: var(--sl-font-mono);
   font-size: 0.59rem;
   text-overflow: ellipsis;
@@ -610,7 +613,7 @@ main:is(:has(.bridge-home), :has(.plugin-page), :has(.preflight), :has(.rules-ex
 .bridge-layer-name:focus-visible,
 .bridge-layer-handle:focus-visible,
 .bridge-layer-footer button:focus-visible {
-  outline: 2px solid #0d99ff;
+  outline: 2px solid var(--bridge-focus);
   outline-offset: 1px;
 }
 
@@ -626,8 +629,8 @@ main:is(:has(.bridge-home), :has(.plugin-page), :has(.preflight), :has(.rules-ex
   left: calc(0.65rem + var(--layer-depth) * 0.9rem);
   height: 2px;
   border-radius: 999px;
-  background: #0d99ff;
-  box-shadow: -0.2rem 0 0 -0.02rem #0d99ff;
+  background: #c1fa62;
+  box-shadow: -0.2rem 0 0 -0.02rem #c1fa62;
   content: '';
 }
 
@@ -648,7 +651,7 @@ main:is(:has(.bridge-home), :has(.plugin-page), :has(.preflight), :has(.rules-ex
   gap: 0.35rem;
   min-height: 1.85rem;
   overflow: hidden;
-  border: 1px solid #0d99ff;
+  border: 1px solid #c1fa62;
   border-radius: 0.35rem;
   background: #383838;
   box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 35%);
@@ -703,7 +706,7 @@ main:is(:has(.bridge-home), :has(.plugin-page), :has(.preflight), :has(.rules-ex
   border-radius: 0.25rem;
   background: transparent;
   padding: 0.25rem 0.35rem;
-  color: #7fc8ff;
+  color: #c1fa62;
   font-size: 0.62rem;
   cursor: pointer;
 }
@@ -990,7 +993,7 @@ main:is(:has(.bridge-home), :has(.plugin-page), :has(.preflight), :has(.rules-ex
 }
 
 :root[data-theme='dark'] .bridge-principles h3 > small em {
-  color: #64bdff;
+  color: #c1fa62;
 }
 
 .bridge-principles p {
@@ -2137,7 +2140,7 @@ main:is(:has(.bridge-home), :has(.plugin-page), :has(.preflight), :has(.rules-ex
   border-radius: 0.35rem;
   background: #172b39;
   padding: 0.45rem 0.55rem;
-  color: #74c8ff;
+  color: #c1fa62;
   font-family: var(--sl-font-mono);
   font-size: 0.55rem;
   text-overflow: ellipsis;

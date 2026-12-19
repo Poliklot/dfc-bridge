@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Actoglyph</title>
+  <rect width="128" height="128" rx="30" fill="#102620"/>
+  <path fill="#FCFFF8" d="M14 103 51 24Q52 21 56 21H72Q76 21 77 24L114 103H89L64 47 39 103Z"/>
+  <path fill="#C1FA62" d="M55 82Q55 78 59 80L77 91Q80 93 77 95L59 106Q55 108 55 104Z"/>
+</svg>

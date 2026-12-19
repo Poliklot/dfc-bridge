@@ -1,6 +1,6 @@
 # State machines and reactions
 
-A form can look complete yet leave the team guessing what happens after Submit: does it wait, reject invalid input, preserve values after failure, or allow a second request? A clickable prototype usually shows just one of these paths. A DFC Bridge reaction contract describes all relevant paths, including feedback, focus, history, and recovery.
+A form can look complete yet leave the team guessing what happens after Submit: does it wait, reject invalid input, preserve values after failure, or allow a second request? A clickable prototype usually shows just one of these paths. A Actoglyph reaction contract describes all relevant paths, including feedback, focus, history, and recovery.
 
 ## Reaction, state, and view
 
@@ -22,7 +22,7 @@ lead-form [state=lead-form-idle]
 success [state=lead-form-success]
 ```
 
-Prototype connections may supply additional evidence. Do not add a tag for every event, guard, timeout, focus destination, announcement, and HTTP status. Put those relationships in structured DFC Bridge metadata keyed by stable identities.
+Prototype connections may supply additional evidence. Do not add a tag for every event, guard, timeout, focus destination, announcement, and HTTP status. Put those relationships in structured Actoglyph metadata keyed by stable identities.
 
 ## Canonical reaction record
 

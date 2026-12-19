@@ -1,0 +1,144 @@
+---
+import { supportPolicy } from '../support-policy.js';
+interface Props { locale: 'ru' | 'en' | 'zh' }
+const { locale } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/u, '') + '/examples/';
+const copy = {
+  ru: {
+    title: 'Связь вернулась. Что дальше?', subtitle: 'Один макет, два сценария повтора',
+    manual: 'Вручную', auto: 'Автоматически', start: 'Восстановить связь', retry: 'Повторить запрос', reset: 'Ещё раз',
+    support: 'Доступность поддержки', failed: 'Сеть пропала. Запрос не прошёл.', waiting: 'Связь есть. Ждём нажатия.', loading: 'Запрашиваем расписание…', available: 'Поддержка на связи',
+    calls: 'Повторных запросов', download: 'Пример для агента', files: ['Снимок', 'Контракт', 'Связь'],
+    note: 'Синтетические данные. Передайте три файла агенту. Попросите объяснить повтор и найти открытый вопрос о кнопке Contact.',
+  },
+  en: {
+    title: 'Back online. What happens next?', subtitle: 'One design, two retry policies',
+    manual: 'Manual', auto: 'Automatic', start: 'Restore connection', retry: 'Retry request', reset: 'Try again',
+    support: 'Support availability', failed: 'Offline. The request failed.', waiting: 'Online. Waiting for a click.', loading: 'Checking support hours…', available: 'Support is online',
+    calls: 'Retry requests', download: 'Example for an agent', files: ['Snapshot', 'Contract', 'Association'],
+    note: 'Synthetic data. Give all three files to an agent. Ask it to explain the retry and find the open question about the Contact button.',
+  },
+  zh: {
+    title: '网络已恢复。下一步呢？', subtitle: '相同的设计，两种重试策略',
+    manual: '手动', auto: '自动', start: '恢复网络', retry: '重试请求', reset: '重新开始',
+    support: '客服状态', failed: '网络断开，请求失败。', waiting: '网络已恢复，等待点击。', loading: '正在查询服务时间…', available: '客服在线',
+    calls: '重试请求数', download: '智能体示例', files: ['快照', '契约', '关联'],
+    note: '模拟数据。将三个文件交给智能体，请它解释重试逻辑，并找出 Contact 按钮尚未解决的问题。',
+  },
+}[locale];
+const modes = ['manual', 'auto'] as const;
+---
+<section class="demo" aria-labelledby="retry-heading" data-support-demo data-copy={JSON.stringify(copy)}>
+  <small>{copy.subtitle}</small>
+  <h2 id="retry-heading">{copy.title}</h2>
+  <div class="modes" role="group" aria-labelledby="retry-heading">
+    {modes.map(mode => <button type="button" aria-pressed={mode === 'manual' ? 'true' : 'false'} data-mode={mode}>{copy[mode]}</button>)}
+  </div>
+  <div class="simulation">
+    <strong>{copy.support}</strong>
+    <div role="status" aria-atomic="true">
+      <p data-result>{copy.failed}</p>
+      <span>{copy.calls} · <b data-count>0</b></span>
+    </div>
+    <button type="button" data-trigger>{copy.start}</button>
+  </div>
+  {modes.map(mode => (
+    <div data-policy={mode} hidden={mode !== 'manual'}>
+      <code>connection-restored → {supportPolicy(mode).interaction.stateMachines[0].transitions[0].to}</code>
+      <details>
+        <summary>{copy.download} · JSON</summary>
+        <p>{copy.note}</p>
+        <div class="downloads">{['handoff', mode + '-contract', mode + '-association'].map((file, i) =>
+          <a download href={base + file + '.json'}>{copy.files[i]}</a>)}</div>
+      </details>
+    </div>
+  ))}
+</section>
+
+<script>
+  import { supportPolicy } from '../support-policy.js';
+  for (const demo of document.querySelectorAll<HTMLElement>('[data-support-demo]')) {
+    const copy = JSON.parse(demo.dataset.copy!);
+    const buttons = demo.querySelectorAll<HTMLButtonElement>('[data-mode]');
+    const trigger = demo.querySelector<HTMLButtonElement>('[data-trigger]')!;
+    const result = demo.querySelector<HTMLElement>('[data-result]')!;
+    const count = demo.querySelector<HTMLElement>('[data-count]')!;
+    let mode = 'manual';
+    let state = 'failed';
+    let online = false;
+    let timer: number | undefined;
+    function reset() {
+      window.clearTimeout(timer);
+      state = 'failed';
+      online = false;
+      result.textContent = copy.failed;
+      count.textContent = '0';
+      trigger.textContent = copy.start;
+      trigger.removeAttribute('aria-disabled');
+      demo.dataset.state = state;
+    }
+    function send(event: string) {
+      const transitions = supportPolicy(mode).interaction.stateMachines[0].transitions;
+      const next = transitions.find(t => t.from === state && t.event === event);
+      if (!next) return;
+      state = next.to;
+      demo.dataset.state = state;
+      result.textContent = state === 'failed' ? copy.waiting : copy[state];
+      trigger.textContent = state === 'failed' ? copy.retry : copy.reset;
+      if (state === 'loading') {
+        count.textContent = '1';
+        trigger.setAttribute('aria-disabled', 'true');
+        timer = window.setTimeout(() => send('support-open'), 1100);
+      } else trigger.removeAttribute('aria-disabled');
+    }
+    trigger.addEventListener('click', () => {
+      if (state === 'available') return reset();
+      if (state !== 'failed') return;
+      send(online ? 'manual-retry' : 'connection-restored');
+      online = true;
+    });
+    for (const button of buttons) button.addEventListener('click', () => {
+      if (mode === button.dataset.mode) return;
+      mode = button.dataset.mode!;
+      for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+      for (const panel of demo.querySelectorAll<HTMLElement>('[data-policy]')) panel.hidden = panel.dataset.policy !== mode;
+      reset();
+    });
+  }
+</script>
+
+<style>
+  .demo {
+    color: #fcfff8;
+    background: #102620;
+    border-radius: 1.5rem;
+    padding: clamp(1.1rem, 2.4vw, 2rem);
+    box-shadow: inset 0 0 0 1px #365549;
+    min-width: 0;
+    --bridge-focus: #c1fa62;
+  }
+  .demo small, .demo code, .demo a { color: #c1fa62; }
+  .demo small { font-size: .85rem; }
+  .demo h2 { margin: .4rem 0 1.25rem; font-size: clamp(1.45rem, 2.15vw, 2rem); line-height: 1.08; color: inherit; letter-spacing: -.035em; }
+  .modes, .downloads { display: flex; gap: .4rem; flex-wrap: wrap; }
+  .demo button, .demo summary { font: inherit; cursor: pointer; color: inherit; font-size: .92rem; }
+  .demo button { border: 1px solid #72897e; border-radius: .65rem; padding: .65rem .85rem; background: transparent; font-weight: 580; }
+  .modes button { flex: 1 1 auto; }
+  .demo button:hover { border-color: #c1fa62; }
+  .demo button[aria-pressed="true"] { background: #c1fa62; color: #102620; border-color: transparent; }
+  .demo :is(button, summary, a):focus-visible { outline: 3px solid #c1fa62; outline-offset: 3px; }
+  .simulation { background: #1c3a30; border-radius: 1rem; padding: 1.15rem; margin: 1rem 0 .75rem; }
+  .simulation p { color: #e2eee7; margin: .3rem 0; font-size: .94rem; }
+  .simulation span { color: #bfd0c9; font-size: .82rem; }
+  .simulation button { display: block; margin-top: .9rem; color: #102620; background: #fcfff8; width: 100%; }
+  .simulation button[aria-disabled] { opacity: .65; cursor: wait; }
+  .demo code { border: 0; background: transparent; font-size: .84rem; padding: 0; overflow-wrap: anywhere; }
+  .demo summary { padding-top: .75rem; }
+  .demo details p { margin: .6rem 0; color: #e2eee7; font-size: .92rem; }
+  .downloads { gap: .9rem; }
+  .downloads a { text-decoration: underline; font-size: .9rem; padding: .3rem 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .demo[data-state="loading"] [data-result]::before { content: ''; display: inline-block; vertical-align: middle; margin-right: .4rem; width: .9em; height: .9em; border: 2px solid #c1fa62; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  }
+</style>

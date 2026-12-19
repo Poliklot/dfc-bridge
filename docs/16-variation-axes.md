@@ -1,6 +1,6 @@
 # Variation axes
 
-Two frames can differ because the screen is narrower, the language changed, or the data has not loaded. Identify the reason before comparing them. DFC Bridge calls each independent reason an **axis**; width must not silently explain a change in content or behavior.
+Two frames can differ because the screen is narrower, the language changed, or the data has not loaded. Identify the reason before comparing them. Actoglyph calls each independent reason an **axis**; width must not silently explain a change in content or behavior.
 
 
 <figure class="bridge-lesson-figure bridge-lesson-diagram">

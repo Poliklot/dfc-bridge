@@ -1,4 +1,4 @@
-# DFC Bridge examples
+# Actoglyph examples
 
 Use these short recipes when a design question is concrete. Each example has one problem, one correction, and one reason. Choose the example that matches your current problem; you do not need to read them in order.
 

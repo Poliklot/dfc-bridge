@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://poliklot.github.io/bridge-design-methodology/schema/handoff.schema.json",
-  "title": "DFC Bridge read-only developer snapshot",
+  "title": "Actoglyph read-only developer snapshot",
   "type": "object",
   "additionalProperties": false,
   "required": [

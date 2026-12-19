@@ -1,14 +1,14 @@
 # Status and roadmap
 
-**Updated 13 October 2026.** DFC Bridge is a public, MIT-licensed methodology and open-source documentation/validator repository. The DFC Bridge Assistant plugin is publicly installable from Figma Community, but its implementation repository is private. Public installation does not imply public plugin source, issues, or release history.
+**Updated 13 October 2026.** Actoglyph is a public, MIT-licensed methodology and open-source documentation/validator repository. The Actoglyph Assistant plugin is publicly installable from Figma Community, but its implementation repository is private. Public installation does not imply public plugin source, issues, or release history.
 
 ## Current releases
 
 | Product | Version | Status |
 | --- | --- | --- |
-| DFC Bridge methodology and site | **0.11.7** | Simpler trilingual introduction, clearer task sequences and validation boundaries, corrected translations, and seven native-video scenarios with zoomable media. Contract/schema, tag grammar, rule IDs, and checker coverage remain compatible. |
-| DFC Bridge rule catalog | **107 rules** | Explicit automatic, heuristic, and manual coverage across methodology surfaces. |
-| DFC Bridge Assistant for Figma coverage snapshot | **Verified coverage** | Verified implementation contract for blocking source-structure checks, Section-organized page roots, page checking, and separately scoped **Check selected section**. Figma Community remains authoritative for the currently published installable build; implementation remains private. |
+| Actoglyph methodology and site | **0.11.7** | Simpler trilingual introduction, clearer task sequences and validation boundaries, corrected translations, and seven native-video scenarios with zoomable media. Contract/schema, tag grammar, rule IDs, and checker coverage remain compatible. |
+| Actoglyph rule catalog | **107 rules** | Explicit automatic, heuristic, and manual coverage across methodology surfaces. |
+| Actoglyph Assistant for Figma coverage snapshot | **Verified coverage** | Verified implementation contract for blocking source-structure checks, Section-organized page roots, page checking, and separately scoped **Check selected section**. Figma Community remains authoritative for the currently published installable build; implementation remains private. |
 
 The methodology remains pre-1.0. Pin versions: the structured payload, schema, rules, and wording may change with documented methodology releases.
 
@@ -41,7 +41,7 @@ Structured metadata supplements Figma/source metadata and short tags. It is not 
 
 ### Publicly installable Figma helper
 
-[Install DFC Bridge Assistant from Figma Community](https://www.figma.com/community/plugin/1654485530503673254). The public coverage snapshot supports direct and native-Section-organized page roots plus a separate selected-section source check without a separate DFC Bridge account. Community publication is a separate manual step, so use that page to confirm which installable build is currently available.
+[Install Actoglyph Assistant from Figma Community](https://www.figma.com/community/plugin/1654485530503673254). The public coverage snapshot supports direct and native-Section-organized page roots plus a separate selected-section source check without a separate Actoglyph account. Community publication is a separate manual step, so use that page to confirm which installable build is currently available.
 
 The plugin's implementation/source repository, private issues, and internal release records are not public methodology resources. Use the public installation page for availability; use this repository for the public contract, rules, examples, and roadmap.
 
@@ -71,7 +71,7 @@ The 0.9 structured contract is usable and versioned but not frozen. Before 1.0, 
 
 ### No universal adapter
 
-DFC Bridge defines target-independent intent and capability profiles. It does not yet ship one adapter that can generate production-quality output for every web, native, no-code, editor, and design-system target.
+Actoglyph defines target-independent intent and capability profiles. It does not yet ship one adapter that can generate production-quality output for every web, native, no-code, editor, and design-system target.
 
 ### Source-tool checks are intentionally scoped
 

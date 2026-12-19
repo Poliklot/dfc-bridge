@@ -12,9 +12,9 @@ Manual review is a method of checking, not a severity: its result may reveal a b
 
 ## 1. Identity nightmares
 
-| Case | Why it is dangerous | DFC Bridge response | Auto-check |
+| Case | Why it is dangerous | Actoglyph response | Auto-check |
 | --- | --- | --- | --- |
-| Same logical element has different identities on breakpoints | The adapter creates duplicates instead of one responsive element. | Keep one stable identity: a layer name or required DFC Bridge tag. | Compare breakpoint groups. |
+| Same logical element has different identities on breakpoints | The adapter creates duplicates instead of one responsive element. | Keep one stable identity: a layer name or required Actoglyph tag. | Compare breakpoint groups. |
 | Same identity points to different element types | A button becomes text, an image becomes a card, etc. | Same identity must preserve logical type unless modeled as a different entity. | Compare type by key. |
 | Repeated cards reuse one identity | The adapter cannot distinguish instances. | Use stable authored names such as `product-card-oak-chair`; `[item=product]` may repeat. Runtime records use a product key, never list position. | Detect duplicate authored identities. |
 | Component instance overrides hide changed content | Source component says one thing, override says another. | Treat resolved instance content as source of truth and report overrides. | Extract component metadata. |
@@ -22,7 +22,7 @@ Manual review is a method of checking, not a severity: its result may reveal a b
 
 ## 2. Responsive nightmares
 
-| Case | Why it is dangerous | DFC Bridge response | Auto-check |
+| Case | Why it is dangerous | Actoglyph response | Auto-check |
 | --- | --- | --- | --- |
 | Mobile copy changes product meaning | Users see different promises on different devices. | Responsive breakpoints must preserve exact content; model locale/experiment/product variants separately. | Text diff by identity. |
 | Element count changes between breakpoints | The adapter cannot know whether an item is deleted, hidden, duplicated, or variant-specific. | Preserve the same logical cardinality, or model the difference as a collection rule, state, variant, or structural exception. | Identity cardinality diff. |
@@ -37,10 +37,10 @@ Manual review is a method of checking, not a severity: its result may reveal a b
 
 ## 3. Structure and geometry nightmares
 
-| Case | Why it is dangerous | DFC Bridge response | Auto-check |
+| Case | Why it is dangerous | Actoglyph response | Auto-check |
 | --- | --- | --- | --- |
 | Page or section root has Auto Layout disabled | Its content flow is only a snapshot of coordinates. | Enable native Auto Layout unconditionally, even with zero or one child. | `layout.page-root-missing-auto-layout` / `layout.section-missing-auto-layout`. |
-| DFC Bridge page root carries `[asset]` | The entire live page is hidden behind an opaque-export claim. | Remove `[asset]`; keep checking descendants and report missing root Auto Layout separately when applicable. | `layout.page-root-cannot-be-asset`. |
+| Actoglyph page root carries `[asset]` | The entire live page is hidden behind an opaque-export claim. | Remove `[asset]`; keep checking descendants and report missing root Auto Layout separately when applicable. | `layout.page-root-cannot-be-asset`. |
 | Generic content container has two or more visible meaningful flow children but no Auto Layout | Responsive transfer cannot reproduce direction, gap, wrapping, or sizing deterministically. | Enable native Auto Layout; primitives and leaf geometry remain exempt. | `layout.container-missing-auto-layout`. |
 | Figma GROUP exists outside an asset | A GROUP preserves geometry but exposes no transferable layout contract. | Replace it with an Auto Layout frame/component or make a genuine opaque subtree `[asset]`. Manual-layout plus reason records a deviation but does not suppress the error. | `layout.group-outside-asset`. |
 | Page roots are grouped in native Figma Sections on the canvas | A checker that expects only direct Figma-page children misses valid responsive roots. | Treat native Figma Sections as transparent root-discovery organizers; keep each actual root as a tagged Auto Layout frame. Do not use outer FRAME/GROUP wrappers for this purpose. | Page Check discovery; no finding when the boundary is valid. |
@@ -55,7 +55,7 @@ Manual review is a method of checking, not a severity: its result may reveal a b
 
 ## 4. Content and dynamic data nightmares
 
-| Case | Why it is dangerous | DFC Bridge response | Auto-check |
+| Case | Why it is dangerous | Actoglyph response | Auto-check |
 | --- | --- | --- | --- |
 | CMS item count changes | A 3-card design breaks with 2 or 7 cards. | Declare collection rules: min/max/empty/loading. | Collection metadata check. |
 | Localization expands text | German/Russian text overflows English layout. | Use hug/min-height and text expansion tolerance. | Text box risk heuristic. |
@@ -66,7 +66,7 @@ Manual review is a method of checking, not a severity: its result may reveal a b
 
 ## 5. Interaction nightmares
 
-| Case | Why it is dangerous | DFC Bridge response | Auto-check |
+| Case | Why it is dangerous | Actoglyph response | Auto-check |
 | --- | --- | --- | --- |
 | Button has no action | Nobody knows what click does. | Use `[action=...]` when known, or `[control]` as a draft TODO until it is known. Navigation uses `[href=...]` or draft `[link]`. | Clickable-without-action. |
 | Modal target is missing | Adapter cannot build the flow. | `action=modal:x` requires `[modal=x]`. | Interaction graph check. |
@@ -78,17 +78,17 @@ Manual review is a method of checking, not a severity: its result may reveal a b
 
 ## 6. Asset and media nightmares
 
-| Case | Why it is dangerous | DFC Bridge response | Auto-check |
+| Case | Why it is dangerous | Actoglyph response | Auto-check |
 | --- | --- | --- | --- |
 | Text is rasterized as an image | It cannot be translated, indexed, or edited. | Keep text native or mark asset reason. | Image-with-text heuristic/manual. |
 | Image crop has no focal point | Responsive crops cut faces/products. | Declare focal point or crop strategy. | Asset metadata check. |
 | SVG/icon is a random image | Color/theme/tokens cannot apply. | Mark icon role and theming policy. | Asset type check. |
 | Video/Lottie has no fallback | Target may not support it. | Declare poster, fallback, autoplay, controls. | Media metadata check. |
-| Blend modes/filters are unsupported | Visual result changes across targets. | Mark as DFC Bridge Exception or flatten asset. | Adapter capability check. |
+| Blend modes/filters are unsupported | Visual result changes across targets. | Mark as Actoglyph Exception or flatten asset. | Adapter capability check. |
 
 ## 7. Design-system and theme nightmares
 
-| Case | Why it is dangerous | DFC Bridge response | Auto-check |
+| Case | Why it is dangerous | Actoglyph response | Auto-check |
 | --- | --- | --- | --- |
 | Colors and spacing are one-off | Implementation drifts from system. | Prefer tokens; mark exceptions. | Token coverage check. |
 | Dark mode is partial | Some elements disappear or clash. | Declare theme coverage. | Theme coverage check. |
@@ -111,7 +111,7 @@ Manual review is a method of checking, not a severity: its result may reveal a b
 
 ## 9. Capability and performance blind spots
 
-| Case | Why it is dangerous | DFC Bridge response | Owner/check |
+| Case | Why it is dangerous | Actoglyph response | Owner/check |
 | --- | --- | --- | --- |
 | Oversized image/video has no delivery intent | Bandwidth, memory, and loading regress while the design still “matches.” | Declare intrinsic dimensions, formats, quality, art direction, crop safe area, poster, and priority/lazy policy. | Design declares essential media; implementation owns budget and measurement. |
 | A data display assumes the fixture count | Large results freeze or become unusable. | Declare expected/max volume and pagination, streaming, or virtualization threshold. | Data + implementation test. |
@@ -119,8 +119,8 @@ Manual review is a method of checking, not a severity: its result may reveal a b
 | Target lacks sticky, animation, codec, input, or chart capability | An adapter silently drops meaning. | Record support and a semantic fallback; if unknown, create an owned blocking/non-blocking open question. | Adapter capability check. |
 | Budget exists only as a vague wish | Nobody can verify it. | Name metric, limit, environment, measurement point, and accountable implementation owner. | Release evidence. |
 
-DFC Bridge is not web-only: each target maps the same capability profile into native mechanisms. Safety, privacy, accessibility, and essential task completion take priority over media fidelity.
+Actoglyph is not web-only: each target maps the same capability profile into native mechanisms. Safety, privacy, accessibility, and essential task completion take priority over media fidelity.
 
-## Definition of a robust DFC Bridge design
+## Definition of a robust Actoglyph design
 
-A robust DFC Bridge design is not perfect because it has no exceptions. It is robust because every exception is named, justified, and checkable.
+A robust Actoglyph design is not perfect because it has no exceptions. It is robust because every exception is named, justified, and checkable.

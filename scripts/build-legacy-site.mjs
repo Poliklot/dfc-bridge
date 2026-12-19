@@ -22,7 +22,7 @@ function redirects(directory) {
       const destination = new URL(path.replace(/index\.html$/u, ''), canonical).href;
       const target = join(output, path);
       mkdirSync(dirname(target), { recursive: true });
-      writeFileSync(target, `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>DFC Bridge</title><meta name="robots" content="noindex"><link rel="canonical" href="${destination}"><meta http-equiv="refresh" content="0;url=${destination}"></head><body><a href="${destination}">Continue to DFC Bridge</a><script>location.replace(${JSON.stringify(destination)} + location.search + location.hash);</script></body></html>\n`);
+      writeFileSync(target, `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Actoglyph</title><meta name="robots" content="noindex"><link rel="canonical" href="${destination}"><meta http-equiv="refresh" content="0;url=${destination}"></head><body><a href="${destination}">Continue to Actoglyph</a><script>location.replace(${JSON.stringify(destination)} + location.search + location.hash);</script></body></html>\n`);
       hashes[path] = createHash('sha256').update(readFileSync(target)).digest('hex');
     }
   }
@@ -46,5 +46,5 @@ for (const entry of readdirSync(join(dist, 'schema'))) {
   hashes[`schema/${entry}`] = createHash('sha256').update(copy).digest('hex');
 }
 writeFileSync(join(output, 'compatibility.json'), JSON.stringify({ canonical, version, hashes }, null, 2) + '\n');
-writeFileSync(join(output, 'README.md'), `# DFC Bridge legacy URL compatibility\n\nGenerated from Poliklot/dfc-bridge v${version} with npm run build:legacy. This directory only preserves published URLs; it is not a methodology source.\n\nHTML routes redirect to ${canonical}, preserving query and fragment. Schema identifiers and JSON/image endpoints remain stable. Refresh this subtree from the next canonical release if those contracts change.\n`);
+writeFileSync(join(output, 'README.md'), `# Actoglyph legacy URL compatibility\n\nGenerated from Poliklot/dfc-bridge v${version} with npm run build:legacy. This directory only preserves published URLs; it is not a methodology source.\n\nHTML routes redirect to ${canonical}, preserving query and fragment. Schema identifiers and JSON/image endpoints remain stable. Refresh this subtree from the next canonical release if those contracts change.\n`);
 console.log(`Verified ${Object.keys(hashes).length} legacy route/schema deliveries at ${output}.`);

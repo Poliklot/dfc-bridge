@@ -197,7 +197,7 @@ catalog [page=catalog] [route=/catalog] [bp=320] [view=empty]
 
 ## 验证规则
 
-DFC Bridge 验证器应报告以下情况：
+Actoglyph 验证器应报告以下情况：
 
 - 页面根节点缺少路由：标记为草稿待办项，而非阻断错误；
 - 已声明的路由不是生产 URL 路径；

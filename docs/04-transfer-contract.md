@@ -1,12 +1,12 @@
-# DFC Bridge transfer contract
+# Actoglyph transfer contract
 
-The DFC Bridge Contract records the decisions that names and Figma properties cannot fully explain: data, responsive transformations, interaction outcomes, and delivery evidence. It connects the source design to implementation and QA without depending on one target platform.
+The Actoglyph Contract records the decisions that names and Figma properties cannot fully explain: data, responsive transformations, interaction outcomes, and delivery evidence. It connects the source design to implementation and QA without depending on one target platform.
 
 Use this reference when building an integration or preparing a structured handoff. If you are preparing your first design page, start with the [designer quick start](00-designer-quick-start.md). Below, the envelope defines what travels together, identity mappings connect it to the design, and validation checks whether those connections hold. The structured envelope and [JSON Schema](../validator/bridge.schema.json) may evolve before 1.0, so every exchange pins `contractVersion`, `methodologyVersion`, and `rulesVersion`.
 
 ## Two complementary surfaces
 
-DFC Bridge deliberately avoids turning layer names into a database.
+Actoglyph deliberately avoids turning layer names into a database.
 
 ### Short layer tags
 
@@ -27,7 +27,7 @@ Tags locate pages, variants, sections, links/actions, targets, fields, collectio
 Rich intent lives in one namespaced object. It references the stable identities visible in the design and may be stored as Figma plugin data, a sidecar JSON file, or an adapter payload. It must travel with the handoff and be validated as a unit.
 
 ```text
-Figma/source metadata + short DFC Bridge anchors + structured bridge metadata
+Figma/source metadata + short Actoglyph anchors + structured bridge metadata
                                 ↓
                     one transferable contract
 ```
@@ -46,7 +46,7 @@ A complete payload has a `bridge` root. The core envelope includes:
 | Field | Purpose |
 | --- | --- |
 | `contractVersion` | Version of the structured payload shape. |
-| `methodologyVersion` | DFC Bridge release used to prepare the transfer. |
+| `methodologyVersion` | Actoglyph release used to prepare the transfer. |
 | `rulesVersion` | Rule catalog version used for validation. |
 | `source` | Tool, file/page, immutable revision, and capture context. |
 | `context` | Declared transfer scope, product/page context when applicable, included axes, and external dependencies. |
@@ -60,7 +60,7 @@ An omitted module means “not applicable” only when the scope proves that it 
 
 ## Identity is a mapping, not one overloaded id
 
-A single name cannot safely represent every identity involved in transfer. DFC Bridge separates five dimensions:
+A single name cannot safely represent every identity involved in transfer. Actoglyph separates five dimensions:
 
 | Dimension | Question | Example |
 | --- | --- | --- |
@@ -266,7 +266,7 @@ Page Check treats a placed INSTANCE as atomic and does not resolve its source co
 
 ## Selected-section scope inside a legacy host
 
-A team may apply DFC Bridge to one new section without migrating the surrounding product. The boundary is an explicitly selected source root carrying a stable section identity:
+A team may apply Actoglyph to one new section without migrating the surrounding product. The boundary is an explicitly selected source root carrying a stable section identity:
 
 ```text
 checkout-summary [section=checkout-summary]
@@ -345,13 +345,13 @@ Separate local evidence from external dependencies:
 
 The complete executable example is [`bridge-section-contract.valid.json`](../validator/examples/bridge-section-contract.valid.json).
 
-A successful section-scope contract means **section source ready for the declared selected contexts**. It never means that the legacy host page, routes, complete responsive set, end-to-end journey, implementation, product, or WCAG conformance is DFC Bridge-ready.
+A successful section-scope contract means **section source ready for the declared selected contexts**. It never means that the legacy host page, routes, complete responsive set, end-to-end journey, implementation, product, or WCAG conformance is Actoglyph-ready.
 
 ## Saved developer snapshot (0.10.0 candidate)
 
 Use this when a developer needs the checked source facts without rescanning Figma or passing the tree through an AI. This is the supported read-only handoff path in the 0.10.0 Assistant candidate, **not yet a published plugin update**. It supplements, rather than replaces, the product contract above.
 
-1. In Figma, select a DFC page root and run **Check page**, or select a tagged section (or a layer inside it) and run **Check selected section**. For multiple section contexts, explicitly select their roots. A page export includes that logical page's roots on the current Figma page; a section export never discovers siblings.
+1. In Figma, select an Actoglyph page root and run **Check page**, or select a tagged section (or a layer inside it) and run **Check selected section**. For multiple section contexts, explicitly select their roots. A page export includes that logical page's roots on the current Figma page; a section export never discovers siblings.
 2. In the report, choose **Export snapshot**. This reruns the same check before read-only capture. Keep the selection unchanged until completion; a changed scope or repeated relevant edits cancel the operation. Verify that the downloaded JSON exists. A file-wide report cannot be exported through this button.
 3. Give the developer the saved JSON and the matching Assistant package. With Node.js 22.12+ in the unpacked package, run:
 
@@ -590,7 +590,7 @@ After reading the report, inspect its attachment status before using any authore
 
 ## Explicit unknowns: no untracked blind spots
 
-DFC Bridge does **not** promise that every decision is already known. It promises that no relevant unknown is untracked.
+Actoglyph does **not** promise that every decision is already known. It promises that no relevant unknown is untracked.
 
 `unknown`, `unsupported`, `TBD`, and equivalent states are valid only as an `openQuestions[]` record with:
 
@@ -602,7 +602,7 @@ DFC Bridge does **not** promise that every decision is already known. It promise
 - safe fallback while unresolved;
 - current status and decision link when resolved.
 
-If the fallback would be unsafe, inaccessible, misleading, or destructive, the question is blocking and the affected scope cannot pass its gate. A question that exists only in speech, chat, a detached task, or someone's memory is a DFC Bridge blind spot.
+If the fallback would be unsafe, inaccessible, misleading, or destructive, the question is blocking and the affected scope cannot pass its gate. A question that exists only in speech, chat, a detached task, or someone's memory is an Actoglyph blind spot.
 
 ## Target capability and performance profile
 
@@ -618,7 +618,7 @@ Use one owner for each fact:
 
 1. target-platform safety, security, privacy, and native semantics constrain all other sources;
 2. approved product/content decisions define meaning;
-3. the structured DFC Bridge contract defines intent not expressible by the source tool;
+3. the structured Actoglyph contract defines intent not expressible by the source tool;
 4. Figma/source metadata defines authored structure, components, geometry, and styling;
 5. pinned component/system contracts supply inherited behavior;
 6. an explicit approved exception/deviation records any remaining difference.

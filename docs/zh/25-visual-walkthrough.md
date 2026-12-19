@@ -1,15 +1,13 @@
-# 为何用 DFC Bridge
-
-设计：
+# 为何用 Actoglyph
 
 <figure class="bridge-lesson-figure bridge-lesson-screenshot">
-<img src="../../assets/tutorial/screenshots/figma-before-overview.png" width="1600" height="1488" alt="真实 Figma 页面 01：两种宽度的完整视觉设计，根节点名为 desktop 和 mobile-final-2" loading="eager" />
+<img src="../../assets/tutorial/screenshots/figma-before-overview.png" width="1600" height="1488" alt="Figma 页面 01：两种宽度，根节点为 desktop 和 mobile-final-2" loading="eager" />
 <figcaption>交付对象不明。</figcaption>
 </figure>
 
-前后端、AI 在猜：做什么，数据哪来，按钮去哪？
+前端、后端和 AI 都要猜数据来源和按钮去向。
 
-DFC Bridge 不规定设计。交付**决定，不是猜测**。
+Actoglyph 让设计传达**明确的决定**。
 
 <a class="bridge-lesson-download" href="../../assets/tutorial/dfc-bridge-workshop.fig" download="dfc-bridge-workshop.fig"><span aria-hidden="true">↓</span> 下载设计 <span class="bridge-lesson-download-format">.fig</span></a>
 
@@ -171,7 +169,7 @@ Figma 各操作的连续录屏。自动逐字输入与剪切粘贴；光标不�
 
 不是可运行原型。
 
-`State=default/hover/pressed/disabled` 是 Figma 变体，不是 DFC 标签或页面视图。焦点独立：`Focus visible=true` 可与 `hover`、`pressed` 同时出现。
+`State=default/hover/pressed/disabled` 是 Figma 变体，区别于标签和页面视图。焦点独立：`Focus visible=true` 可与 `hover`、`pressed` 同时出现。
 
 禁用条件与负责人写进实现契约。无异步请求，不加加载态。
 

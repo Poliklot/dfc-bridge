@@ -358,7 +358,9 @@ for (const directory of ['brand', 'diagrams', 'tutorial']) {
   // Existing published image URLs keep resolving to the current identity.
   // Canonical sources have only the new names; aliases are generated here.
   for (const [name, contents] of [...sourceFiles]) {
-    if (name.startsWith('dfc-bridge-')) sourceFiles.set(name.slice(4), contents);
+    if (directory === 'brand' && name.startsWith('actoglyph-')) {
+      for (const prefix of ['dfc-bridge-', 'bridge-']) sourceFiles.set(name.replace('actoglyph-', prefix), contents);
+    }
   }
   if (checkOnly) {
     const targetFiles = relativeFileMap(target);

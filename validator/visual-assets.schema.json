@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://poliklot.github.io/bridge-design-methodology/schema/visual-assets.schema.json",
-  "title": "DFC Bridge original image bytes and read-only native node previews",
+  "title": "Actoglyph original image bytes and read-only native node previews",
   "oneOf": [
     {
       "type": "object",

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://poliklot.github.io/bridge-design-methodology/schema/content-bindings.schema.json",
-  "title": "DFC Bridge explicit saved-content bindings",
+  "title": "Actoglyph explicit saved-content bindings",
   "type": "object",
   "additionalProperties": false,
   "required": [

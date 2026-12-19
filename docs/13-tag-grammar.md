@@ -1,6 +1,6 @@
-# DFC Bridge tag grammar
+# Actoglyph tag grammar
 
-DFC Bridge tags are short machine-readable annotations in layer names. In Figma, they are used only for transfer intent that is not present in Figma metadata.
+Actoglyph tags are short machine-readable annotations in layer names. In Figma, they are used only for transfer intent that is not present in Figma metadata.
 
 Use this page as a lookup reference, not a checklist to fill out on every layer. Start with a stable name, then choose a tag for the meaning you need to add. For the end-to-end workflow, see the [designer quick start](00-designer-quick-start.md).
 
@@ -17,7 +17,7 @@ Figma is the source of truth for technical layer properties:
 - fills, strokes, effects;
 - source component, variants, component properties.
 
-A DFC Bridge tag is only for product or transfer meaning.
+A Actoglyph tag is only for product or transfer meaning.
 
 ## Syntax
 
@@ -285,7 +285,7 @@ A whole exported visual is marked with `[asset]`.
 - do not rebuild it from internal layers;
 - treat its internal composition as opaque for structural layout checks;
 - the root asset still preserves stable responsive identity between breakpoints and remains one item in its parent's Auto Layout;
-- never mark an entire DFC Bridge page root `[asset]` to bypass layout checks.
+- never mark an entire Actoglyph page root `[asset]` to bypass layout checks.
 
 ```text
 promo-poster [asset]

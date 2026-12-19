@@ -1,6 +1,6 @@
 {
   "$schema": "./page-check-coverage.schema.json",
-  "methodology": "DFC Bridge",
+  "methodology": "Actoglyph",
   "pluginVersion": "0.13.0",
   "catalogVersion": "0.5.1",
   "verifiedAt": "2026-10-22",
@@ -57,7 +57,7 @@
     "content.text-changed-between-breakpoints"
   ],
   "implementation": {
-    "product": "DFC Bridge Figma plugin",
+    "product": "Actoglyph Figma plugin",
     "feature": "Page Check",
     "coverageBasis": "exact-emitted-rule-union",
     "visibility": "private"

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://poliklot.github.io/bridge-design-methodology/schema/contract-association.schema.json",
-  "title": "DFC Bridge saved snapshot and authored contract association",
+  "title": "Actoglyph saved snapshot and authored contract association",
   "description": "Explicit immutable linkage evidence. Integrity and reference validation do not certify source authorship, product meaning, implementation or release.",
   "type": "object",
   "additionalProperties": false,

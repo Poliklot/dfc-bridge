@@ -37,7 +37,7 @@ test('code, images, HTML media and lists are not mistaken for title or summary',
 });
 
 test('explicit descriptions win and fallback stays localized', () => {
-  for (const [locale, fallback] of [['en', 'DFC Bridge documentation.'], ['ru', 'Документация DFC Bridge.'], ['zh', 'DFC Bridge 中文文档。']]) {
+  for (const [locale, fallback] of [['en', 'Actoglyph documentation.'], ['ru', 'Документация Actoglyph.'], ['zh', 'Actoglyph 中文文档。']]) {
     assert.equal(readMarkdownContent('# Title\n', { locale }).description, fallback);
     assert.equal(readMarkdownContent('# Title\n\nAutomatic.\n', { locale, descriptions: { [locale]: 'Explicit description.' } }).description, 'Explicit description.');
   }

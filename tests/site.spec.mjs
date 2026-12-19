@@ -11,7 +11,7 @@ for (const locale of ['ru', 'en', 'zh']) {
     await page.goto(`${base}/${locale}/`);
     await expect(page.locator('h1#_top')).toBeVisible();
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('.bridge-handoff-map')).toBeVisible();
+    await expect(page.locator('[data-support-demo]')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
     const result = await new AxeBuilder({ page }).analyze();
     expect(result.violations.filter(({ impact }) => impact === 'critical' || impact === 'serious')).toEqual([]);
@@ -63,7 +63,10 @@ test('tag registry filters and rule deep links resolve', async ({ page }) => {
 test('reduced motion disables nonessential animations', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(`${base}/ru/`);
-  const duration = await page.locator('.bridge-handoff-map').evaluate((element) => getComputedStyle(element).animationDuration);
+  await page.locator('[data-mode="auto"]').click();
+  await page.locator('[data-trigger]').click();
+  await expect(page.locator('[data-support-demo]')).toHaveAttribute('data-state', 'loading');
+  const duration = await page.locator('[data-result]').evaluate((element) => getComputedStyle(element, '::before').animationDuration);
   expect(Number.parseFloat(duration)).toBeLessThanOrEqual(0.001);
 });
 

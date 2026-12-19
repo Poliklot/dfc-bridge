@@ -33,7 +33,7 @@ export function validateHandoff(input) {
       throw new Error('Snapshot must contain finite JSON data only.');
     }
   }
-  if (!validate(input)) throw new Error('Invalid DFC Bridge handoff: ' + (validate.errors?.[0]?.instancePath || '/') + ' ' + (validate.errors?.[0]?.message || 'schema mismatch'));
+  if (!validate(input)) throw new Error('Invalid Actoglyph handoff: ' + (validate.errors?.[0]?.instancePath || '/') + ' ' + (validate.errors?.[0]?.message || 'schema mismatch'));
   if (new TextEncoder().encode(canonicalHandoffJSON(input)).length > MAX_HANDOFF_BYTES) throw new Error('Snapshot exceeds 2 MiB; export a smaller selected section.');
   if (input.nodes.length + input.dependencies.length > 10000) throw new Error('Snapshot exceeds 10000 native nodes including dependencies.');
   let inspected = 0;

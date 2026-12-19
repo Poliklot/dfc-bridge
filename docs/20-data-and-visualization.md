@@ -1,6 +1,6 @@
 # Data and visualization contract
 
-DFC Bridge treats data display as a product contract, not as sample copy arranged in rectangles. A transferable design states what the data means, where it comes from, how it is formatted, which operations users can perform, and what happens when the ideal dataset is unavailable.
+Actoglyph treats data display as a product contract, not as sample copy arranged in rectangles. A transferable design states what the data means, where it comes from, how it is formatted, which operations users can perform, and what happens when the ideal dataset is unavailable.
 
 <figure class="bridge-lesson-figure bridge-lesson-diagram">
 <img src="../assets/tutorial/diagrams/data-contract-pipeline-en.svg" alt="One monthly revenue fixture feeds a chart and table with the same actual and target values, followed by data states" loading="lazy" width="481" height="1079" />
@@ -40,7 +40,7 @@ Keep these roles distinct. A chart title is not a data field; a highlighted maxi
 
 ## Use short layer tags, keep the rich contract structured
 
-Layer names and existing DFC Bridge tags should expose only the anchors a reviewer needs in the design:
+Layer names and existing Actoglyph tags should expose only the anchors a reviewer needs in the design:
 
 ```text
 revenue [section=revenue-overview]
@@ -78,7 +78,7 @@ Do not encode the entire schema in names such as `[series-revenue]`, `[currency-
 
 In this example, `revenue-chart` and `revenue-table` expose the same actual/target values. Changing `period-filter` also needs a [reaction](22-state-machines-and-reactions.md): what loads, what stays visible, and how failure is reported. The data record alone does not define that interaction.
 
-Structured metadata is versionable, reviewable, and target-independent. It may live in Figma plugin data, a sidecar file, or an adapter payload, but it must reference stable DFC Bridge identities and travel with the handoff.
+Structured metadata is versionable, reviewable, and target-independent. It may live in Figma plugin data, a sidecar file, or an adapter payload, but it must reference stable Actoglyph identities and travel with the handoff.
 
 ## Tables
 

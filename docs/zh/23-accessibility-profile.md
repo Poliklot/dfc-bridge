@@ -1,6 +1,6 @@
 # 无障碍配置
 
-DFC Bridge 的最终实现以 **WCAG 2.2 AA 级**为目标。本配置把要求分配给设计、契约、实现和 QA。仅凭 Figma 文件不能声称符合标准：须对完整产品和全部适用的 [WCAG 2.2](https://www.w3.org/TR/WCAG22/) 成功准则进行评估。
+Actoglyph 的最终实现以 **WCAG 2.2 AA 级**为目标。本配置把要求分配给设计、契约、实现和 QA。仅凭 Figma 文件不能声称符合标准：须对完整产品和全部适用的 [WCAG 2.2](https://www.w3.org/TR/WCAG22/) 成功准则进行评估。
 
 <figure class="bridge-lesson-figure bridge-lesson-diagram">
 <img src="../../assets/tutorial/diagrams/dfc-bridge-coverage-map-zh.svg" alt="设计与契约分为源检查，以及实现和运行时 QA 两条路径" loading="lazy" width="481" height="947" />
@@ -74,7 +74,7 @@ DFC Bridge 的最终实现以 **WCAG 2.2 AA 级**为目标。本配置把要求�
 - 有 sticky 页头、Cookie 横幅、浮层或滚动容器时的焦点可见性；
 - 拖动、路径手势、悬停和仅指针操作的替代方式。
 
-不要用正值 `tabindex` 或视觉顺序代替正确的源顺序。AA 级的[焦点不被遮挡（最低要求）](https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum)要求，获得焦点的组件不能被作者创建的内容完全隐藏。DFC Bridge 还要求有意设计焦点指示，而不是依赖浏览器或主题碰巧具有足够对比度。
+不要用正值 `tabindex` 或视觉顺序代替正确的源顺序。AA 级的[焦点不被遮挡（最低要求）](https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum)要求，获得焦点的组件不能被作者创建的内容完全隐藏。Actoglyph 还要求有意设计焦点指示，而不是依赖浏览器或主题碰巧具有足够对比度。
 
 ## 视觉要求
 
@@ -95,7 +95,7 @@ DFC Bridge 的最终实现以 **WCAG 2.2 AA 级**为目标。本配置把要求�
 
 ## 目标尺寸和指针输入
 
-WCAG 2.2 AA 的[目标尺寸（最低要求）](https://www.w3.org/TR/WCAG22/#target-size-minimum)要求指针目标至少 **24 × 24 CSS px**，或满足其间距条件或例外。DFC Bridge 建议主要触摸控件采用 **44 × 44 CSS px** 激活区域，并以 24 px 准则作为必须满足的 AA 底线。
+WCAG 2.2 AA 的[目标尺寸（最低要求）](https://www.w3.org/TR/WCAG22/#target-size-minimum)要求指针目标至少 **24 × 24 CSS px**，或满足其间距条件或例外。Actoglyph 建议主要触摸控件采用 **44 × 44 CSS px** 激活区域，并以 24 px 准则作为必须满足的 AA 底线。
 
 还须定义：
 
@@ -224,6 +224,6 @@ WCAG 2.2 AA 的[目标尺寸（最低要求）](https://www.w3.org/TR/WCAG22/#ta
 
 ## 例外与符合性声明
 
-例外记录必须指出具体 WCAG 准则或 DFC Bridge 要求、受影响范围、证据、用户影响、原因、负责人、缓解措施、批准信息及复查或到期日。没有证据和缓解计划，不能只写“技术限制”。
+例外记录必须指出具体 WCAG 准则或 Actoglyph 要求、受影响范围、证据、用户影响、原因、负责人、缓解措施、批准信息及复查或到期日。没有证据和缓解计划，不能只写“技术限制”。
 
 不能凭设计稿、单独组件、自动评分或不完整用户流程声明符合 WCAG。只有对已实现的完整范围内页面和流程评估全部适用准则，并准确披露已知问题后，发布版本才能作出符合性声明。

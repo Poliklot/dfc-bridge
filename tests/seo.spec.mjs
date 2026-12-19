@@ -15,11 +15,11 @@ for (const [locale, language] of [['en', 'en'], ['ru', 'ru'], ['zh', 'zh-CN']]) 
       expect(document.inLanguage).toBe(language);
       expect(document.name).toBe(await page.locator('meta[property="og:title"]').getAttribute('content'));
       const methodology = graph.find((node) => node['@type'] === 'CreativeWork');
-      expect(methodology.name).toBe('DFC Bridge');
-      expect(methodology.alternateName).toBe('Design Frontend Contract');
+      expect(methodology.name).toBe('Actoglyph');
+      expect(methodology.alternateName).toBe('DFC Bridge');
       expect(methodology.sameAs).toBe('https://github.com/Poliklot/dfc-bridge');
       if (suffix) {
-        await expect(page.locator('main')).toContainText('DFC Bridge Assistant');
+        await expect(page.locator('main')).toContainText('Actoglyph Assistant');
         const plugin = graph.find((node) => node['@type'] === 'SoftwareApplication');
         expect(plugin.url).toBe('https://www.figma.com/community/plugin/1654485530503673254');
         expect(plugin['@id']).not.toBe(methodology['@id']);
@@ -27,8 +27,8 @@ for (const [locale, language] of [['en', 'en'], ['ru', 'ru'], ['zh', 'zh-CN']]) 
         expect(plugin.aggregateRating).toBeUndefined();
         await page.locator('.plugin-brief-copy').screenshot({ path: testInfo.outputPath('assistant.png') });
       } else {
-        await expect(page.locator('#about-dfc-bridge + p')).toContainText('Design Frontend Contract');
-        await expect(page.locator('main')).toContainText('DFC Bridge Assistant');
+        await expect(page.locator('#about-dfc-bridge + p')).toContainText('DFC Bridge');
+        await expect(page.locator('main')).toContainText('Actoglyph Assistant');
         await page.locator('.bridge-home-definition').screenshot({ path: testInfo.outputPath('definition.png') });
       }
     }

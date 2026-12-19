@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://poliklot.github.io/bridge-design-methodology/schema/section-check-coverage.schema.json",
-  "title": "DFC Bridge Figma Check selected section coverage snapshot",
+  "title": "Actoglyph Figma Check selected section coverage snapshot",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -24,6 +24,7 @@
     },
     "methodology": {
       "enum": [
+        "Actoglyph",
         "DFC Bridge",
         "BRIDGE"
       ]
@@ -52,7 +53,7 @@
       ],
       "properties": {
         "product": {
-          "const": "DFC Bridge Figma plugin"
+          "enum": ["Actoglyph Figma plugin", "DFC Bridge Figma plugin"]
         },
         "feature": {
           "const": "Check selected section"

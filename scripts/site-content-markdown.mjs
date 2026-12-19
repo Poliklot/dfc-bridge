@@ -23,8 +23,8 @@ export function readMarkdownContent(markdown, { source, locale, descriptions } =
     .filter((node) => node.type === 'paragraph')
     .map((node) => textContent(node).replace(/\s+/gu, ' ').trim())
     .find((text) => text && !text.startsWith('|'));
-  const fallback = locale === 'ru' ? 'Документация DFC Bridge.'
-    : locale === 'zh' ? 'DFC Bridge 中文文档。' : 'DFC Bridge documentation.';
+  const fallback = locale === 'ru' ? 'Документация Actoglyph.'
+    : locale === 'zh' ? 'Actoglyph 中文文档。' : 'Actoglyph documentation.';
 
   return {
     title: textContent(heading).trim(),
