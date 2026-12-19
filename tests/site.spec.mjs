@@ -164,9 +164,9 @@ for (const locale of ['ru', 'en', 'zh']) {
     }
     expect(narrative).not.toContain('State=default/hover/pressed/disabled');
     const stateScope = {
-      ru: ['не DFC-теги или виды страницы', 'не работающий прототип', 'Фокус независим', 'сочетаться с hover и pressed', 'Условие отключения', 'владелец', 'контракте реализации', 'Загрузки нет'],
-      en: ['not DFC tags or page views', 'not a working prototype', 'Focus is independent', 'coexist with hover and pressed', 'condition and owner', 'implementation contract', 'No loading state'],
-      zh: ['不是 DFC 标签或页面视图', '不是可运行原型', '焦点独立', 'hover、pressed 同时出现', '禁用条件与负责人', '实现契约', '不加加载态'],
+      ru: ['не Actoglyph-теги или виды страницы', 'не работающий прототип', 'Фокус независим', 'сочетаться с hover и pressed', 'Условие отключения', 'владелец', 'контракте реализации', 'Загрузки нет'],
+      en: ['not Actoglyph tags or page views', 'not a working prototype', 'Focus is independent', 'coexist with hover and pressed', 'condition and owner', 'implementation contract', 'No loading state'],
+      zh: ['区别于标签和页面视图', '不是可运行原型', '焦点独立', 'hover、pressed 同时出现', '禁用条件与负责人', '实现契约', '不加加载态'],
     };
     for (const phrase of stateScope[locale]) await expect(notes).toContainText(phrase);
     const summary = notes.locator('summary');
