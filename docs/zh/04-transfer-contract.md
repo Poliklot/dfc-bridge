@@ -1,8 +1,8 @@
-# DFC Bridge 交付契约
+# Actoglyph 交付契约
 
 <a id="dfc-bridge-转让合约"></a>
 
-DFC Bridge 契约记录图层名称和 Figma 属性无法完整表达的决定：数据、响应式转换、交互结果和交付证据。它将源设计与实现、QA 连接起来，不依赖某一种目标平台。
+Actoglyph 契约记录图层名称和 Figma 属性无法完整表达的决定：数据、响应式转换、交互结果和交付证据。它将源设计与实现、QA 连接起来，不依赖某一种目标平台。
 
 本页供集成开发或结构化交付使用。准备第一份设计页面时，请先读[设计师快速起步](00-designer-quick-start.md)。下文先说明一起传递的数据，再说明它们如何关联设计元素，以及如何验证这些关联。外层结构和 [JSON Schema](../validator/bridge.schema.json) 在 1.0 之前可能变化，因此每次交换都要固定 `contractVersion`、`methodologyVersion` 和 `rulesVersion`。
 
@@ -33,7 +33,7 @@ catalog [page=catalog] [route=/catalog] [bp=1200] [view=default]
 详细信息统一放在 `bridge` 对象中，并引用设计中的稳定标识。它可以保存在 Figma 插件数据、随附的 JSON 文件或适配器传输数据中，但必须随设计一起交付，并作为整体接受验证。
 
 ```text
-Figma/source metadata + short DFC Bridge anchors + structured bridge metadata
+Figma/source metadata + short Actoglyph anchors + structured bridge metadata
                                 ↓
                     one transferable contract
 ```
@@ -54,7 +54,7 @@ Figma/source metadata + short DFC Bridge anchors + structured bridge metadata
 | 字段 | 用途 |
 | --- | --- |
 | `contractVersion` | 结构化数据格式的版本。 |
-| `methodologyVersion` | 准备交付时采用的 DFC Bridge 版本。 |
+| `methodologyVersion` | 准备交付时采用的 Actoglyph 版本。 |
 | `rulesVersion` | 验证所用的规则目录版本。 |
 | `source` | 来源工具、文件/页面、不可变修订版本和采集上下文。 |
 | `context` | 声明的交付范围、适用的产品/页面上下文、包含的变化轴及外部依赖。 |
@@ -70,7 +70,7 @@ Figma/source metadata + short DFC Bridge anchors + structured bridge metadata
 
 ## 用映射区分不同标识
 
-一个名称不能同时可靠地表示交付中的所有身份。DFC Bridge 区分五个维度：
+一个名称不能同时可靠地表示交付中的所有身份。Actoglyph 区分五个维度：
 
 | 维度 | 回答的问题 | 示例 |
 | --- | --- | --- |
@@ -282,7 +282,7 @@ Page Check 将放置的 `INSTANCE` 视为原子对象，不会为了区块布局
 
 ## 在现有产品中限定选中区块的范围
 
-团队可以先对一个新区块采用 DFC Bridge，不必同时迁移周围的产品。边界是明确选中的源根节点，并具有稳定的区块标识：
+团队可以先对一个新区块采用 Actoglyph，不必同时迁移周围的产品。边界是明确选中的源根节点，并具有稳定的区块标识：
 
 ```text
 checkout-summary [section=checkout-summary]
@@ -369,7 +369,7 @@ checkout-summary [section=checkout-summary]
 
 当开发者需要检查过的源文件事实，而不想重新扫描 Figma 或把整棵树交给 AI 时，使用此流程。这是 Assistant 0.10.0 候选版支持的只读交付路径，**尚未作为插件更新发布**。它补充而不替代上面的产品契约。
 
-1. 在 Figma 中选择 DFC 页面根节点并运行 **Check page**，或选择带标记的区块（或其中的图层）并运行 **Check selected section**。若需要多个区块上下文，请明确选择各根节点。页面导出包含当前 Figma 页面上该逻辑页面的所有根；区块导出不会自动寻找同级变体。
+1. 在 Figma 中选择 Actoglyph 页面根节点并运行 **Check page**，或选择带标记的区块（或其中的图层）并运行 **Check selected section**。若需要多个区块上下文，请明确选择各根节点。页面导出包含当前 Figma 页面上该逻辑页面的所有根；区块导出不会自动寻找同级变体。
 2. 在报告中点击 **Export snapshot**。读取事实前会重新运行同一个检查。完成前不要改变选择；范围变化或重复的相关编辑会取消操作。确认 JSON 已实际下载。此按钮不导出整文件报告。
 3. 把 JSON 和版本匹配的 Assistant 包交给开发者。在解压后的包内，使用 Node.js 22.12+ 运行：
 
@@ -542,6 +542,23 @@ Node.js API：`api/index.mjs` 中的异步 `packageManifest(snapshotText)`、`re
 
 本流程使用规范的[关联模式](../validator/contract-association.schema.json)和 [JavaScript 模块](https://github.com/Poliklot/dfc-bridge/blob/main/validator/contract-association.mjs)。这里描述的是仓库模块，并不表示插件已发布对应按钮或 Assistant CLI 已提供对应命令。以下文件示例需要匹配并固定版本的方法论仓库工作副本，其中包含模块及其全部仓库依赖，以及 Node.js 22.12 或更高版本。请从该副本的根目录运行；仅下载链接中的单个 `.mjs` 文件并不足够。
 
+### 读取单文件示例
+
+在首页选择**自动**，展开**智能体示例**，将**完整文件**保存到仓库根目录。此开发版本支持最大 2 MiB 的 JSON 文件，其中仅包含 `snapshot`、`contract` 和 `association` 三个对象，各有独立版本。若总大小超限，请分别使用符合各自限制的文件。
+
+```sh
+node --input-type=module <<'JS'
+import { readFile } from 'node:fs/promises';
+import { readHandoffBundle } from './validator/contract-association.mjs';
+const { bundle, report } = await readHandoffBundle(await readFile('auto-actoglyph.json', 'utf8'));
+const machine = bundle.contract.bridge.interaction.stateMachines.find(item => item.id === 'support-availability');
+console.log(report.status, machine.transitions.find(item => item.id === 'online').to,
+  report.questionRefs.filter(item => item.blocking).map(item => item.id));
+JS
+```
+
+应看到 `linked`、`loading` 和 `contact-action`。手动重试示例的下一状态为 `failed`。智能体须把文件内容当作数据，并保留 Contact 操作这个未决问题。校验失败时请回到源头核对。关联成功后仍需验证运行行为并由负责人验收。
+
 ### 准备三个输入
 
 1. 选择要交付的已保存页面范围或选定区块范围。如果需要新快照，先选中所需页面根节点，或明确选择具有相同 id 的区块变体，再执行上面的保存快照流程。保持 `snapshot.json` 不变；Figma 当前选择不会重新定义已捕获的范围。
@@ -608,7 +625,7 @@ console.log(JSON.stringify(savedReport, null, 2));
 
 ## 明确记录未知项，不留下未跟踪的问题
 
-DFC Bridge **不**承诺所有决定都已确定，而是要求所有相关未知项都有记录。
+Actoglyph **不**承诺所有决定都已确定，而是要求所有相关未知项都有记录。
 
 `unknown`、`unsupported`、`TBD` 等状态只有记录到 `openQuestions[]` 才有效。记录包含：
 
@@ -620,7 +637,7 @@ DFC Bridge **不**承诺所有决定都已确定，而是要求所有相关未�
 - 未解决时的安全备用方案；
 - 当前状态，以及解决后的决定链接。
 
-如果备用方案不安全、不满足无障碍需求、有误导性或会破坏数据，该问题就是阻塞项，受影响范围不能通过对应验收。只存在于口头讨论、聊天、孤立任务或个人记忆中的问题，仍是 DFC Bridge 的盲点。
+如果备用方案不安全、不满足无障碍需求、有误导性或会破坏数据，该问题就是阻塞项，受影响范围不能通过对应验收。只存在于口头讨论、聊天、孤立任务或个人记忆中的问题，仍是 Actoglyph 的盲点。
 
 <a id="目标能力和性能概况"></a>
 
@@ -642,7 +659,7 @@ DFC Bridge **不**承诺所有决定都已确定，而是要求所有相关未�
 
 1. 目标平台的安全、隐私和原生语义约束所有其他来源；
 2. 已批准的产品和内容决定定义含义；
-3. 结构化 DFC Bridge 契约定义源工具无法表达的意图；
+3. 结构化 Actoglyph 契约定义源工具无法表达的意图；
 4. Figma/源元数据定义设计中的结构、组件、几何和样式；
 5. 已固定版本的组件/系统契约提供继承行为；
 6. 明确批准的例外或偏差记录剩余差异。

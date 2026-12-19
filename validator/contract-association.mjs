@@ -436,6 +436,23 @@ export async function inspectContractAssociation(snapshotInputValue, contractInp
   }
 }
 
+// Transport only. Do not repair, rebind or trust the status supplied by a file.
+// Scope, versions and revisions are still owned by the three existing formats.
+export async function readHandoffBundle(input) {
+  const bundle = readJSON(input, '/');
+  if (!bundle || Object.keys(bundle).sort().join(',') !== 'association,contract,snapshot' ||
+      Object.values(bundle).some(value => !value || typeof value !== 'object' || Array.isArray(value))) {
+    fail('invalid-bundle', '/', 'Provide exactly the snapshot, contract and association objects.');
+  }
+  const { snapshot, contract, association } = bundle;
+  const report = await inspectContractAssociation(snapshot, contract, association);
+  if (report.errors.length) {
+    const { code, path, message } = report.errors[0];
+    fail(code, path, message, report.status);
+  }
+  return { bundle, report };
+}
+
 // A pin addresses canonical JSON in an explicitly supplied contract. It never
 // resolves a URL, reads a file or follows another contractRef automatically.
 function contractPointer(value, path = '/pointer') {

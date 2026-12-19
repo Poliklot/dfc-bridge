@@ -58,13 +58,13 @@ extract design tree
   -> emit report with rule IDs, severity, location, and fix hints
 ```
 
-原生 Figma Section 仅在查找页面根时作为可穿透的画布组织容器。验证器不会继承其名称/标签，不会将它纳入 DFC Bridge 页面树，也不会用它豁免布局规则。查找遇到普通 `FRAME`/`GROUP` 包装层就停止；随后只验证找到的带标签页面根及其子树。
+原生 Figma Section 仅在查找页面根时作为可穿透的画布组织容器。验证器不会继承其名称/标签，不会将它纳入 Actoglyph 页面树，也不会用它豁免布局规则。查找遇到普通 `FRAME`/`GROUP` 包装层就停止；随后只验证找到的带标签页面根及其子树。
 
 <a id="检查所选部分"></a>
 
 ## 检查所选区块
 
-**Check selected section（检查所选区块）**是用于旧有/非 DFC Bridge 宿主内新建区块的独立审核模式，不能通过伪造页面元数据来运行页面检查流程。
+**Check selected section（检查所选区块）**是用于旧有/非 Actoglyph 宿主内新建区块的独立审核模式，不能通过伪造页面元数据来运行页面检查流程。
 
 ```text
 read explicit selection
@@ -151,7 +151,7 @@ read explicit selection
 
 ```json
 {
-  "methodology": "DFC Bridge",
+  "methodology": "Actoglyph",
   "status": "not-ready",
   "summary": {
     "errors": 3,
@@ -175,7 +175,7 @@ read explicit selection
 
 ```json
 {
-  "methodology": "DFC Bridge",
+  "methodology": "Actoglyph",
   "mode": "section",
   "status": "partial",
   "scope": {
@@ -221,7 +221,7 @@ read explicit selection
 
 ### 适配器认证检查
 
-用于证明目标实现路径支持 DFC Bridge：
+用于证明目标实现路径支持 Actoglyph：
 
 - 支持的标签；
 - 支持的操作；

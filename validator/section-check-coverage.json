@@ -1,11 +1,11 @@
 {
   "$schema": "./section-check-coverage.schema.json",
-  "methodology": "DFC Bridge",
-  "pluginVersion": "0.13.0",
+  "methodology": "Actoglyph",
+  "pluginVersion": "1.0.0",
   "catalogVersion": "0.5.1",
-  "verifiedAt": "2026-10-22",
+  "verifiedAt": "2026-12-19",
   "implementation": {
-    "product": "DFC Bridge Figma plugin",
+    "product": "Actoglyph Figma plugin",
     "feature": "Check selected section",
     "commandId": "check-section",
     "coverageBasis": "exact-emitted-rule-union",

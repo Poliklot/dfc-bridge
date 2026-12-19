@@ -1,6 +1,6 @@
 # Designer quick start
 
-DFC Bridge is an agreement about how to read a design file. Figma stores the layout and appearance; stable names and short tags explain the missing meaning. Another person should be able to find these decisions without asking the author.
+Actoglyph is an agreement about how to read a design file. Figma stores the layout and appearance; stable names and short tags explain the missing meaning. Another person should be able to find these decisions without asking the author.
 
 Start with one real page, not the full specification. The five steps below prepare its basic relationships; the checklist then covers the rest of the handoff.
 
@@ -127,6 +127,6 @@ Start with one new section instead of inventing page metadata for the surroundin
 
 ## Continue
 
-- [DFC Bridge examples](../examples/README.md)
+- [Actoglyph examples](../examples/README.md)
 - [Designer checklist](17-designer-checklist.md)
 - [Full review](08-preflight-checklist.md)

@@ -4,6 +4,10 @@ All notable changes to the public DFC Bridge methodology, schemas, rule catalog,
 
 ## Unreleased
 
+### Changed
+
+- Aligned Page Check and Section Check manifests with the Actoglyph Assistant 1.0.0 candidate. The rule catalog and the two sets of reachable diagnostics are unchanged. This baseline describes coverage only.
+
 ### Added
 
 - A separate version-1 association binds one saved native snapshot to the complete authored `bridge` contract with explicit context/root mapping and independent digests. The canonical bounded helper checks versions, schema, source references and scope without rewriting native source revisions or fetching external references.

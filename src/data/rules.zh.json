@@ -16,7 +16,7 @@
   },
   "identity.breakpoint-specific-id": {
     "title": "标识依赖于控制宽度",
-    "description": "可选的 DFC Bridge 标识值必须描述逻辑元素，而不是响应断点。当后缀与当前断点匹配时，“[bp=375]”根中的“[control=button-reviews-box-375]”等值无效。",
+    "description": "可选的 Actoglyph 标识值必须描述逻辑元素，而不是响应断点。当后缀与当前断点匹配时，“[bp=375]”根中的“[control=button-reviews-box-375]”等值无效。",
     "fix": "从可选 id 中删除断点后缀。对于普通按钮/控件，请完全删除可选 id 并使用 `Отзывы мобилка [action=modal:marketplaces-modal]`。"
   },
   "identity.repeated-item-no-index": {
@@ -46,7 +46,7 @@
   },
   "syntax.duplicate-tag": {
     "title": "同一图层重复标签键",
-    "description": "层不得重复相同的 DFC Bridge 标签键。",
+    "description": "层不得重复相同的 Actoglyph 标签键。",
     "fix": "为该键保留一个规范值。如果两个值描述不同的关注点，请使用适当的不同标签对它们进行建模或拆分逻辑实体。"
   },
   "syntax.figma-metadata-tag-invalid": {
@@ -82,21 +82,21 @@
   "naming.default-layer-name": {
     "title": "标准 Figma 图层名称仍然保留",
     "description": "默认名称（例如“Frame 53”或“Group 271”）通常隐藏缺失的结构或意图。",
-    "fix": "使用稳定的英文 kebab-case 标识重命名图层；仅在需要时添加 DFC Bridge 意图标签。"
+    "fix": "使用稳定的英文 kebab-case 标识重命名图层；仅在需要时添加 Actoglyph 意图标签。"
   },
   "layout.missing-role": {
     "title": "无法确定该层的用途",
-    "description": "每个层都必须可以根据 Figma 元数据或 DFC Bridge 意图标签进行分类。",
-    "fix": "首先修复 Figma 结构/元数据；仅为产品或传输意图添加 DFC Bridge 标签，例如“[section=...]”、“[href=...]”、“[link]”、“[action=...]”、“[control]”、“[field=...]”、“[decor]”、“[asset]”、“[modal=...]”或“[state=...]”。"
+    "description": "每个层都必须可以根据 Figma 元数据或 Actoglyph 意图标签进行分类。",
+    "fix": "首先修复 Figma 结构/元数据；仅为产品或传输意图添加 Actoglyph 标签，例如“[section=...]”、“[href=...]”、“[link]”、“[action=...]”、“[control]”、“[field=...]”、“[decor]”、“[asset]”、“[modal=...]”或“[state=...]”。"
   },
   "layout.page-root-missing-auto-layout": {
     "title": "页面根未使用 Auto Layout",
-    "description": "每个 DFC Bridge 页面根都必须使用 Figma 原生 Auto Layout，即使没有子节点或只有一个子节点。页面根是响应式内容容器，不是基础图形或叶节点几何，不能通过标记 `[asset]` 绕过规则。",
+    "description": "每个 Actoglyph 页面根都必须使用 Figma 原生 Auto Layout，即使没有子节点或只有一个子节点。页面根是响应式内容容器，不是基础图形或叶节点几何，不能通过标记 `[asset]` 绕过规则。",
     "fix": "在页面根上启用垂直、水平或网格 Auto Layout，并在 Figma 中设置内边距、间距、对齐和换行。页面根上的 `[asset]`、`[decor]`、绝对定位和例外标签，都不会消除这项阻塞问题。"
   },
   "layout.page-root-cannot-be-asset": {
     "title": "页面根被标记为整体资源",
-    "description": "DFC Bridge 页面根不能带有 `[asset]`。页面承载实时响应式内容契约，不是一个整体导出的视觉资源。页面根上的 `[asset]` 不会形成不透明边界，仍须检查后代节点。",
+    "description": "Actoglyph 页面根不能带有 `[asset]`。页面承载实时响应式内容契约，不是一个整体导出的视觉资源。页面根上的 `[asset]` 不会形成不透明边界，仍须检查后代节点。",
     "fix": "删除页面根上的 `[asset]`，保留其原生 Auto Layout。只对确实整体交付、内部不再重建的后代视觉资源使用 `[asset]`。若同一页面根的布局模式为 NONE，仍应单独报告 Auto Layout 问题。"
   },
   "layout.section-missing-auto-layout": {
@@ -172,7 +172,7 @@
   "responsive.visual-intent-drift": {
     "title": "响应式上下文中的视觉意图不一致",
     "description": "同一标识在可比较的已声明响应式上下文中，具有不同的视觉意图或交付策略标签。例如，一个选中变体是 `sneg [decor] [asset]`，另一个却只有 `sneg`。",
-    "fix": "在声明的上下文中保持视觉意图标签稳定，或将差异建模为明确的状态、变体、目标平台专属规则或 DFC Bridge 例外。"
+    "fix": "在声明的上下文中保持视觉意图标签稳定，或将差异建模为明确的状态、变体、目标平台专属规则或 Actoglyph 例外。"
   },
   "content.text-changed-between-breakpoints": {
     "title": "响应式上下文中的产品文本变化",
@@ -501,13 +501,13 @@
   },
   "delivery.deviation-undeclared": {
     "title": "契约偏差未声明",
-    "description": "已接受的 DFC Bridge 契约偏差，都必须声明范围、原因、风险、负责人、到期或复查日期、缓解措施和证据。",
+    "description": "已接受的 Actoglyph 契约偏差，都必须声明范围、原因、风险、负责人、到期或复查日期、缓解措施和证据。",
     "fix": "创建交付偏差记录，关联受影响的标识与目标，指定负责人，设置复查或到期时间，并记录缓解措施和审批结果。"
   },
   "capability.essential-experience-missing": {
     "title": "缺少必须保留的核心体验",
     "description": "每个交付目标配置都必须明确在受限条件下仍不可缺少的内容、动作、数据、媒体和任务结果。",
-    "fix": "列出目标平台必须保留的 DFC Bridge 标识和结果，并按适用情况覆盖低带宽、离线、省流量和低功耗条件。"
+    "fix": "列出目标平台必须保留的 Actoglyph 标识和结果，并按适用情况覆盖低带宽、离线、省流量和低功耗条件。"
   },
   "capability.unsupported-feature-fallback-missing": {
     "title": "不支持的必需能力缺少备用方案",

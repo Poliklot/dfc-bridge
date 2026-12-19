@@ -246,8 +246,8 @@ if (!existsSync(sitemap)) {
       } catch (error) { problems.push(`${label}: invalid JSON-LD (${error.message})`); }
     }
     const route = new URL(pageUrl).pathname.slice(new URL(publicRoot).pathname.length);
-    if (/^(?:en|ru|zh)\/$/u.test(route) && !html.includes('Design Frontend Contract')) problems.push(`${label}: missing methodology expansion`);
-    if (/^(?:en|ru|zh)\/check\/$/u.test(route) && !html.includes('DFC Bridge Assistant')) problems.push(`${label}: missing companion product name`);
+    if (/^(?:en|ru|zh)\/$/u.test(route) && (!html.includes('Actoglyph') || !html.includes('DFC Bridge'))) problems.push(`${label}: missing product name or previous name`);
+    if (/^(?:en|ru|zh)\/check\/$/u.test(route) && !html.includes('Actoglyph Assistant')) problems.push(`${label}: missing companion product name`);
   }
 }
 

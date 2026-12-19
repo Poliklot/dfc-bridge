@@ -77,7 +77,7 @@ story [section=feature-story]
   scene-result
 ```
 
-不要创建 `[fade]`、`[duration]`、`[easing]`、`[pin]`、`[scroll-start]` 等平面标签语法。改为在结构化 DFC Bridge 元数据中引用标识：
+不要创建 `[fade]`、`[duration]`、`[easing]`、`[pin]`、`[scroll-start]` 等平面标签语法。改为在结构化 Actoglyph 元数据中引用标识：
 
 > **非独立模块片段。** 此例只展示 `bridge.motion`，省略了必需的外层字段。交换数据或验证完整契约前，将其放入[交付契约](04-transfer-contract.md#required-envelope)规定的完整 `bridge` 结构。
 
@@ -164,7 +164,7 @@ story [section=feature-story]
 
 ## 减少动态效果与替代方案
 
-即使 WCAG 没有要求移除每种动画，DFC Bridge 仍要求减少动态效果的设计。尊重 [CSS Media Queries](https://www.w3.org/TR/mediaqueries-5/#prefers-reduced-motion) 中的用户偏好 `prefers-reduced-motion`。
+即使 WCAG 没有要求移除每种动画，Actoglyph 仍要求减少动态效果的设计。尊重 [CSS Media Queries](https://www.w3.org/TR/mediaqueries-5/#prefers-reduced-motion) 中的用户偏好 `prefers-reduced-motion`。
 
 为每个序列选择实际可用的策略：
 

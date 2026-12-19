@@ -20,7 +20,7 @@ const graph = {
     },
     {
       '@type': 'CreativeWork', '@id': methodologyId,
-      name: 'DFC Bridge', alternateName: 'Design Frontend Contract',
+      name: 'Actoglyph', alternateName: 'DFC Bridge',
       url: new URL('en/', root).href,
       sameAs: 'https://github.com/Poliklot/dfc-bridge',
       license: 'https://github.com/Poliklot/dfc-bridge/blob/main/LICENSE',
@@ -37,7 +37,7 @@ const graph = {
     },
     ...(isPluginPage ? [{
       '@type': 'SoftwareApplication', '@id': pluginId,
-      name: 'DFC Bridge Assistant',
+      name: 'Actoglyph Assistant',
       url: 'https://www.figma.com/community/plugin/1654485530503673254',
       applicationCategory: 'DesignApplication',
       softwareRequirements: 'Figma',
@@ -51,4 +51,6 @@ const serialized = JSON.stringify(graph).replaceAll('<', '\\u003c');
 ---
 
 <DefaultHead />
+<link rel="help" type="text/plain" href={base + '/llms.txt'} title="Actoglyph agent guide" />
+<link rel="describedby" type="application/json" href={base + '/agent.json'} title="Actoglyph CLI" />
 <script type="application/ld+json" set:html={serialized} />

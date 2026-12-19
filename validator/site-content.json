@@ -290,8 +290,8 @@
         "zh": "docs/zh/18-terminology.md"
       },
       "description": {
-        "en": "Canonical DFC Bridge terminology and precise definitions.",
-        "ru": "Единый язык русской документации DFC Bridge."
+        "en": "Canonical Actoglyph terminology and precise definitions.",
+        "ru": "Единый язык русской документации Actoglyph."
       },
       "sidebarLabel": {
         "en": "Glossary",
@@ -322,13 +322,13 @@
         "zh": "docs/zh/examples/README.md"
       },
       "description": {
-        "en": "Short DFC Bridge recipes in a problem-to-solution format.",
-        "ru": "Короткие решения DFC Bridge в формате «неудачно → правильно»."
+        "en": "Short Actoglyph recipes in a problem-to-solution format.",
+        "ru": "Короткие решения Actoglyph в формате «неудачно → правильно»."
       },
       "sidebarLabel": {
-        "en": "DFC Bridge examples",
-        "ru": "Примеры DFC Bridge",
-        "zh": "DFC Bridge 示例"
+        "en": "Actoglyph examples",
+        "ru": "Примеры Actoglyph",
+        "zh": "Actoglyph 示例"
       }
     },
     {
@@ -415,9 +415,9 @@
         "zh": "图解入门"
       },
       "description": {
-        "en": "Why DFC Bridge matters to designers, frontend, backend and AI: one handoff story connects each uncertainty to a decision and its benefit.",
-        "ru": "Зачем DFC Bridge дизайнеру, frontend, backend и ИИ: одна история связывает каждый вопрос передачи с решением и его пользой.",
-        "zh": "为什么设计师、前端、后端与 AI 需要 DFC Bridge：一个交付故事说明疑问、决策与各方收益之间的关系。"
+        "en": "Why Actoglyph matters to designers, frontend, backend and AI: one handoff story connects each uncertainty to a decision and its benefit.",
+        "ru": "Зачем Actoglyph дизайнеру, frontend, backend и ИИ: одна история связывает каждый вопрос передачи с решением и его пользой.",
+        "zh": "为什么设计师、前端、后端与 AI 需要 Actoglyph：一个交付故事说明疑问、决策与各方收益之间的关系。"
       }
     }
   ]

@@ -267,7 +267,7 @@ for (const locale of manifest.locales) {
     assert(!/<script\b/u.test(svg));
     if (advancedConcepts.includes(concept)) {
       assert(!/<foreignObject\b/u.test(svg), `${concept}-${locale}: readable native SVG text, not a foreignObject fallback`);
-      assert(!/NO BLIND SPOTS|DFC Bridge READY/u.test(svg), 'an overview cannot certify complete checker coverage or readiness');
+      assert(!/NO BLIND SPOTS|(?:DFC Bridge|Actoglyph) READY/u.test(svg), 'an overview cannot certify complete checker coverage or readiness');
       if (locale === 'en') {
         assert.equal(readFileSync(resolve(root, `assets/diagrams/${concept}.svg`), 'utf8'), svg, `${concept}: historical URL shares the canonical English export`);
         const png = await sharp(resolve(root, `assets/diagrams/${concept}.png`)).metadata();

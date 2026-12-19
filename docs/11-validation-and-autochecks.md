@@ -58,11 +58,11 @@ extract design tree
   -> emit report with rule IDs, severity, location, and fix hints
 ```
 
-Native Figma Sections are transparent only during page-root discovery. The validator does not inherit their names/tags, serialize them into the DFC Bridge page tree, or use them to suppress layout rules. It stops root discovery at ordinary `FRAME`/`GROUP` wrappers, then validates only the discovered tagged roots and their own subtrees.
+Native Figma Sections are transparent only during page-root discovery. The validator does not inherit their names/tags, serialize them into the Actoglyph page tree, or use them to suppress layout rules. It stops root discovery at ordinary `FRAME`/`GROUP` wrappers, then validates only the discovered tagged roots and their own subtrees.
 
 ## Check selected section
 
-**Check selected section** is a separate audit mode for a new DFC Bridge section inside a legacy/non-DFC Bridge host. It must not run the page pipeline with fabricated metadata.
+**Check selected section** is a separate audit mode for a new Actoglyph section inside a legacy/non-Actoglyph host. It must not run the page pipeline with fabricated metadata.
 
 ```text
 read explicit selection
@@ -149,7 +149,7 @@ For `layout.section-missing-auto-layout`, automatic means a non-page FRAME or CO
 
 ```json
 {
-  "methodology": "DFC Bridge",
+  "methodology": "Actoglyph",
   "status": "not-ready",
   "summary": {
     "errors": 3,
@@ -173,7 +173,7 @@ For a section-scoped report, include the boundary and unfinished evidence rather
 
 ```json
 {
-  "methodology": "DFC Bridge",
+  "methodology": "Actoglyph",
   "mode": "section",
   "status": "partial",
   "scope": {
@@ -217,7 +217,7 @@ Use before approving a handoff. Review the applicable rules below using their de
 
 ### Adapter certification check
 
-Use to prove that a target implementation path supports DFC Bridge:
+Use to prove that a target implementation path supports Actoglyph:
 
 - supported tags;
 - supported actions;

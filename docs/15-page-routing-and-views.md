@@ -196,7 +196,7 @@ catalog [page=catalog] [route=/catalog] [bp=320] [view=empty]
 
 ## Validator rules
 
-A DFC Bridge validator should report:
+A Actoglyph validator should report:
 
 - page root has no route as Draft TODO, not a hard error;
 - route value is not a production URL/path when route is specified;

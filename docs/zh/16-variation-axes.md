@@ -1,6 +1,6 @@
 # 变化轴
 
-两个画框可能因为屏幕变窄、语言改变或数据尚未加载而不同。比较它们之前，先说明原因。DFC Bridge 把每个独立原因称为一个**轴**；宽度不能解释未经声明的内容或行为变化。
+两个画框可能因为屏幕变窄、语言改变或数据尚未加载而不同。比较它们之前，先说明原因。Actoglyph 把每个独立原因称为一个**轴**；宽度不能解释未经声明的内容或行为变化。
 
 <figure class="bridge-lesson-figure bridge-lesson-diagram">
 <img src="../../assets/tutorial/diagrams/axes-zh.svg" alt="上方是页面视图与宽度矩阵，下方分别是原生按钮变体和状态动作目标" loading="lazy" width="481" height="853" />

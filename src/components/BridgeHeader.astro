@@ -252,6 +252,7 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/u, '');
   }
 
   @media (max-width: 84rem) {
+    .bridge-header-search { margin-inline-start: auto; }
     .bridge-primary-nav {
       display: none;
     }
@@ -273,18 +274,17 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/u, '');
     }
 
     .bridge-title-wrapper {
-      width: 2.75rem;
+      width: min(10rem, 49vw);
     }
 
     .bridge-title-wrapper :global(.site-title) {
-      width: 2.75rem;
+      width: 100%;
       height: 2.75rem;
       align-items: center;
     }
 
     .bridge-title-wrapper :global(.site-title img) {
-      width: 9.44rem !important;
-      max-width: none !important;
+      width: 100% !important;
     }
 
     .bridge-header-search {

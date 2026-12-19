@@ -1,4 +1,4 @@
-# Why DFC Bridge matters
+# Why Actoglyph matters
 
 The design—desktop and mobile:
 
@@ -9,7 +9,7 @@ The design—desktop and mobile:
 
 The design looks good. Frontend, backend and AI still guess: what to build, where data comes from and where buttons lead.
 
-DFC Bridge does not dictate design. Hand off **decisions, not guesses**.
+Actoglyph does not dictate design. Hand off **decisions, not guesses**.
 
 <a class="bridge-lesson-download" href="../assets/tutorial/dfc-bridge-workshop.fig" download="dfc-bridge-workshop.fig"><span aria-hidden="true">↓</span> Download the design <span class="bridge-lesson-download-format">.fig</span></a>
 
@@ -171,7 +171,7 @@ The heading stays text. `workshop-art [decor] [asset]` stays one image. Do not f
 
 Examples, not a working prototype.
 
-`State=default/hover/pressed/disabled` are Figma variants, not DFC tags or page views. Focus is independent: `Focus visible=true` can coexist with `hover` and `pressed`.
+`State=default/hover/pressed/disabled` are Figma variants, not Actoglyph tags or page views. Focus is independent: `Focus visible=true` can coexist with `hover` and `pressed`.
 
 The disabled condition and owner belong in the implementation contract. No loading state: modal and anchor, not an asynchronous request.
 

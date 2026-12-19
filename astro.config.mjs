@@ -12,16 +12,16 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     starlight({
-      title: { ru: 'DFC Bridge', en: 'DFC Bridge', 'zh-CN': 'DFC Bridge' },
+      title: { ru: 'Actoglyph', en: 'Actoglyph', 'zh-CN': 'Actoglyph' },
       description:
-        'DFC Bridge is a methodology for interface designs that can be implemented without guesswork.',
+        'Actoglyph is a methodology for interface designs that can be implemented without guesswork.',
       logo: {
-        light: '/assets/brand/dfc-bridge-lockup-light.svg',
-        dark: '/assets/brand/dfc-bridge-lockup-dark.svg',
-        alt: 'DFC Bridge',
+        light: '/assets/brand/actoglyph-lockup-light.svg',
+        dark: '/assets/brand/actoglyph-lockup-dark.svg',
+        alt: 'Actoglyph',
         replacesTitle: true,
       },
-      favicon: '/assets/brand/dfc-bridge-mark.svg',
+      favicon: '/assets/brand/actoglyph-mark.svg',
       defaultLocale: 'ru',
       locales: {
         ru: { label: 'Русский', lang: 'ru' },

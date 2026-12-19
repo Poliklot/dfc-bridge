@@ -44,7 +44,7 @@ Figma 中的值是测试样例，不等于数据结构、最大长度、精度�
 
 ## 图层标签简短，完整契约结构化
 
-图层名称和现有 DFC Bridge 标签只保留评审所需的定位信息：
+图层名称和现有 Actoglyph 标签只保留评审所需的定位信息：
 
 ```text
 revenue [section=revenue-overview]
@@ -82,7 +82,7 @@ revenue [section=revenue-overview]
 
 这里的 `revenue-chart` 和 `revenue-table` 提供同一组实际值与目标值。改变 `period-filter` 还需要[反应契约](22-state-machines-and-reactions.md)：加载什么、保留什么、如何报告失败。仅有数据记录并未定义这次交互。
 
-结构化元数据可版本化、可评审，并且不依赖目标平台。它可以存于 Figma 插件数据、伴随文件或适配器载荷中，但必须引用稳定的 DFC Bridge 标识，并与设计一起交付。
+结构化元数据可版本化、可评审，并且不依赖目标平台。它可以存于 Figma 插件数据、伴随文件或适配器载荷中，但必须引用稳定的 Actoglyph 标识，并与设计一起交付。
 
 ## 表格
 

@@ -1,6 +1,6 @@
 # 设计师快速起步
 
-DFC Bridge 约定如何读懂设计。Figma 保存布局与外观，稳定名称和简短标签补充缺失的含义，让别人不问作者也能找到设计决定。
+Actoglyph 约定如何读懂设计。Figma 保存布局与外观，稳定名称和简短标签补充缺失的含义，让别人不问作者也能找到设计决定。
 
 从一个真实页面开始，不必先读完整规范。以下五步说明基本关系，其余交付要求再用清单检查。
 
@@ -127,6 +127,6 @@ contact-button [action=modal:contact-modal]
 
 ## 下一步
 
-- [DFC Bridge 示例](../examples/README.md)
+- [Actoglyph 示例](../examples/README.md)
 - [设计师清单](17-designer-checklist.md)
 - [完整检查](08-preflight-checklist.md)

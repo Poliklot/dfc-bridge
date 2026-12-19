@@ -1,8 +1,8 @@
 {
   "$schema": "./tags.schema.json",
-  "methodology": "DFC Bridge",
+  "methodology": "Actoglyph",
   "schemaVersion": "1.0.0",
-  "description": "Canonical registry of DFC Bridge layer-name tags and the boundary with structured Figma metadata and namespaced bridge contracts.",
+  "description": "Canonical registry of Actoglyph layer-name tags and the boundary with structured Figma metadata and namespaced bridge contracts.",
   "statusLevels": [
     "stable",
     "experimental",
@@ -54,9 +54,9 @@
         ]
       },
       "notes": {
-        "en": "A DFC Bridge page root always uses native Auto Layout and must never carry [asset]. It may sit directly on the Figma page or below native Figma SECTION canvas organizers; those organizers are transparent and contribute no DFC Bridge context.",
-        "ru": "Корень страницы DFC Bridge всегда использует нативный Auto Layout и никогда не содержит [asset]. Он может лежать прямо на странице Figma или под нативными организаторами SECTION Figma; такие организаторы прозрачны и не передают контекст DFC Bridge.",
-        "zh": "DFC Bridge 页面根必须使用原生 Auto Layout，不能带有 [asset]。它可以直接位于 Figma 页面下，也可以位于原生 Figma SECTION 画布分区下。查找页面根时会穿过这些分区，但分区本身不提供 DFC Bridge 上下文。"
+        "en": "A Actoglyph page root always uses native Auto Layout and must never carry [asset]. It may sit directly on the Figma page or below native Figma SECTION canvas organizers; those organizers are transparent and contribute no Actoglyph context.",
+        "ru": "Корень страницы Actoglyph всегда использует нативный Auto Layout и никогда не содержит [asset]. Он может лежать прямо на странице Figma или под нативными организаторами SECTION Figma; такие организаторы прозрачны и не передают контекст Actoglyph.",
+        "zh": "Actoglyph 页面根必须使用原生 Auto Layout，不能带有 [asset]。它可以直接位于 Figma 页面下，也可以位于原生 Figma SECTION 画布分区下。查找页面根时会穿过这些分区，但分区本身不提供 Actoglyph 上下文。"
       }
     },
     {

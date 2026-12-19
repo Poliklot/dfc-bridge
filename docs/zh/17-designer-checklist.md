@@ -49,7 +49,7 @@
 
 - [ ] 没有参与制作的人无需会议就能找到交付的页面或区块、上下文、动作、目标和可编辑资源。
 
-如果答案仍在聊天记录中，请把它补充到文件，或记录为有负责人的待解决问题。在 [DFC Bridge Assistant](https://www.figma.com/community/plugin/1654485530503673254) 中，整页运行 **Check page**，所选区块根运行 **Check selected section**。修正后重新检查，并保留外部依赖及其负责人。源文件报告无问题，不代表宿主页面或实现已通过验收。
+如果答案仍在聊天记录中，请把它补充到文件，或记录为有负责人的待解决问题。在 [Actoglyph Assistant](https://www.figma.com/community/plugin/1654485530503673254) 中，整页运行 **Check page**，所选区块根运行 **Check selected section**。修正后重新检查，并保留外部依赖及其负责人。源文件报告无问题，不代表宿主页面或实现已通过验收。
 
 ## 需要严格检查时
 

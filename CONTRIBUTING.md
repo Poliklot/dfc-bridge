@@ -1,6 +1,6 @@
-# Contributing to DFC Bridge
+# Contributing to Actoglyph
 
-DFC Bridge accepts improvements to the public methodology, documentation, schemas, validator catalog, examples, and site. The Figma plugin implementation is private and is not part of this repository.
+Actoglyph accepts improvements to the public methodology, documentation, schemas, validator catalog, examples, and site. The Figma plugin implementation is private and is not part of this repository.
 
 ## Source of truth
 

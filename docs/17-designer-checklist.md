@@ -49,7 +49,7 @@ See [components](14-components-and-ui-kit.md) and [content and overflow](07-heig
 
 - [ ] A person who did not prepare the file can find the declared page or section, its contexts, actions, targets, and editable resources without a call.
 
-If one answer still lives in chat, add it to the file or record it as an owned open question. In [DFC Bridge Assistant](https://www.figma.com/community/plugin/1654485530503673254), run **Check page** for a page or **Check selected section** for the selected section roots. Fix findings and rerun. Keep external dependencies with their owners; a clean source report does not approve the host page or the implementation.
+If one answer still lives in chat, add it to the file or record it as an owned open question. In [Actoglyph Assistant](https://www.figma.com/community/plugin/1654485530503673254), run **Check page** for a page or **Check selected section** for the selected section roots. Fix findings and rerun. Keep external dependencies with their owners; a clean source report does not approve the host page or the implementation.
 
 ## For a stricter review
 

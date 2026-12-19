@@ -50,6 +50,7 @@ const informalPattern =
 const allowedHeadingWords = new Set([
   'DFC',
   'Bridge',
+  'Actoglyph',
   'Figma',
   'UI',
   'Kit',
@@ -93,7 +94,7 @@ for (const file of files) {
       /^\d+\. \*\*[BRIDGE] — (Breakpoints|Roles|Identity|Dependencies|Geometry|Exceptions):/u.test(
         candidateLine,
       ) ||
-      /^- \*\*DFC Bridge (Contract|Preflight|Adapter|Linter|Exception|ready)/u.test(sourceLine);
+      /^- \*\*Actoglyph (Contract|Preflight|Adapter|Linter|Exception|ready)/u.test(sourceLine);
 
     const terminologyFile = fileName.endsWith('18-terminologiya.md');
 

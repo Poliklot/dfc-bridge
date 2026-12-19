@@ -3,24 +3,24 @@ import { test, expect } from '@playwright/test';
 const base = '/dfc-bridge';
 const copy = {
   ru: {
-    lang: 'ru', title: 'Страница не найдена · DFC Bridge', eyebrow: '404 · путь не найден',
+    lang: 'ru', title: 'Страница не найдена · Actoglyph', eyebrow: '404 · путь не найден',
     heading: 'Здесь нет страницы.',
-    description: 'Адрес мог измениться. Вернитесь к карте DFC Bridge и продолжите с нужной задачи.',
-    action: 'Открыть DFC Bridge', footer: 'Страница не найдена · Вернуться к документации DFC Bridge.',
+    description: 'Адрес мог измениться. Вернитесь к карте Actoglyph и продолжите с нужной задачи.',
+    action: 'Открыть Actoglyph', footer: 'Страница не найдена · Вернуться к документации Actoglyph.',
     languages: 'Выбрать язык',
   },
   en: {
-    lang: 'en', title: 'Page not found · DFC Bridge', eyebrow: '404 · path not found',
+    lang: 'en', title: 'Page not found · Actoglyph', eyebrow: '404 · path not found',
     heading: 'There is no page here.',
-    description: 'The address may have changed. Return to the DFC Bridge overview and choose your next task.',
-    action: 'Open DFC Bridge', footer: 'Page not found · Return to the DFC Bridge documentation.',
+    description: 'The address may have changed. Return to the Actoglyph overview and choose your next task.',
+    action: 'Open Actoglyph', footer: 'Page not found · Return to the Actoglyph documentation.',
     languages: 'Choose a language',
   },
   zh: {
-    lang: 'zh-CN', title: '页面未找到 · DFC Bridge', eyebrow: '404 · 路径未找到',
+    lang: 'zh-CN', title: '页面未找到 · Actoglyph', eyebrow: '404 · 路径未找到',
     heading: '这里没有页面。',
-    description: '地址可能已更改。请返回 DFC Bridge 概览，选择要继续的任务。',
-    action: '打开 DFC Bridge', footer: '页面未找到 · 返回 DFC Bridge 文档。',
+    description: '地址可能已更改。请返回 Actoglyph 概览，选择要继续的任务。',
+    action: '打开 Actoglyph', footer: '页面未找到 · 返回 Actoglyph 文档。',
     languages: '选择语言',
   },
 };

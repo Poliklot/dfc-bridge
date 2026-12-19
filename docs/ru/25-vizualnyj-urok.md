@@ -1,4 +1,4 @@
-# Зачем нужен DFC Bridge
+# Зачем нужен Actoglyph
 
 Макет: desktop и mobile.
 
@@ -9,7 +9,7 @@
 
 Frontend, backend и ИИ гадают: что собирать, откуда данные и куда ведут кнопки?
 
-DFC Bridge не диктует дизайн. Передаём **решения, а не догадки**.
+Actoglyph не диктует дизайн. Передаём **решения, а не догадки**.
 
 <a class="bridge-lesson-download" href="../../assets/tutorial/dfc-bridge-workshop.fig" download="dfc-bridge-workshop.fig"><span aria-hidden="true">↓</span> Скачать макет <span class="bridge-lesson-download-format">.fig</span></a>
 
@@ -171,7 +171,7 @@ Frontend знает, что собирать. ИИ не ищет «самый fi
 
 Это образцы, не работающий прототип.
 
-`State=default/hover/pressed/disabled` — варианты Figma, не DFC-теги или виды страницы. Фокус независим: `Focus visible=true` может сочетаться с `hover` и `pressed`.
+`State=default/hover/pressed/disabled` — варианты Figma, не Actoglyph-теги или виды страницы. Фокус независим: `Focus visible=true` может сочетаться с `hover` и `pressed`.
 
 Условие отключения и его владелец — в контракте реализации. Загрузки нет: окно и якорь, не запрос.
 

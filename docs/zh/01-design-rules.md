@@ -1,6 +1,6 @@
 # 设计规则
 
-DFC Bridge 只补充 Figma 没有保存的含义。文件本身仍然是布局、尺寸、样式、层级和组件数据的唯一来源。
+Actoglyph 只补充 Figma 没有保存的含义。文件本身仍然是布局、尺寸、样式、层级和组件数据的唯一来源。
 
 
 <figure class="bridge-lesson-figure bridge-lesson-diagram">
@@ -48,7 +48,7 @@ home [page=home] [bp=1440] [view=default]
 
 ## 7. 不绑定具体平台
 
-DFC Bridge 描述含义、关系和限制，不要求特定前端框架。实现细节放入结构化契约或实现记录。
+Actoglyph 描述含义、关系和限制，不要求特定前端框架。实现细节放入结构化契约或实现记录。
 
 ## 交付就绪
 
