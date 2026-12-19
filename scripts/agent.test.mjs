@@ -203,3 +203,11 @@ test('SPEC-24 T03/T06/T07 identically labelled forms cannot share state by name,
   assert.equal(card.machines[0].machine.transitions[0].focus.returnTo,'opener');
   assert.equal(card.runtime,'not-checked');
 });
+
+import canonicalExample from '../validator/examples/bridge-contract.valid.json' with {type:'json'};
+import { pendingReviews } from '../validator/behavior.mjs';
+test('the canonical list of filter outcomes has both branches and still needs retry and cancellation',()=>{
+  const t=canonicalExample.bridge.interaction.stateMachines.flatMap(m=>m.transitions).find(t=>t.id==='apply-filters');
+  assert.deepEqual(pendingReviews(t),['cancel','retry']);
+  assert.deepEqual(pendingReviews({...t,outcomes:[{when:'success'},{when:'error'}]}),['success','failure','cancel','retry']);
+});

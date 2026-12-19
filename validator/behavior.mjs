@@ -1,5 +1,28 @@
 import { inspectContractReference, readHandoffBundle, MAX_CONTRACT_ASSOCIATION_BYTES } from './contract-association.mjs';
 
+// Both canonical encodings occur in real contracts. A condition alone
+// labels a branch but does not describe what to do when it occurs.
+export function pendingReviews(t) {
+  if (!t.pending) return [];
+  const branches = new Map();
+  const outcomes = t.outcomes;
+  for (const [key,body] of Object.entries(outcomes || {})) {
+    const name = Array.isArray(outcomes) ? body?.when : key;
+    if (typeof name !== 'string' || !body || typeof body !== 'object' ||
+        !Object.keys(body).some(field=>field!=='when')) continue;
+    const kind = name==='error' ? 'failure' : name;
+    if (!branches.has(kind)) branches.set(kind,[]);
+    branches.get(kind).push(body);
+  }
+  const missing = [];
+  if (!t.to && !branches.has('success')) missing.push('success');
+  if (!branches.has('failure')) missing.push('failure');
+  if (!t.pending.cancel && !branches.has('cancel') && !t.concurrency?.cancel) missing.push('cancel');
+  if (!Object.keys(t.concurrency || {}).length && !t.pending.duplicateEvent) missing.push('concurrency');
+  if (!branches.get('failure')?.every(row=>row.retry)) missing.push('retry');
+  return missing;
+}
+
 // A saved reaction, a tag, a component pin and an authored machine describe
 // different kinds of evidence. Never evaluate guards or infer from labels.
 export function describeBehavior(bridge) {
@@ -9,17 +32,10 @@ export function describeBehavior(bridge) {
     let opaque = false;
     const gaps = [];
     for (const t of machine.transitions) {
-      const missing = [];
+      const missing = pendingReviews(t);
       const outcomes = t.outcomes;
       if (!t.to || outcomes) opaque = true;
       if (t.to) for (const id of [].concat(t.from)) edges.get(id).push(t.to);
-      if (t.pending) {
-        if (!t.to && !Object.keys(outcomes?.success || {}).length) missing.push('success');
-        if (!Object.keys(outcomes?.failure || {}).length) missing.push('failure');
-        if (!t.pending.cancel && !outcomes?.cancel && !t.concurrency?.cancel) missing.push('cancel');
-        if (!Object.keys(t.concurrency || {}).length && !t.pending.duplicateEvent) missing.push('concurrency');
-        if (!outcomes?.failure?.retry) missing.push('retry');
-      }
       for (const branch of [t.pending, ...Object.values(outcomes || {})]) {
         if (typeof branch?.to === 'string' && !edges.has(branch.to)) missing.push('target:' + branch.to);
       }
