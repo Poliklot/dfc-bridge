@@ -5,7 +5,7 @@ description: Read or prepare a Figma design handoff with Actoglyph (formerly DFC
 
 # Actoglyph
 
-Use a trusted copy of the [open methodology](https://github.com/Poliklot/dfc-bridge/tree/88396de622c1fbd79adda978c5e65ca24b042b55) with Node.js 22.23.4 or newer. Run commands from its root. The CLI needs no install, account, API key or network. A standalone `actoglyph.mjs` built from the same source can replace `bin/actoglyph.mjs`.
+Use Node.js 22.23.4 or newer with a trusted [Actoglyph distribution](https://github.com/Poliklot/dfc-bridge/tree/43c1bd49b9111de365bd53cfc75c37c7c9a5aa84). From a source checkout, run commands at its root. For a download, start with `agent.json` beside this guide. Check the CLI and guide against the SHA-256 values from a trusted copy of the manifest. Run commands from the directory containing the downloaded files. The standalone CLI needs no installation, account, API key or network.
 
 ## Use an existing local MCP connection
 

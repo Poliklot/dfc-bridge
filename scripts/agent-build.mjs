@@ -20,7 +20,10 @@ for (const name of ['actoglyph.mjs','actoglyph-mcp.mjs']) {
   }
   await writeFile(resolve(dist,name),outputFiles[0].text+'\n'+notices.join('\n')+'\n');
 }
-const skill = await readFile('skills/actoglyph/SKILL.md');
+// The project skill uses source paths. Downloadable tools and the ZIP are flat.
+const skill = (await readFile('skills/actoglyph/SKILL.md','utf8'))
+  .replace('`agent.json`','[agent.json](./agent.json)')
+  .replaceAll('node bin/actoglyph.mjs','node actoglyph.mjs');
 await writeFile(resolve(dist,'SKILL.md'),skill);
 const examples = new Map((await getStaticPaths()).map(entry => ['examples/'+entry.params.file+'.json',Buffer.from(entry.props.body)]));
 const files = {};

@@ -12,12 +12,20 @@ test('discover and use the exact downloadable CLI offline with the public exampl
   const read = path => readFile(resolve('dist',path),'utf8');
   const index = await read('llms.txt');
   const metadata = JSON.parse(await read('agent.json'));
+  const skill=await read(metadata.skill);
+  assert.ok(skill.includes('](./agent.json)'));
+  assert.ok(!skill.includes('node bin/'));
+  assert.ok(skill.includes('node '+metadata.cli+' demo auto | node '+metadata.cli+' inspect hero'));
   for (const [file,entry] of Object.entries(metadata.files)) {
     assert.ok(index.includes('/'+file+')'));
-    assert.equal(createHash('sha256').update(await read(file)).digest('hex'),entry.sha256);
+    const body=await read(file);
+    assert.equal(Buffer.byteLength(body),entry.bytes);
+    assert.equal(createHash('sha256').update(body).digest('hex'),entry.sha256);
   }
   for(const locale of ['ru','en','zh']){
     const html = await read(locale+'/index.html');
+    assert.match(html,/<link [^>]*rel="describedby"[^>]*href="[^"]*\/agent\.json"/u);
+    assert.match(html,/<link [^>]*rel="help"[^>]*href="[^"]*\/llms\.txt"/u);
     for (const name of ['SKILL.md','actoglyph.mjs','actoglyph-mcp.mjs','llms.txt','agent.json']) assert.ok(html.includes('/'+name+'"'));
   }
   const run = (args,input) => JSON.parse(execFileSync(process.execPath,[resolve('dist',metadata.cli), ...args], {cwd:tmpdir(),input,encoding:'utf8'}));
