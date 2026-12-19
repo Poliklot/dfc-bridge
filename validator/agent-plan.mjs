@@ -23,7 +23,15 @@ function destinations({nodes,elements,byRef}) {
   const resolved = [], conflicts = [];
   const groups = new Map();
   const overlap = new Map();
-  for (const [ref,qs] of byRef) if (qs.length>1) overlap.set(ref,qs.map(q=>q.id));
+  for (const [ref,qs] of byRef) if (qs.length>1) {
+    overlap.set(ref,qs.map(q=>q.id));
+    const decided=qs.filter(q=>['answered','closed'].includes(q.status));
+    if (new Set(decided.map(q=>q.decisionLink)).size>1) {
+      // Refer to the authored records once. A shared scope alone cannot prove
+      // that the answers mean the same thing or that the newer one wins.
+      conflicts.push({ref,reason:'competing-decisions',questionIds:decided.map(q=>q.id)});
+    }
+  }
   for (const [ref,element] of elements) {
     const kind = element.role.kind;
     if (!['link','control'].includes(kind)) continue;
@@ -76,7 +84,7 @@ function decisions(index,bundle,supplied) {
     id:machine.id,scope:machine.scope ?? null,path:'/bridge/interaction/stateMachines/'+i,gaps
   }));
   const answers = index.questions.filter(q=>['answered','closed'].includes(q.status)).map(q=>({
-    id:q.id,decisionLink:q.decisionLink ?? null,evidence:'unavailable'
+    id:q.id,path:q.path,refs:q.refs,decisionLink:q.decisionLink ?? null,evidence:'unavailable'
   }));
   const inherited = [];
   if (supplied !== undefined && !index.elements.get(supplied.key)?.template?.contractRef) throw new Error('unknown-pin');
@@ -148,7 +156,7 @@ function workGraph({b,nodes,elements,questions},report,plan) {
   for (const {ref,status} of plan.inherited) if (status!=='pinned') flag(ref,{kind:'template',status});
   for (const {id,gaps} of plan.machines) if (gaps.length) flag(id,{kind:'incomplete-transitions'});
   for (const {ref,status} of plan.destinations) flag(ref,{kind:'destination',status});
-  for (const {ref} of plan.conflicts) flag(ref,{kind:'different-targets'});
+  for (const {ref,reason} of plan.conflicts) flag(ref,{kind:reason});
   for (const unit of queue) for (const ref of consumers.get(unit.ref) || []) {
     const target=units.get(ref);
     if (target.eligibility==='blocked' || target.eligibility===unit.eligibility) continue;

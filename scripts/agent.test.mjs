@@ -211,3 +211,20 @@ test('the canonical list of filter outcomes has both branches and still needs re
   assert.deepEqual(pendingReviews(t),['cancel','retry']);
   assert.deepEqual(pendingReviews({...t,outcomes:[{when:'success'},{when:'error'}]}),['success','failure','cancel','retry']);
 });
+
+test('SPEC-29 answers on the same scope retain both addresses, a different owner is never queried by label',async()=>{
+  const edited=await revise(b=>{
+    const q=b.openQuestions[0];
+    Object.assign(q,{status:'answered',decisionLink:'https://example.invalid/first'});
+    b.openQuestions.push({...q,id:'second',decisionLink:'https://example.invalid/other'},
+      {...q,id:'other-control',scope:['home']});
+  });
+  const result=await planForAgent(edited);
+  assert.deepEqual(result.conflicts,[{ref:'contact',reason:'competing-decisions',questionIds:['contact-action','second']}]);
+  assert.deepEqual(result.answers.filter(a=>a.refs.includes('contact')).map(a=>a.decisionLink),
+    ['https://example.invalid/first','https://example.invalid/other']);
+  assert.ok(result.answers.every(a=>a.evidence==='unavailable'));
+  assert.equal(result.destinations[0].status,'reconcile');
+  assert.equal(result.work.units.find(u=>u.ref==='contact').eligibility,'needs-review');
+  assert.equal(result.runtime,'not-checked');
+});
