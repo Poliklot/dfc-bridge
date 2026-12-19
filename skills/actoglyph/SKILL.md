@@ -26,6 +26,8 @@ For user input, inspect the index first. Pick an exact `bridgeKey` from `identit
 
 ## Decide what can proceed
 
+When resuming a task over MCP, call `actoglyph_plan` again with both `digest` and `snapshotRevision` from your prior plan. If either has changed, discard the prior eligibility, read `actoglyph_index` and request a new plan. Check every incoming cause. A cycle can lead back to a visited unit, so track visited refs. Review competing decisions by question ID and show the owner both links without opening them.
+
 Read `work.units` in the plan. Follow `reasons[].via` through `work.edges` to the original question. In the example, both Contact instances share `contact-action`. Keep the action blocked while preparing the independent Hero. Treat `scoped-work` as a check of declared dependencies only. Review missing evidence and verify runtime behavior separately.
 
 Use `resolved` for exact layer targets. Ask once per unresolved destination group. Check affected contexts and local overrides. For `review-existing` open the referenced question before creating one. For `reconcile` compare all IDs in `overlaps`. Review differing targets in `conflicts`. Never infer an answer from a link, a label, or a status.

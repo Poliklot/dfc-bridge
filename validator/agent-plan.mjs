@@ -127,7 +127,7 @@ function workGraph({b,nodes,elements,questions},report,plan) {
   };
   for (const id of elements.keys()) add(id,'identity');
   for (const c of b.structure.contexts) add(c.id,'context');
-  for (const r of b.lifecycle.requirements) add(r.id,'requirement');
+  for (const r of b.lifecycle.requirements) add(typeof r==='string'?r:r.id,'requirement');
   for (const d of b.context.externalDependencies || []) {
     add(d.id,'external');
     flag(d.id,{kind:'external',status:d.status});
@@ -138,10 +138,18 @@ function workGraph({b,nodes,elements,questions},report,plan) {
     else flag(m.id,{kind:'unscoped-machine'});
     for (const t of m.transitions) if (typeof t.event==='object') edge(t.event.source,m.id,'event-source');
   }
+  const sourceOwners=new Map();
+  for (const [ref,e] of elements) for (const {nodeId} of e.designInstance.sourceNodes) {
+    if (!sourceOwners.has(nodeId)) sourceOwners.set(nodeId,new Set());
+    sourceOwners.get(nodeId).add(ref);
+  }
   for (const [ref,e] of elements) {
     for (const {contextId,nodeId} of e.designInstance.sourceNodes) {
       edge(contextId,ref,'source-context');
       const n = nodes.get(nodeId);
+      if (n?.type==='INSTANCE') {
+        for (const owner of sourceOwners.get(n.mainComponentId)||[]) if (owner!==ref) edge(owner,ref,'main-component');
+      }
       if (!n || (n.type==='INSTANCE' && !nodes.has(n.mainComponentId))) flag(ref,{kind:'unavailable-node',nodeId});
     }
   }
@@ -151,22 +159,33 @@ function workGraph({b,nodes,elements,questions},report,plan) {
   }
   for (const q of questions) {
     const open=!['answered','closed'].includes(q.status);
-    for (const ref of q.refs) flag(ref,{kind:open?'question':'unavailable-decision',id:q.id},q.blocking && open);
+    const fallback=open && !q.blocking;
+    const validFallback=!!(q.fallback?.trim() && (q.due || q.reviewAt?.trim()));
+    for (const ref of q.refs) flag(ref,{kind:open?'question':'unavailable-decision',id:q.id,
+      ...(fallback ? {fallback:validFallback?'owner-review-required':'missing'} : {})},open && (q.blocking || !validFallback));
   }
   for (const {ref,status} of plan.inherited) if (status!=='pinned') flag(ref,{kind:'template',status});
   for (const {id,gaps} of plan.machines) if (gaps.length) flag(id,{kind:'incomplete-transitions'});
   for (const {ref,status} of plan.destinations) flag(ref,{kind:'destination',status});
   for (const {ref,reason} of plan.conflicts) flag(ref,{kind:reason});
+  // Propagate the strongest restriction. Keep every distinct incoming cause,
+  // even when a different prerequisite already blocked the same unit.
   for (const unit of queue) for (const ref of consumers.get(unit.ref) || []) {
     const target=units.get(ref);
     if (target.eligibility==='blocked' || target.eligibility===unit.eligibility) continue;
-    flag(ref,{kind:'dependency',via:unit.ref},unit.eligibility==='blocked');
+    target.eligibility=unit.eligibility;
+    queue.push(target);
+  }
+  for (const {from,to} of edges) if (from!==to && units.get(from).eligibility!=='scoped-work') {
+    units.get(to).reasons.push({kind:'dependency',via:from});
   }
   return {edges,units:[...units.values()],coverage:'declared-edges-only'};
 }
 
-export async function planForAgent(input,supplied) {
+export async function planForAgent(input,supplied,expected) {
   const {bundle, report} = await readHandoffBundle(input);
+  if (expected!==undefined && (expected?.digest!==report.contractSha256 ||
+      expected?.snapshotRevision!==bundle.snapshot.revision)) throw new Error('stale-plan');
   const index = indexBundle(bundle);
   const result = {
     status:report.status, scope:report.scope, snapshotRevision:report.snapshotRevision,

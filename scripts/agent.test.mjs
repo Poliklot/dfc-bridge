@@ -228,3 +228,21 @@ test('SPEC-29 answers on the same scope retain both addresses, a different owner
   assert.equal(result.work.units.find(u=>u.ref==='contact').eligibility,'needs-review');
   assert.equal(result.runtime,'not-checked');
 });
+
+test('SPEC-28 shared prerequisites, requirement strings and stale authorization checks',async()=>{
+  const edited=await revise(b=>{
+    b.lifecycle.requirements=['required'];
+    const m=b.interaction.stateMachines[0];
+    m.transitions[0].event={type:'click',source:'contact'};
+    m.transitions[1].event={type:'retry',source:'required'};
+    b.openQuestions.push({...b.openQuestions[0],id:'second',scope:['required']});
+  });
+  const plan=await planForAgent(edited);
+  const machine=plan.work.units.find(u=>u.ref==='support-availability');
+  assert.deepEqual(machine.reasons.map(r=>r.via),['contact','required']);
+  assert.equal(machine.eligibility,'blocked');
+  assert.equal(plan.work.units.find(u=>u.ref==='home').eligibility,'scoped-work');
+  assert.deepEqual(await planForAgent(edited,undefined,plan),plan);
+  await assert.rejects(planForAgent(demo,undefined,plan),/stale-plan/);
+  await assert.rejects(planForAgent(edited,undefined,{digest:plan.digest}),/stale-plan/);
+});

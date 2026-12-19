@@ -53,6 +53,9 @@ test('standalone MCP discovers tools, scopes one file and refuses stale data',as
     assert.equal(card.structuredContent.card.machines[0].machine.transitions[0].to,'loading');
     const plan=(await call('actoglyph_plan')).structuredContent;
     assert.equal(plan.work.units.find(u=>u.ref==='contact').eligibility,'blocked');
+    const guard={digest:plan.digest,snapshotRevision:plan.snapshotRevision};
+    assert.deepEqual((await call('actoglyph_plan',guard)).structuredContent,plan);
+    assert.equal((await call('actoglyph_plan',{...guard,digest:'0'.repeat(64)})).isError,true);
     const machine=structuredClone(card.structuredContent.card.machines[0].machine);
     machine.transitions[0].to='failed';
     const proposal={bridgeKey:'hero',expectedDigest:index.digest,snapshotRevision:index.snapshotRevision,

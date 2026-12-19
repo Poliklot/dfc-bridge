@@ -49,13 +49,17 @@ async function start(path) {
         if (Buffer.byteLength(text)>limit) return failure('Choose a smaller scope.');
         return {content:[{type:'text',text}],structuredContent:data};
       } catch (error) {
+        if (name==='actoglyph_plan' && error.message==='stale-plan') return failure('Stale plan. Read actoglyph_index again before starting work.');
         if (name==='actoglyph_draft') return failure('Draft rejected. '+(error.code || error.message).slice(0,100));
         return failure('Unavailable for this scope. Check actoglyph_index and select an exact identity.');
       }
     });
   };
   register('actoglyph_index','Discover Figma handoff identities, revisions, coverage, states and open questions.',{},()=>index);
-  register('actoglyph_plan','Find independent implementation work, blocking decisions, affected layers and existing questions.',{},()=>planForAgent(bundle));
+  register('actoglyph_plan','Find independent work, blockers and exact dependencies. Before acting, pass both revisions from the previous plan to reject stale input.',{
+    digest:z.string().length(64).optional().describe('Prior contract digest'),
+    snapshotRevision:z.string().length(64).optional().describe('Prior snapshot revision')
+  },expected=>planForAgent(bundle,undefined,Object.keys(expected).length?expected:undefined));
   register('actoglyph_inspect','Read one Figma element with its actions, source evidence, data, motion and accessibility.',
     {bridgeKey:z.string().min(1).describe('Exact identity from actoglyph_index')},
     ({bridgeKey})=>inspectForAgent(bundle,bridgeKey));
