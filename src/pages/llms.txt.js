@@ -20,7 +20,7 @@ export function GET({site}) {
     '> Actoglyph (formerly DFC Bridge) carries Figma actions, state transitions, data, motion and open questions between design and coding agents.',
     '', '## Start here', '', ...links.map(([label, path]) => '- ['+label+']('+new URL(path,root).href+')'),
     '', '## Offline example', '', 'Run `node actoglyph.mjs demo auto | node actoglyph.mjs plan`. Read work.units, inspect the affected IDs and keep the unresolved contact action blocked.',
-    '', '## MCP', '', 'A client operator can configure a local stdio server with `node actoglyph-mcp.mjs bundle.json`. Start at actoglyph_index. Use actoglyph_plan for blockers and actoglyph_inspect for one bridgeKey. Restart after changing the bundle.',
+    '', '## MCP', '', 'A client operator can configure a local stdio server with `node actoglyph-mcp.mjs bundle.json`. Start at actoglyph_index. Use actoglyph_plan for blockers and actoglyph_inspect for one bridgeKey. Use actoglyph_draft to preview one authored behavior change. The CLI draft command returns the candidate bundle on stdout. Restart after changing the bundle.',
     '', '## Limits', '', 'Local checks use synthetic examples or an explicitly supplied bundle. They do not execute actions, approve implementation or upload designs.', ''
   ].join('\n'),{headers:{'Content-Type':'text/plain; charset=utf-8'}});
 }

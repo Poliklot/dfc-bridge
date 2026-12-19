@@ -26,7 +26,9 @@ Actoglyph — открытый язык описания интерфейсов 
 node bin/actoglyph.mjs demo auto | node bin/actoglyph.mjs inspect hero
 ```
 
-[SKILL.md](skills/actoglyph/SKILL.md) · [CLI](bin/actoglyph.mjs) · [JSON Schema](validator/bridge.schema.json)
+Чтобы подключить MCP, выполните по порядку `npm ci`, `npm run content:sync` и `node scripts/agent-build.mjs`. В настройках клиента укажите команду `node` и два аргумента — полные пути к `public/actoglyph-mcp.mjs` и одному разрешённому пакету. Клиент получит список элементов, план работы и карточку выбранного слоя. Изменение поведения можно проверить в памяти. Сервер читает один файл без записи в Figma. После изменения пакета перезапустите сервер.
+
+[Сервер MCP](bin/actoglyph-mcp.mjs) · [SKILL.md](skills/actoglyph/SKILL.md) · [CLI](bin/actoglyph.mjs) · [JSON Schema](validator/bridge.schema.json)
 
 ## С чего начать
 

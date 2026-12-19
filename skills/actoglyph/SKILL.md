@@ -5,7 +5,7 @@ description: Read or prepare a Figma design handoff with Actoglyph (formerly DFC
 
 # Actoglyph
 
-Use a trusted copy of the [open methodology](https://github.com/Poliklot/dfc-bridge/tree/b39ccd809a128b96f7d64942b57fea85945b48c0) with Node.js 22.23.4 or newer. Run commands from its root. The CLI needs no install, account, API key or network. A standalone `actoglyph.mjs` built from the same source can replace `bin/actoglyph.mjs`.
+Use a trusted copy of the [open methodology](https://github.com/Poliklot/dfc-bridge/tree/88396de622c1fbd79adda978c5e65ca24b042b55) with Node.js 22.23.4 or newer. Run commands from its root. The CLI needs no install, account, API key or network. A standalone `actoglyph.mjs` built from the same source can replace `bin/actoglyph.mjs`.
 
 ## Use an existing local MCP connection
 
@@ -37,6 +37,14 @@ For an explicitly supplied template contract, run `node bin/actoglyph.mjs plan c
 Use the authorized page or section. Read native IDs after editing. Preserve component ownership, local overrides, and empty drafts. Describe the click target and failure behavior explicitly. For async actions review duplicate input, retries, cancellation and focus. Include the data source and reduced-motion behavior where applicable. Give each unanswered decision a real owner, scope, safe fallback and review point.
 
 For an existing snapshot, supply exactly `snapshot`, `contract` and `contexts` in `source.json`. Use the complete authored contract and explicit pairs of `rootId` and `contextId`. See the [transfer contract](https://poliklot.github.io/dfc-bridge/en/reference/transfer-contract/#contract-association). Run `node bin/actoglyph.mjs bind < source.json` and capture stdout in a new file. Inspect it again before sharing. Keep original bytes. Show proposed changes and get approval before writing a design.
+
+### Propose one behavior change
+
+A linked draft supports a single complete record per revision. Call `actoglyph_draft` using the current `snapshotRevision`, `expectedDigest` from the index's `digest`, a new `revision`, an exact `bridgeKey`, `module` and `record`. Start from the inspected record so existing fields survive. Use `interaction` for a machine with matching `scope`, `data` for a display with matching `displayId` or `motion` for a sequence with matching `driver.source`.
+
+For the automatic retry example select `hero`, copy `card.machines[0].machine` and change the transition with ID `online` to target `failed`. Use revision `support-3`. Check the preview and keep the original digest. No question is closed and the source file stays intact.
+
+To obtain a portable draft, put the original bundle under `bundle` and the exact six arguments under `proposal` in a local request. Run `node bin/actoglyph.mjs draft < request.json`. Keep stdout in a new file only after exit 0. Inspect the new bundle, compare its digest with the MCP preview, review the changed behavior and check remaining blockers. A stale input requires rereading and reapplying the intended edit.
 
 ## Implement
 
