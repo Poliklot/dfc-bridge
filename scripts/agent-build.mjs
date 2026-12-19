@@ -1,3 +1,4 @@
+import { usage } from '../bin/usage.mjs';
 import { repository } from '../src/product.mjs';
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
@@ -19,12 +20,17 @@ for (const name of ['actoglyph.mjs','actoglyph-mcp.mjs']) {
     const license=await readFile(resolve(dir,'LICENSE'),'utf8');
     notices.push([dir,license].join('\n').replace(/^/gmu,'// '));
   }
-  await writeFile(resolve(dist,name),outputFiles[0].text+'\n'+notices.join('\n')+'\n');
+  const contents = [outputFiles[0].text.trimEnd(), ...notices].join('\n\n')+'\n';
+  await writeFile(resolve(dist,name),contents);
+  if (name==='actoglyph.mjs' && process.argv.includes('--sync-skill')) {
+    await writeFile(resolve('skills/actoglyph/scripts',name),contents);
+    await writeFile('skills/actoglyph/LICENSE',await readFile('LICENSE'));
+  }
 }
-// The project skill uses source paths. Downloadable tools and the ZIP are flat.
+// The installed skill ships its CLI. The standalone downloads are flat.
 const skill = (await readFile('skills/actoglyph/SKILL.md','utf8'))
-  .replace('`agent.json`','[agent.json](./agent.json)')
-  .replaceAll('node bin/actoglyph.mjs','node actoglyph.mjs');
+  .replace(/^Use a trusted installation .*$/mu, 'Use Node.js 22.23.4 or newer. Download actoglyph.mjs beside this guide. Verify both SHA-256 digests against a trusted [agent.json](./agent.json). Run from the download directory. The CLI works offline.')
+  .replaceAll('scripts/actoglyph.mjs','actoglyph.mjs');
 await writeFile(resolve(dist,'SKILL.md'),skill);
 const examples = new Map((await getStaticPaths()).map(entry => ['examples/'+entry.params.file+'.json',Buffer.from(entry.props.body)]));
 const files = {};
@@ -34,10 +40,8 @@ for (const path of ['actoglyph.mjs','actoglyph-mcp.mjs','SKILL.md','examples/aut
 }
 await writeFile(resolve(dist,'agent.json'),JSON.stringify({
   name:'Actoglyph',formerly:'DFC Bridge', source:repository,
-  skill:'SKILL.md', runtime:'node >=22.23.4', cli:'actoglyph.mjs',
+  skill:'SKILL.md', cli:'actoglyph.mjs',
   mcp:{server:'actoglyph-mcp.mjs',transport:'stdio',command:'node',args:['actoglyph-mcp.mjs','<bundle.json>'],
     tools:['actoglyph_index','actoglyph_plan','actoglyph_inspect','actoglyph_draft'],readOnly:true},
-  commands:['demo auto','demo manual','inspect','inspect <bridgeKey>','plan','plan <bridgeKey>','bind','draft'],
-  input:'stdin JSON', output:'stdout JSON',maxBytes:2097152, network:false, writes:false,
-  exits:{0:'linked',1:'partial-or-unverified',2:'rejected'},runtimeApproval:false,files
+  ...usage, files
 },null,2)+'\n');

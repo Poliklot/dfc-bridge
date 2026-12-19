@@ -45,6 +45,10 @@ npm audit
 
 `npm test` validates schemas and fixtures, localized rule and document parity, Russian terminology, Page/Section Check coverage, canonical and built links, generated-content parity, Astro types, and the production build. It does not certify the clarity of explanations or translations; perform the editorial review above as well.
 
+### Portable agent skill
+
+The GitHub skill includes its standalone CLI so a project can use it without cloning the methodology. Edit `bin/` and `validator/`, then run `node scripts/agent-build.mjs --sync-skill` after `npm run content:sync`. Commit the regenerated CLI and license with their sources. The normal build checks the published files against the skill without rewriting it.
+
 ### Localized interface
 
 Keep route prefixes separate from language tags: Chinese pages use `/zh/`, but Starlight configuration translations and `src/content/i18n/` use the declared BCP-47 tag `zh-CN`. Author missing shared UI strings in the native i18n collection, not in generated HTML or `node_modules`.

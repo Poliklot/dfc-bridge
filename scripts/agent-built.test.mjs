@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFile,mkdtemp,writeFile,rm,copyFile } from 'node:fs/promises';
+import { cp,readFile,mkdtemp,writeFile,rm,copyFile } from 'node:fs/promises';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { tmpdir } from 'node:os';
@@ -36,6 +36,32 @@ test('discover and use the exact downloadable CLI offline with the public exampl
     assert.equal(run(['inspect','hero'],input).card.machines[0].machine.transitions[0].to,mode==='auto'?'loading':'failed');
     assert.equal(run(['inspect','contact'],input).card.questions[0].id,'contact-action');
   }
+});
+
+test('the installed Figma handoff skill works with just its declared files', async t => {
+  const clean = await mkdtemp(resolve(tmpdir(), 'actoglyph-skill-'));
+  t.after(() => rm(clean, {recursive:true, force:true}));
+  await cp('skills/actoglyph', clean, {recursive:true});
+  const script = 'scripts/actoglyph.mjs';
+  const guide = await readFile(resolve(clean,'SKILL.md'), 'utf8');
+  assert.match(guide, /^---\nname: actoglyph\ndescription: .*Figma.*handoff/u);
+  assert.ok(guide.includes('node '+script+' demo auto | node '+script+' inspect hero'));
+  assert.ok(!guide.includes('node bin/'));
+  assert.deepEqual(await readFile(resolve(clean,script)), await readFile('dist/actoglyph.mjs'),
+    'Refresh the portable CLI with node scripts/agent-build.mjs --sync-skill');
+  assert.deepEqual(await readFile(resolve(clean,'LICENSE')), await readFile('LICENSE'));
+  const run = (args, input) => JSON.parse(execFileSync(process.execPath, [script,...args], {
+    cwd:clean, input, encoding:'utf8', env:{}
+  }));
+  const help = run(['--help']);
+  const manifest = JSON.parse(await readFile('dist/agent.json','utf8'));
+  for (const [key,value] of Object.entries(help)) assert.deepEqual(manifest[key], value);
+  const [demo,inspect] = help.example;
+  const bundle = JSON.stringify(run(demo));
+  assert.equal(run(inspect,bundle).card.machines[0].machine.transitions[0].to,'loading');
+  const units = run(['plan'],bundle).work.units;
+  assert.equal(units.find(u=>u.ref==='hero').eligibility,'scoped-work');
+  assert.equal(units.find(u=>u.ref==='contact').eligibility,'blocked');
 });
 
 test('standalone MCP discovers tools, scopes one file and refuses stale data',async t=>{
