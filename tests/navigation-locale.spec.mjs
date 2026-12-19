@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const base = '/dfc-bridge';
+const base = '/actoglyph';
 const route = 'start/designer-quick-start/';
 const groups = {
   ru: ['Начать', 'Подготовить макет', 'Расширенные сценарии', 'Проверка качества', 'Справочник', 'Команда и проект'],

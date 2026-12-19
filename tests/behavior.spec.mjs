@@ -3,7 +3,7 @@ import { inspectContractAssociation, readHandoffBundle } from '../validator/cont
 
 for (const locale of ['ru', 'en', 'zh']) {
   test(locale + ' switch and both annotated breakpoints point at the same dialog', async ({page}) => {
-    await page.goto('/dfc-bridge/' + locale + '/');
+    await page.goto('/actoglyph/' + locale + '/');
     const key = page.locator('.workbench .switch');
     const target = await key.getAttribute('aria-controls');
     const modal = page.getByRole('dialog');
@@ -28,7 +28,7 @@ for (const locale of ['ru', 'en', 'zh']) {
   });
 
   test(locale + ' demo matches its linked draft, cancels old requests and preserves open questions', async ({ page, request }) => {
-    await page.goto('/dfc-bridge/' + locale + '/');
+    await page.goto('/actoglyph/' + locale + '/');
     const trigger = page.locator('[data-trigger]');
     const count = page.locator('[data-count]');
     const files = async mode => {

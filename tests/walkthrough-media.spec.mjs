@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFileSync, existsSync } from 'node:fs';
 
-const base = '/dfc-bridge';
+const base = '/actoglyph';
 const route = (locale) => `${base}/${locale}/start/visual-walkthrough/`;
 const figures = '.sl-markdown-content .bridge-lesson-figure';
 const opener = '[data-bridge-media-open]';

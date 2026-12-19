@@ -522,7 +522,7 @@ The source envelope and generated reports remain bounded to 2 MiB and 10,000 nat
 
 A snapshot records native facts; the authored `bridge` contract records decisions that those facts cannot establish. Bind the exact pair with a separate `dfc-bridge-contract-association` file instead of changing the snapshot, copying decisions into layer names, or treating the latest contract as automatically applicable.
 
-This procedure uses the canonical [association schema](../validator/contract-association.schema.json) and [JavaScript helper](https://github.com/Poliklot/dfc-bridge/blob/main/validator/contract-association.mjs). It describes that repository helper, not a published plugin button or an available Assistant CLI command. Use a matching pinned methodology checkout containing the helper and all of its repository dependencies, plus Node.js 22.12 or later, for the filesystem example below. Run it from that checkout root; downloading the linked `.mjs` file alone is not sufficient.
+This procedure uses the canonical [association schema](../validator/contract-association.schema.json) and [JavaScript helper](https://github.com/Poliklot/actoglyph/blob/main/validator/contract-association.mjs). It describes that repository helper, not a published plugin button or an available Assistant CLI command. Use a matching pinned methodology checkout containing the helper and all of its repository dependencies, plus Node.js 22.12 or later, for the filesystem example below. Run it from that checkout root; downloading the linked `.mjs` file alone is not sufficient.
 
 ### Read the example as one file
 

@@ -1,4 +1,5 @@
 ---
+import { repository } from '../product.mjs';
 import BehaviorDemo from './BehaviorDemo.astro';
 
 interface Props {
@@ -30,7 +31,7 @@ const copy = {
     copy: 'Скопировать', copied: 'Скопировано', select: 'Выделить команду',
     tour: 'Разобрать учебный макет',
       definitionTitle: 'Что такое Actoglyph?',
-      definition: 'Actoglyph (ранее DFC Bridge) — открытый язык описания интерфейсов. Метки в Figma задают связи между слоями. В контракте можно описать источник данных, переходы между состояниями и поведение при ошибке. Вместе со снимком макета эти решения можно передать другому агенту.',
+      definition: 'Actoglyph — открытый язык описания интерфейсов. Метки в Figma задают связи между слоями. В контракте можно описать источник данных, переходы между состояниями и поведение при ошибке. Вместе со снимком макета эти решения можно передать другому агенту.',
       companion: 'Методологию можно применять без плагина. Actoglyph Assistant — необязательный помощник в Figma для разметки и проверки поддерживаемых правил. Он не генерирует готовое приложение, а результат проверки исходного макета не заменяет проверку работающего интерфейса.',
       companionLink: 'Actoglyph Assistant и способы проверки',
       sourceLink: 'Официальная методология на GitHub · MIT',
@@ -49,7 +50,7 @@ const copy = {
     change: 'Switch retry modes and try again. The design is identical. The contract changes which state comes next.',
     copy: 'Copy', copied: 'Copied', select: 'Select command', tour: 'Explore a sample design',
       definitionTitle: 'What is Actoglyph?',
-      definition: 'Actoglyph (formerly DFC Bridge) is an open language for describing interfaces. Figma tags connect layers. An authored contract describes data sources, state transitions and error handling. Pair it with a design snapshot to pass those decisions to another agent.',
+      definition: 'Actoglyph is an open language for describing interfaces. Figma tags connect layers. An authored contract describes data sources, state transitions and error handling. Pair it with a design snapshot to pass those decisions to another agent.',
       companion: 'You can apply the methodology without a plugin. Actoglyph Assistant is the optional Figma companion for tagging and checking supported rules. It does not generate a finished application, and a source-design check does not replace testing the running interface.',
       companionLink: 'Actoglyph Assistant and review options',
       sourceLink: 'Official methodology on GitHub · MIT',
@@ -68,7 +69,7 @@ const copy = {
     change: '切换重试模式，再试一次。设计没有改变，契约中规定的状态转换却变了。',
     copy: '复制', copied: '已复制', select: '选择命令', tour: '探索设计示例',
       definitionTitle: '什么是 Actoglyph？',
-      definition: 'Actoglyph（原名 DFC Bridge）是一种开放的界面设计语言。Figma 标签关联图层，契约描述数据来源、状态变化和错误处理。将设计快照和这些决定一起交给下一个智能体。',
+      definition: 'Actoglyph是一种开放的界面设计语言。Figma 标签关联图层，契约描述数据来源、状态变化和错误处理。将设计快照和这些决定一起交给下一个智能体。',
       companion: '无需插件也能使用这套方法。Actoglyph Assistant 是可选的 Figma 助手，帮助标注并检查已支持的规则。它不会生成完整应用，对源设计的检查也不能代替对运行中界面的验证。',
       companionLink: 'Actoglyph Assistant 与检查方式',
       sourceLink: 'GitHub 上的官方方法论 · MIT',
@@ -178,7 +179,7 @@ const rays = Array.from({length: 32}, (_, i) => {
       <h2 id="about-dfc-bridge">{copy.definitionTitle}</h2>
       <p>{copy.definition}</p>
       <p>{copy.companion}</p>
-      <p><a href={url('check/')}>{copy.companionLink}</a><br/><a href="https://github.com/Poliklot/dfc-bridge">{copy.sourceLink}</a></p>
+      <p><a href={url('check/')}>{copy.companionLink}</a><br/><a href={repository}>{copy.sourceLink}</a></p>
     </div>
   </section>
 </div>

@@ -1,4 +1,5 @@
 ---
+import { repository } from '../product.mjs';
 import config from 'virtual:starlight/user-config';
 import { Icon } from '@astrojs/starlight/components';
 
@@ -9,7 +10,7 @@ const badgeLabel = locale === 'zh' ? '星标' : locale === 'en' ? 'Stars' : 'З�
 ---
 
 {links.map(({ label, href, icon }) =>
-  href === 'https://github.com/Poliklot/dfc-bridge' ? (
+  href === repository ? (
     <span class="bridge-github-social">
       <a href={href} target="_blank" rel="me noopener noreferrer" class="bridge-social-link">
         <span class="sr-only">{label}</span>
@@ -24,7 +25,7 @@ const badgeLabel = locale === 'zh' ? '星标' : locale === 'en' ? 'Stars' : 'З�
       >
         <img
           class="bridge-github-stars"
-          src={`https://img.shields.io/github/stars/Poliklot/dfc-bridge?style=social&label=${encodeURIComponent(badgeLabel)}`}
+          src={`https://img.shields.io/github/stars/Poliklot/actoglyph?style=social&label=${encodeURIComponent(badgeLabel)}`}
           alt={starsLabel}
           loading="lazy"
         />

@@ -1,3 +1,4 @@
+import { projectPath } from '../src/product.mjs';
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
@@ -5,7 +6,7 @@ import path from 'node:path';
 
 const host = process.env.HOST || '127.0.0.1';
 const port = Number.parseInt(process.env.PORT || '4322', 10);
-const base = (process.env.SITE_BASE || '/dfc-bridge').replace(/\/$/u, '');
+const base = (process.env.SITE_BASE || projectPath).replace(/\/$/u, '');
 const root = path.resolve('dist');
 
 const mimeTypes = new Map([

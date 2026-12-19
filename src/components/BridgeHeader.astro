@@ -1,4 +1,5 @@
 ---
+import { repository } from '../product.mjs';
 import config from 'virtual:starlight/user-config';
 
 import Search from '@astrojs/starlight/components/Search.astro';
@@ -84,7 +85,7 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/u, '');
           {items.map(([label, href]) => (
             <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>{label}</a>
           ))}
-          <a href="https://github.com/Poliklot/dfc-bridge" target="_blank" rel="noopener noreferrer">
+          <a href={repository} target="_blank" rel="noopener noreferrer">
             GitHub <span aria-hidden="true">↗</span>
           </a>
         </nav>

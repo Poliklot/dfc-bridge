@@ -1,4 +1,5 @@
 ---
+import { assistantVersion, repository } from '../product.mjs';
 import DefaultHead from '@astrojs/starlight/components/Head.astro';
 
 const route = Astro.locals.starlightRoute;
@@ -22,8 +23,8 @@ const graph = {
       '@type': 'CreativeWork', '@id': methodologyId,
       name: 'Actoglyph', alternateName: 'DFC Bridge',
       url: new URL('en/', root).href,
-      sameAs: 'https://github.com/Poliklot/dfc-bridge',
-      license: 'https://github.com/Poliklot/dfc-bridge/blob/main/LICENSE',
+      sameAs: repository,
+      license: `${repository}/blob/main/LICENSE`,
       inLanguage: ['en', 'ru', 'zh-CN'],
       creator: { '@id': creatorId },
     },
@@ -37,7 +38,7 @@ const graph = {
     },
     ...(isPluginPage ? [{
       '@type': 'SoftwareApplication', '@id': pluginId,
-      name: 'Actoglyph Assistant',
+      name: 'Actoglyph Assistant', softwareVersion: assistantVersion,
       url: 'https://www.figma.com/community/plugin/1654485530503673254',
       applicationCategory: 'DesignApplication',
       softwareRequirements: 'Figma',

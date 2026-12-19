@@ -106,8 +106,8 @@ Page Check 检查选定页面或根。Check selected section 仅解析明确选�
 
 ## 公共参考文献
 
-- [文档网站](https://poliklot.github.io/dfc-bridge/)
-- [公开方法论仓库](https://github.com/Poliklot/dfc-bridge)
-- [方法论发布记录](https://github.com/Poliklot/dfc-bridge/releases)
+- [文档网站](https://poliklot.github.io/actoglyph/)
+- [公开方法论仓库](https://github.com/Poliklot/actoglyph)
+- [方法论发布记录](https://github.com/Poliklot/actoglyph/releases)
 - [Figma Community 安装页](https://www.figma.com/community/plugin/1654485530503673254)
 - [交付生命周期](24-delivery-lifecycle.md)

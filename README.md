@@ -10,13 +10,13 @@
 
 Actoglyph is an open design language for AI agents. A design agent connects Figma layers to actions, links, states, data and motion. The next agent can read those decisions and spot open questions before writing code.
 
-The published Figma Community build may still appear as DFC Bridge Assistant under the same plugin ID.
+Actoglyph Assistant v1.0.0 keeps the same Figma plugin ID. The Community listing may still show an earlier name or version.
 
 [Actoglyph Assistant](https://www.figma.com/community/plugin/1654485530503673254) is the optional companion Figma plugin for tagging and checking supported rules. The methodology works without it; a source-design check does not generate or certify a working application.
 
 Languages: [English](README.md) · [Русский](README.ru.md) · [中文快速入门](docs/zh/00-designer-quick-start.md)
 
-**Documentation site:** [poliklot.github.io/dfc-bridge](https://poliklot.github.io/dfc-bridge/)
+**Documentation site:** [poliklot.github.io/actoglyph](https://poliklot.github.io/actoglyph/)
 
 ## Read a Figma handoff with a coding agent
 

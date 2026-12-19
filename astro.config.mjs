@@ -1,9 +1,10 @@
 // @ts-check
+import { projectPath, repository } from './src/product.mjs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import sitemap from '@astrojs/sitemap';
 
-const base = process.env.SITE_BASE || '/dfc-bridge';
+const base = process.env.SITE_BASE || projectPath;
 const canonicalRoot = `https://poliklot.github.io${base === '/' ? '/' : `${base.replace(/\/$/u, '')}/`}`;
 
 export default defineConfig({
@@ -32,7 +33,7 @@ export default defineConfig({
         {
           icon: 'github',
           label: 'GitHub',
-          href: 'https://github.com/Poliklot/dfc-bridge',
+          href: repository,
         },
       ],
       customCss: ['/src/styles/bridge.css'],

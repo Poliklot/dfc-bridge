@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const manifest = JSON.parse(readFileSync(new URL('../assets/tutorial/motion/native-provenance.json', import.meta.url), 'utf8'));
 const locales = ['ru', 'en', 'zh'];
 const ids = ['page-metadata', 'rename-title', 'repair-copy', 'move-actions', 'button-states', 'local-action', 'repeat-check'];
-const route = (locale) => `/dfc-bridge/${locale}/start/visual-walkthrough/`;
+const route = (locale) => `/actoglyph/${locale}/start/visual-walkthrough/`;
 const mediaSelector = '.sl-markdown-content .bridge-lesson-figure > video';
 const outputFor = (id, locale) => {
   const output = manifest.clips.find((clip) => clip.id === id)?.outputs.find((item) => item.locale === locale);

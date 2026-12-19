@@ -5,7 +5,7 @@ description: Read or prepare a Figma design handoff with Actoglyph (formerly DFC
 
 # Actoglyph
 
-Use Node.js 22.23.4 or newer with a trusted [Actoglyph distribution](https://github.com/Poliklot/dfc-bridge/tree/43c1bd49b9111de365bd53cfc75c37c7c9a5aa84). From a source checkout, run commands at its root. For a download, start with `agent.json` beside this guide. Check the CLI and guide against the SHA-256 values from a trusted copy of the manifest. Run commands from the directory containing the downloaded files. The standalone CLI needs no installation, account, API key or network.
+Use Node.js 22.23.4 or newer with a trusted [Actoglyph distribution](https://github.com/Poliklot/actoglyph/tree/43c1bd49b9111de365bd53cfc75c37c7c9a5aa84). From a source checkout, run commands at its root. For a download, start with `agent.json` beside this guide. Check the CLI and guide against the SHA-256 values from a trusted copy of the manifest. Run commands from the directory containing the downloaded files. The standalone CLI needs no installation, account, API key or network.
 
 ## Use an existing local MCP connection
 
@@ -42,7 +42,7 @@ The document contains exactly `questionId`, `owner` (ID), `transferId`, `contrac
 
 Use the authorized page or section. Read native IDs after editing. Preserve component ownership, local overrides, and empty drafts. Describe the click target and failure behavior explicitly. For async actions review duplicate input, retries, cancellation and focus. Include the data source and reduced-motion behavior where applicable. Give each unanswered decision a real owner, scope, safe fallback and review point.
 
-For an existing snapshot, supply exactly `snapshot`, `contract` and `contexts` in `source.json`. Use the complete authored contract and explicit pairs of `rootId` and `contextId`. See the [transfer contract](https://poliklot.github.io/dfc-bridge/en/reference/transfer-contract/#contract-association). Run `node bin/actoglyph.mjs bind < source.json` and capture stdout in a new file. Inspect it again before sharing. Keep original bytes. Show proposed changes and get approval before writing a design.
+For an existing snapshot, supply exactly `snapshot`, `contract` and `contexts` in `source.json`. Use the complete authored contract and explicit pairs of `rootId` and `contextId`. See the [transfer contract](https://poliklot.github.io/actoglyph/en/reference/transfer-contract/#contract-association). Run `node bin/actoglyph.mjs bind < source.json` and capture stdout in a new file. Inspect it again before sharing. Keep original bytes. Show proposed changes and get approval before writing a design.
 
 ### Propose one behavior change
 

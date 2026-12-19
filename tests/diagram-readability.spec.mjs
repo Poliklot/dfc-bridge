@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 // Geometry and keyboard operation are mechanical checks, not editorial approval.
 // Read the attached, unmodified figure captures before accepting the explanation.
 const manifest = JSON.parse(readFileSync(new URL('../validator/site-content.json', import.meta.url), 'utf8'));
-const base = '/dfc-bridge';
+const base = '/actoglyph';
 const assetBase = `${base}/assets/tutorial/diagrams/`;
 const newConcepts = ['dfc-bridge-coverage-map', 'data-contract-pipeline', 'motion-scroll-storyboard', 'delivery-lifecycle'];
 const refreshedConcepts = [...newConcepts, 'roles', 'scope'];

@@ -9,7 +9,7 @@ for (const [locale, heading] of [
   ['zh', '保存给开发者的快照（0.10.0 候选版）'],
 ]) {
   test(`${locale}: saved-snapshot instructions expose the contract without claiming runtime approval`, async ({ page, request }) => {
-    await page.goto(`/dfc-bridge/${locale}/reference/transfer-contract/`);
+    await page.goto(`/actoglyph/${locale}/reference/transfer-contract/`);
     await page.getByRole('heading', { name: heading, exact: true }).scrollIntoViewIfNeeded();
     await expect(page.locator('main')).toContainText('node bin/dfc-bridge.mjs check snapshot.json');
     await expect(page.locator('main')).toContainText('not-checked');
