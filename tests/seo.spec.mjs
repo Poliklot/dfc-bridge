@@ -29,7 +29,16 @@ for (const [locale, language] of [['en', 'en'], ['ru', 'ru'], ['zh', 'zh-CN']]) 
       } else {
         await expect(page.locator('#about-dfc-bridge + p')).toContainText('DFC Bridge');
         await expect(page.locator('main')).toContainText('Actoglyph Assistant');
-        await page.locator('.bridge-home-definition').screenshot({ path: testInfo.outputPath('definition.png') });
+        await page.locator('section[aria-labelledby="about-dfc-bridge"]').screenshot({ path: testInfo.outputPath('definition.png') });
+        const agents=page.locator('section#agents[aria-labelledby="agents-title"]');
+        await expect(agents.locator('.agent-command')).toHaveText([
+          'node actoglyph.mjs demo auto | node actoglyph.mjs inspect hero',
+          'node actoglyph-mcp.mjs bundle.json'
+        ]);
+        for (const asset of ['SKILL.md','agent.json','llms.txt','actoglyph.mjs','actoglyph-mcp.mjs']) {
+          await expect(agents.locator(`a[href$="/${asset}"]`)).toBeVisible();
+        }
+        await agents.screenshot({path:testInfo.outputPath('agents.png')});
       }
     }
   });
