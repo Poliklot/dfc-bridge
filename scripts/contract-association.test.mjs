@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { canonicalHandoffJSON, parseHandoff, sealHandoff } from '../validator/handoff.mjs';
-import { createContractAssociation, inspectContractAssociation } from '../validator/contract-association.mjs';
+import { createContractAssociation, inspectContractAssociation, readHandoffBundle } from '../validator/contract-association.mjs';
 
 const read = name => readFile(new URL('../validator/' + name, import.meta.url), 'utf8');
 const [snapshotText, contractText, associationText, bridgeSchemaText] = await Promise.all([
@@ -667,4 +667,24 @@ test('reference reports preserve explicit null/empty/false and stay bounded for 
   const accessor = { get bridge() { called = true; return consumer.bridge; } };
   assert.equal(inspectContractReference(accessor, path, producer).status, 'invalid');
   assert.equal(called, false);
+});
+
+test('one file carries the same three checked objects and cannot substitute readiness or repair a stale decision', async () => {
+  const bundle = { snapshot, contract, association };
+  const out = await readHandoffBundle(JSON.stringify(bundle));
+  assert.deepEqual(out.bundle, bundle);
+  assert.equal(out.report.status, 'linked');
+  assert.equal(out.report.handoffReady, false);
+  for (const extra of [{ handoffReady: true }, { snapshot: null }, { contract: contractText }]) {
+    await assert.rejects(readHandoffBundle({ ...bundle, ...extra }), { code: 'invalid-bundle' });
+  }
+  await assert.rejects(readHandoffBundle({ snapshot, contract }), { code: 'invalid-bundle' });
+  await assert.rejects(readHandoffBundle(' '.repeat(2097153)), { code: 'input-limit' });
+  await assert.rejects(readHandoffBundle('{"__proto__":{}}'), { code: 'unsafe-json' });
+  const changed = clone(bundle);
+  changed.contract.bridge.lifecycle.contractRevision += '-changed';
+  await assert.rejects(readHandoffBundle(changed), { status: 'stale', code: 'contract-digest-mismatch' });
+  const forged = clone(bundle);
+  forged.snapshot.source.figmaPageName = 'another page';
+  await assert.rejects(readHandoffBundle(forged), { code: 'invalid-snapshot' });
 });
