@@ -1,4 +1,5 @@
 ---
+import { assistantVersion } from '../product.mjs';
 import DefaultHead from '@astrojs/starlight/components/Head.astro';
 
 const route = Astro.locals.starlightRoute;
@@ -37,7 +38,7 @@ const graph = {
     },
     ...(isPluginPage ? [{
       '@type': 'SoftwareApplication', '@id': pluginId,
-      name: 'Actoglyph Assistant',
+      name: 'Actoglyph Assistant', softwareVersion: assistantVersion,
       url: 'https://www.figma.com/community/plugin/1654485530503673254',
       applicationCategory: 'DesignApplication',
       softwareRequirements: 'Figma',

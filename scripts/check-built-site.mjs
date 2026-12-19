@@ -1,3 +1,4 @@
+import { assistantVersion } from '../src/product.mjs';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -246,7 +247,7 @@ if (!existsSync(sitemap)) {
       } catch (error) { problems.push(`${label}: invalid JSON-LD (${error.message})`); }
     }
     const route = new URL(pageUrl).pathname.slice(new URL(publicRoot).pathname.length);
-    if (/^(?:en|ru|zh)\/$/u.test(route) && (!html.includes('Actoglyph') || !html.includes('DFC Bridge'))) problems.push(`${label}: missing product name or previous name`);
+    if (!html.includes(`Actoglyph Assistant v${assistantVersion}`)) problems.push(`${label}: missing product release in footer`);
     if (/^(?:en|ru|zh)\/check\/$/u.test(route) && !html.includes('Actoglyph Assistant')) problems.push(`${label}: missing companion product name`);
   }
 }

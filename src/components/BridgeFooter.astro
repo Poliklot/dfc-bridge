@@ -1,7 +1,7 @@
 ---
 import Pagination from '@astrojs/starlight/components/Pagination.astro';
 import BridgeMediaViewer from './BridgeMediaViewer.astro';
-import packageInfo from '../../package.json';
+import { assistantVersion } from '../product.mjs';
 
 const locale = Astro.locals.starlightRoute.locale === 'zh'
   ? 'zh'
@@ -101,7 +101,7 @@ const copy = locale === 'ru'
       </a>
     </span>
     <span>{copy.license}</span>
-    <span>v{packageInfo.version}</span>
+    <span>Actoglyph Assistant v{assistantVersion}</span>
   </div>
 </footer>
 
