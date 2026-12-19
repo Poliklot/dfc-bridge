@@ -163,3 +163,43 @@ test('draft revises one complete authored record and preserves immutable inputs 
   }
   assert.equal(JSON.stringify(demo),text);
 });
+
+test('SPEC-24 T01/T02/T08 source intent stays separate from two local targets, an explicit draft and a remote reaction',async()=>{
+  for (const draft of [true,false]) {
+    const bundle=await revise((b,s)=>{
+      const source=s.dependencies.find(n=>n.id==='10:1');
+      source.name='Button [action=modal:help]';
+      source.tags={action:['modal:help']};
+      for (const [i,id] of ['10:3','10:6'].entries()) {
+        const node=s.nodes.find(n=>n.id===id);
+        const value=i?'modal:call':'modal:mail';
+        node.name=draft && !i?'Contact [control]':'Contact [action='+value+']';
+        node.tags=draft && !i?{control:[true]}:{action:[value]};
+        node.native.reactions=[{actions:[{destinationId:'99:1'},{destinationId:'10:5'}]}];
+      }
+    });
+    const {card}=await inspectForAgent(bundle,'contact');
+    assert.equal(card.sources.length,1);
+    assert.deepEqual(card.sources[0].intent.action,['modal:help']);
+    assert.ok(card.instances.every(n=>n.component.overridden));
+    assert.deepEqual(card.instances[0].local,draft?{control:[true]}:{action:['modal:mail']});
+    assert.deepEqual(card.instances[1].local.action,['modal:call']);
+    assert.deepEqual(card.instances[0].targets.map(t=>t.coverage),['unknown-outside-capture','captured']);
+    if (draft) assert.ok((await planForAgent(bundle)).destinations.some(d=>d.localOverride && d.status==='candidate'));
+  }
+});
+
+test('SPEC-24 T03/T06/T07 identically labelled forms cannot share state by name, empty failure still needs an answer',async()=>{
+  const bundle=await revise(b=>{
+    b.interaction.stateMachines=['hero','contact'].map(scope=>({
+      id:scope+'-form',scope,states:['idle','done','unused'],initial:'idle',label:'Contact',
+      transitions:[{id:'send',from:'idle',event:'submit',to:'done',guard:'throw new Error()',pending:{},outcomes:{failure:{}},
+        focus:{returnTo:'opener'},history:'unchanged',persistence:{reset:'close'},feedback:{announcement:'sent'}}]
+    }));
+  });
+  const {card}=await inspectForAgent(bundle,'contact');
+  assert.deepEqual(card.machines.map(row=>row.machine.id),['contact-form']);
+  assert.deepEqual(card.machines[0].gaps[0].review,['failure','cancel','concurrency','retry']);
+  assert.equal(card.machines[0].machine.transitions[0].focus.returnTo,'opener');
+  assert.equal(card.runtime,'not-checked');
+});

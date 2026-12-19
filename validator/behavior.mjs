@@ -14,10 +14,10 @@ export function describeBehavior(bridge) {
       if (!t.to || outcomes) opaque = true;
       if (t.to) for (const id of [].concat(t.from)) edges.get(id).push(t.to);
       if (t.pending) {
-        if (!outcomes?.success && !t.to) missing.push('success');
-        if (!outcomes?.failure) missing.push('failure');
+        if (!t.to && !Object.keys(outcomes?.success || {}).length) missing.push('success');
+        if (!Object.keys(outcomes?.failure || {}).length) missing.push('failure');
         if (!t.pending.cancel && !outcomes?.cancel && !t.concurrency?.cancel) missing.push('cancel');
-        if (!t.concurrency && !t.pending.duplicateEvent) missing.push('concurrency');
+        if (!Object.keys(t.concurrency || {}).length && !t.pending.duplicateEvent) missing.push('concurrency');
         if (!outcomes?.failure?.retry) missing.push('retry');
       }
       for (const branch of [t.pending, ...Object.values(outcomes || {})]) {
@@ -49,8 +49,16 @@ export function behaviorCard(bundle, key, reference) {
     const source = candidates.find(row=>Object.keys(intent(row.tags)).length);
     if (source && !sources.has(source.id)) sources.set(source.id,{id:source.id,intent:intent(source.tags)});
     const suppressed = !!(Object.keys(local).length || node.tags.decor || node.tags.asset);
+    const targets = new Set();
+    for (const reaction of node.native.reactions || []) {
+      const actions = Array.isArray(reaction?.actions) ? reaction.actions : [reaction?.action];
+      for (const action of actions) {
+        if (typeof action?.destinationId==='string' && action.destinationId) targets.add(action.destinationId);
+      }
+    }
     return {contextId,nodeId,local,
       reactions:node.native.reactions ?? 'not-exported',
+      ...(targets.size ? {targets:[...targets].map(id=>({id,coverage:nodes.has(id)?'captured':'unknown-outside-capture'}))} : {}),
       component:source ? {id:source.id, overridden:suppressed} : node.type==='INSTANCE' && !component ? 'unavailable' : null};
   });
   const pin = element.template?.contractRef;
