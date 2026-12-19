@@ -2,7 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile,mkdtemp,writeFile,rm,copyFile } from 'node:fs/promises';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 
@@ -16,7 +18,7 @@ test('discover and use the exact downloadable CLI offline with the public exampl
   }
   for(const locale of ['ru','en','zh']){
     const html = await read(locale+'/index.html');
-    for (const name of ['SKILL.md','actoglyph.mjs','llms.txt','agent.json']) assert.ok(html.includes('/'+name+'"'));
+    for (const name of ['SKILL.md','actoglyph.mjs','actoglyph-mcp.mjs','llms.txt','agent.json']) assert.ok(html.includes('/'+name+'"'));
   }
   const run = (args,input) => JSON.parse(execFileSync(process.execPath,[resolve('dist',metadata.cli), ...args], {cwd:tmpdir(),input,encoding:'utf8'}));
   for (const mode of ['manual','auto']) {
@@ -26,4 +28,36 @@ test('discover and use the exact downloadable CLI offline with the public exampl
     assert.equal(run(['inspect','hero'],input).card.machines[0].machine.transitions[0].to,mode==='auto'?'loading':'failed');
     assert.equal(run(['inspect','contact'],input).card.questions[0].id,'contact-action');
   }
+});
+
+test('standalone MCP discovers tools, scopes one file and refuses stale data',async t=>{
+  const dir=await mkdtemp(resolve(tmpdir(),'actoglyph-mcp-'));
+  t.after(()=>rm(dir,{recursive:true,force:true}));
+  const {mcp}=JSON.parse(await readFile('dist/agent.json','utf8'));
+  const server=resolve(dir,mcp.server),file=resolve(dir,'design.json');
+  await copyFile(resolve('dist',mcp.server),server);
+  await copyFile('dist/examples/auto-actoglyph.json',file);
+  const transport=new StdioClientTransport({command:process.execPath,args:[server,file],cwd:dir});
+  const client=new Client({name:'actoglyph-test',version:'0.1.0'});
+  try {
+    await client.connect(transport);
+    const {tools}=await client.listTools();
+    assert.deepEqual(tools.map(t=>t.name).sort(),mcp.tools.sort());
+    assert(tools.every(t=>t.annotations.readOnlyHint && !t.annotations.openWorldHint));
+    const call=(name,args={})=>client.callTool({name,arguments:args});
+    const index=(await call('actoglyph_index')).structuredContent;
+    assert(index.identities.includes('hero'));
+    const card=await call('actoglyph_inspect',{bridgeKey:'hero'});
+    assert.deepEqual(JSON.parse(card.content[0].text),card.structuredContent);
+    assert.equal(card.structuredContent.digest,index.digest);
+    assert.equal(card.structuredContent.card.machines[0].machine.transitions[0].to,'loading');
+    const plan=(await call('actoglyph_plan')).structuredContent;
+    assert.equal(plan.work.units.find(u=>u.ref==='contact').eligibility,'blocked');
+    assert.equal((await call('actoglyph_inspect',{bridgeKey:'hero',path:'any'})).isError,true);
+    assert.equal((await call('actoglyph_inspect',{bridgeKey:'unknown'})).isError,true);
+    await writeFile(file,await readFile('dist/examples/manual-actoglyph.json'));
+    assert.equal((await call('actoglyph_index')).isError,true);
+    await rm(file);
+    assert.equal((await call('actoglyph_plan')).isError,true);
+  } finally { await client.close(); }
 });
