@@ -72,7 +72,7 @@ async function revise(edit) {
   bundle.association=(await createContractAssociation(bundle.snapshot,bundle.contract,{contexts:bundle.association.contexts})).association;
   return bundle;
 }
-test('plan keeps exact question IDs, contexts, shared component and local exceptions',async()=>{
+test('SPEC-27-T01 T03 T07 plan keeps exact question IDs, contexts, shared component and local exceptions',async()=>{
   const plan=run(['plan'],JSON.stringify(demo));
   assert.deepEqual(plan.destinations,[{ref:'contact',field:'action',sourceId:'10:1',localOverride:false,questionIds:['contact-action'],
     status:'review-existing',affected:[{contextId:'home-wide',nodeId:'10:3'},{contextId:'home-narrow',nodeId:'10:6'}]}]);
@@ -91,6 +91,23 @@ test('plan keeps exact question IDs, contexts, shared component and local except
   assert.equal(cli(['plan','bad'],JSON.stringify(demo)).status,2);
   edited.contract.bridge.openQuestions[0].question='renamed';
   await assert.rejects(planForAgent(edited));
+});
+
+test('SPEC-27-T02 T04 T06 absent source, lost owner and incomplete scope never imply shared coverage',async()=>{
+  const edited=await revise((b,s)=>{
+    const main=s.dependencies.find(n=>n.id==='10:1');
+    main.name='Button';main.tags={};
+  });
+  const result=await planForAgent(edited);
+  assert.deepEqual(result.destinations.map(d=>d.affected.map(item=>item.nodeId)),[['10:3'],['10:6']]);
+  assert.ok(result.destinations.every(d=>d.sourceId===null && d.questionIds.length===0));
+  assert.equal(result.handoffReady,false);
+  await assert.rejects(revise(b=>{b.openQuestions[0].owner=null;}));
+  const partial=await revise((b,s)=>{s.scope.completeness='partial';});
+  const plan=await planForAgent(partial);
+  assert.equal(plan.scope.completeness,'partial');
+  assert.equal(plan.handoffReady,false);
+  assert.deepEqual(plan.destinations[0].affected.map(row=>row.nodeId),['10:3','10:6']);
 });
 
 function runAllowPartial(args,obj) {

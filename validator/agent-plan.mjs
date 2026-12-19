@@ -57,11 +57,13 @@ function destinations({nodes,elements,byRef}) {
         }
         continue;
       }
-      const sourceId = isolated ? nodeId : component?.id || null;
-      const key = JSON.stringify([ref,field,sourceId,isolated]);
+      // Missing component evidence is not a shared owner. Keep independent
+      // observations even when both layers carry the same display name.
+      const sourceId = source?.id || null;
+      const key = JSON.stringify([ref,field,sourceId ?? nodeId,isolated]);
       let item = groups.get(key);
       if (!item) {
-        const ids = isolated || obligations.length!==1 ? [] : [obligations[0].id];
+        const ids = isolated || !sourceId || obligations.length!==1 ? [] : [obligations[0].id];
         item = {ref,field,sourceId,localOverride:isolated,questionIds:ids,
           status:!isolated && overlap.has(ref) ? 'reconcile' : ids.length===1 ? 'review-existing' : 'candidate',
           affected:[]};
@@ -188,7 +190,7 @@ export async function planForAgent(input,supplied,expected) {
       expected?.snapshotRevision!==bundle.snapshot.revision)) throw new Error('stale-plan');
   const index = indexBundle(bundle);
   const result = {
-    status:report.status, scope:report.scope, snapshotRevision:report.snapshotRevision,
+    status:report.status, scope:{...report.scope,completeness:bundle.snapshot.scope.completeness}, snapshotRevision:report.snapshotRevision,
     contractRevision:report.contractRevision,digest:report.contractSha256,
     lifecycle:index.b.lifecycle.status, warnings:report.warnings,
     questions:index.questions,...destinations(index),...decisions(index,bundle,supplied),
