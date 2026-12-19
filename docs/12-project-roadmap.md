@@ -96,8 +96,8 @@ Potential work includes target-specific adapters, deeper source-tool inspection,
 
 ## Public references
 
-- [Documentation site](https://poliklot.github.io/dfc-bridge/)
-- [Public methodology repository](https://github.com/Poliklot/dfc-bridge)
-- [Methodology releases](https://github.com/Poliklot/dfc-bridge/releases)
+- [Documentation site](https://poliklot.github.io/actoglyph/)
+- [Public methodology repository](https://github.com/Poliklot/actoglyph)
+- [Methodology releases](https://github.com/Poliklot/actoglyph/releases)
 - [Figma Community installation](https://www.figma.com/community/plugin/1654485530503673254)
 - [Delivery lifecycle](24-delivery-lifecycle.md)

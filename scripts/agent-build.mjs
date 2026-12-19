@@ -1,3 +1,4 @@
+import { repository } from '../src/product.mjs';
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
 import { readFile,writeFile } from 'node:fs/promises';
@@ -32,7 +33,7 @@ for (const path of ['actoglyph.mjs','actoglyph-mcp.mjs','SKILL.md','examples/aut
   files[path] = {bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};
 }
 await writeFile(resolve(dist,'agent.json'),JSON.stringify({
-  name:'Actoglyph',formerly:'DFC Bridge', source:'https://github.com/Poliklot/dfc-bridge',
+  name:'Actoglyph',formerly:'DFC Bridge', source:repository,
   skill:'SKILL.md', runtime:'node >=22.23.4', cli:'actoglyph.mjs',
   mcp:{server:'actoglyph-mcp.mjs',transport:'stdio',command:'node',args:['actoglyph-mcp.mjs','<bundle.json>'],
     tools:['actoglyph_index','actoglyph_plan','actoglyph_inspect','actoglyph_draft'],readOnly:true},

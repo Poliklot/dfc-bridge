@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const base = '/dfc-bridge';
+const base = '/actoglyph';
 const labels = {
   ru: { copy: 'Копировать', copied: 'Скопировано!', anchor: 'Заголовок раздела «', stars: 'Звёзды на GitHub', badge: 'Звёзды' },
   en: { copy: 'Copy to clipboard', copied: 'Copied!', anchor: 'Section titled “', stars: 'GitHub stars', badge: 'Stars' },

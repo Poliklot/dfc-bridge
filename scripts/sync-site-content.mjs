@@ -1,3 +1,4 @@
+import { projectPath, repository } from '../src/product.mjs';
 import {
   cpSync,
   existsSync,
@@ -20,7 +21,7 @@ const validatorRoot = join(root, 'validator');
 const publicData = join(root, 'public', 'data');
 const publicSchema = join(root, 'public', 'schema');
 const checkOnly = process.argv.includes('--check');
-const siteBase = process.env.SITE_BASE || '/dfc-bridge';
+const siteBase = process.env.SITE_BASE || projectPath;
 
 if (!siteBase.startsWith('/') || /[?#]/u.test(siteBase) || siteBase.split('/').includes('..')) {
   throw new Error(`SITE_BASE must be an absolute URL path without traversal, query, or fragment: ${siteBase}`);
@@ -153,11 +154,11 @@ function rewriteLinks(markdown, sourceFile, locale) {
     if (assetTarget && statSync(assetTarget).isDirectory() && assetTarget.startsWith(`${assetsRoot}${sep}`)) {
       const assetDirectory = relative(root, assetTarget).split(sep).join('/');
       if (label.startsWith('!')) return match;
-      return `${label}(https://github.com/Poliklot/dfc-bridge/tree/main/${assetDirectory})`;
+      return `${label}(${repository}/tree/main/${assetDirectory})`;
     }
     if (resolvedTarget === assetsRoot) {
       if (label.startsWith('!')) return match;
-      return `${label}(https://github.com/Poliklot/dfc-bridge/tree/main/assets)`;
+      return `${label}(${repository}/tree/main/assets)`;
     }
     const assetFileTarget = [resolvedTarget, ...equivalentTargets].find((target) => target.startsWith(`${assetsRoot}${sep}`));
     if (assetFileTarget) {

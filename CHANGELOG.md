@@ -1,11 +1,12 @@
 # Changelog
 
-All notable changes to the public DFC Bridge methodology, schemas, rule catalog, and documentation are recorded here. The private Figma plugin has its own non-public implementation history; only its public coverage boundary is documented in this repository.
+All notable changes to the public Actoglyph methodology, schemas, rule catalog, and documentation are recorded here. The private Figma plugin has its own non-public implementation history; only its public coverage boundary is documented in this repository.
 
 ## Unreleased
 
 ### Changed
 
+- Move the public project and documentation to [Poliklot/actoglyph](https://github.com/Poliklot/actoglyph) and [poliklot.github.io/actoglyph](https://poliklot.github.io/actoglyph/). The footer identifies Assistant v1.0.0 separately from the methodology version used in saved contracts.
 - Aligned Page Check and Section Check manifests with the Actoglyph Assistant 1.0.0 candidate. The rule catalog and the two sets of reachable diagnostics are unchanged. This baseline describes coverage only.
 
 ### Added

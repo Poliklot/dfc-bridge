@@ -1,4 +1,5 @@
 ---
+import { repository } from '../product.mjs';
 import BehaviorDemo from './BehaviorDemo.astro';
 
 interface Props {
@@ -178,7 +179,7 @@ const rays = Array.from({length: 32}, (_, i) => {
       <h2 id="about-dfc-bridge">{copy.definitionTitle}</h2>
       <p>{copy.definition}</p>
       <p>{copy.companion}</p>
-      <p><a href={url('check/')}>{copy.companionLink}</a><br/><a href="https://github.com/Poliklot/dfc-bridge">{copy.sourceLink}</a></p>
+      <p><a href={url('check/')}>{copy.companionLink}</a><br/><a href={repository}>{copy.sourceLink}</a></p>
     </div>
   </section>
 </div>

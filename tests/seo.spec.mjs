@@ -1,6 +1,13 @@
 import { test, expect } from '@playwright/test';
 
-const base = '/dfc-bridge';
+const base = '/actoglyph';
+
+test('project URL preserves incoming query and section', async ({ page }) => {
+  await page.goto(`${base}/?ref=docs#about-dfc-bridge`);
+  await expect(page).toHaveURL(`${base}/ru/?ref=docs#about-dfc-bridge`);
+  await expect(page.locator('#about-dfc-bridge')).toBeAttached();
+});
+
 for (const [locale, language] of [['en', 'en'], ['ru', 'ru'], ['zh', 'zh-CN']]) {
   test(`${locale}: official identities and JSON-LD agree with visible content`, async ({ page }, testInfo) => {
     for (const suffix of ['', 'check/']) {
@@ -19,7 +26,7 @@ for (const [locale, language] of [['en', 'en'], ['ru', 'ru'], ['zh', 'zh-CN']]) 
       await expect(page.locator('.bridge-footer-meta')).toContainText('Actoglyph Assistant v1.0.0');
       await expect(page.locator('main')).not.toContainText('DFC Bridge');
       expect(methodology.alternateName).toBe('DFC Bridge');
-      expect(methodology.sameAs).toBe('https://github.com/Poliklot/dfc-bridge');
+      expect(methodology.sameAs).toBe('https://github.com/Poliklot/actoglyph');
       if (suffix) {
         await expect(page.locator('main')).toContainText('Actoglyph Assistant');
         const plugin = graph.find((node) => node['@type'] === 'SoftwareApplication');

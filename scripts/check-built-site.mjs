@@ -1,4 +1,4 @@
-import { assistantVersion } from '../src/product.mjs';
+import { assistantVersion, projectPath } from '../src/product.mjs';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = resolve(root, 'dist');
 const validatorRoot = join(root, 'validator');
-const base = (process.env.SITE_BASE || '/dfc-bridge').replace(/^\/+|\/+$/gu, '');
+const base = (process.env.SITE_BASE || projectPath).replace(/^\/+|\/+$/gu, '');
 const baseRoot = dist;
 const publicRoot = `https://poliklot.github.io/${base ? `${base}/` : ''}`;
 // Schema identity is a published contract, not the current site's navigation base.

@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { createContractAssociation, inspectContractAssociation, inspectContractReference } from '../validator/contract-association.mjs';
 
-const base = '/dfc-bridge';
+const base = '/actoglyph';
 const locales = {
   en: {
     heading: 'Bind a saved snapshot to an authored contract',

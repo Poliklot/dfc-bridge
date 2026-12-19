@@ -540,7 +540,7 @@ Node.js API：`api/index.mjs` 中的异步 `packageManifest(snapshotText)`、`re
 
 快照记录原生事实，作者编写的 `bridge` 契约记录无法仅从这些事实得出的决定。使用独立的 `dfc-bridge-contract-association` 文件绑定精确的一对输入，不要修改快照、把详细决定塞进图层名称，或默认最新契约适用于当前快照。
 
-本流程使用规范的[关联模式](../validator/contract-association.schema.json)和 [JavaScript 模块](https://github.com/Poliklot/dfc-bridge/blob/main/validator/contract-association.mjs)。这里描述的是仓库模块，并不表示插件已发布对应按钮或 Assistant CLI 已提供对应命令。以下文件示例需要匹配并固定版本的方法论仓库工作副本，其中包含模块及其全部仓库依赖，以及 Node.js 22.12 或更高版本。请从该副本的根目录运行；仅下载链接中的单个 `.mjs` 文件并不足够。
+本流程使用规范的[关联模式](../validator/contract-association.schema.json)和 [JavaScript 模块](https://github.com/Poliklot/actoglyph/blob/main/validator/contract-association.mjs)。这里描述的是仓库模块，并不表示插件已发布对应按钮或 Assistant CLI 已提供对应命令。以下文件示例需要匹配并固定版本的方法论仓库工作副本，其中包含模块及其全部仓库依赖，以及 Node.js 22.12 或更高版本。请从该副本的根目录运行；仅下载链接中的单个 `.mjs` 文件并不足够。
 
 ### 读取单文件示例
 

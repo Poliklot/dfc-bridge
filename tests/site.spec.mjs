@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFileSync, existsSync } from 'node:fs';
 
-const base = '/dfc-bridge';
+const base = '/actoglyph';
 const nativeManifest = new URL('../assets/tutorial/motion/native-provenance.json', import.meta.url);
 const walkthroughMotion = JSON.parse(readFileSync(existsSync(nativeManifest) ? nativeManifest : new URL('../assets/tutorial/motion/provenance.json', import.meta.url), 'utf8'));
 

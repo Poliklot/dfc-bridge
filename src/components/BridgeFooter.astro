@@ -1,7 +1,7 @@
 ---
 import Pagination from '@astrojs/starlight/components/Pagination.astro';
 import BridgeMediaViewer from './BridgeMediaViewer.astro';
-import { assistantVersion } from '../product.mjs';
+import { assistantVersion, repository } from '../product.mjs';
 
 const locale = Astro.locals.starlightRoute.locale === 'zh'
   ? 'zh'
@@ -88,7 +88,7 @@ const copy = locale === 'ru'
       <a href="https://www.figma.com/community/plugin/1654485530503673254" target="_blank" rel="noopener noreferrer">
         {copy.figma} <span aria-hidden="true">↗</span><span class="sr-only"> — {copy.newTab}</span>
       </a>
-      <a href="https://github.com/Poliklot/dfc-bridge" target="_blank" rel="noopener noreferrer">
+      <a href={repository} target="_blank" rel="noopener noreferrer">
         {copy.docs} <span aria-hidden="true">↗</span><span class="sr-only"> — {copy.newTab}</span>
       </a>
     </nav>

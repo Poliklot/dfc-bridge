@@ -96,8 +96,8 @@ Page Check работает с выбранной страницей/корне�
 
 ## Публичные материалы
 
-- [Сайт документации](https://poliklot.github.io/dfc-bridge/)
-- [Открытый репозиторий методологии](https://github.com/Poliklot/dfc-bridge)
-- [Выпуски методологии](https://github.com/Poliklot/dfc-bridge/releases)
+- [Сайт документации](https://poliklot.github.io/actoglyph/)
+- [Открытый репозиторий методологии](https://github.com/Poliklot/actoglyph)
+- [Выпуски методологии](https://github.com/Poliklot/actoglyph/releases)
 - [Установка из Figma Community](https://www.figma.com/community/plugin/1654485530503673254)
 - [Жизненный цикл передачи](24-zhiznennyj-cikl-peredachi.md)

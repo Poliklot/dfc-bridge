@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const base = '/dfc-bridge';
+const base = '/actoglyph';
 const copy = {
   ru: {
     lang: 'ru', title: 'Страница не найдена · Actoglyph', eyebrow: '404 · путь не найден',
