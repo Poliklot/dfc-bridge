@@ -114,3 +114,25 @@ test('plan reuses exact targets, preserves competing values and treats an extern
   assert.equal(result.answers[0].evidence,'unavailable');
   assert.equal(result.runtime,'not-checked');
 });
+
+test('plan follows explicit dependencies through cycles, preserves unrelated work and never grants runtime approval',async()=>{
+  const units=plan=>new Map(plan.work.units.map(u=>[u.ref,u]));
+  const base=units(await planForAgent(demo));
+  assert.equal(base.get('contact').eligibility,'blocked');
+  assert.equal(base.get('hero').eligibility,'scoped-work');
+  const linked=await revise(b=>{
+    const m=b.interaction.stateMachines[0];
+    m.transitions[0].event={type:'click',source:'contact'};
+    m.transitions[1].event={type:'retry',source:'hero'};
+  });
+  const result=await planForAgent(linked);
+  assert.equal(units(result).get('home').eligibility,'scoped-work');
+  assert.equal(units(result).get('hero').eligibility,'blocked');
+  assert.equal(units(result).get('hero').reasons[0].via,'support-availability');
+  assert.equal(units(result).get('support-availability').reasons[0].via,'contact');
+  assert.equal(result.work.coverage,'declared-edges-only');
+  const deferred=await revise(b=>{b.openQuestions[0].blocking=false;});
+  assert.equal(units(await planForAgent(deferred)).get('contact').eligibility,'needs-review');
+  assert.equal(result.handoffReady,false);
+  assert.equal(result.runtime,'not-checked');
+});

@@ -93,6 +93,70 @@ function decisions(index,bundle,supplied) {
   return {machines,answers,inherited};
 }
 
+// Build only directed, authored dependencies. Tree containment and matching
+// labels are not consumption. Keep one predecessor per unit and all original
+// edges so explanations remain bounded even in cycles and diamonds.
+function workGraph({b,nodes,elements,questions},report,plan) {
+  const edges=[],consumers=new Map(), units=new Map(),queue=[];
+  const add = (ref,kind)=>{
+    if (units.has(ref)) units.get(ref).ambiguous=true;
+    else units.set(ref,{ref,kind,eligibility:'scoped-work',reasons:[]});
+  };
+  const edge = (from,to,kind)=>{
+    if (!consumers.has(from)) consumers.set(from,new Set());
+    if (consumers.get(from).has(to)) return;
+    if (edges.length>=30000) throw new Error('graph-limit');
+    consumers.get(from).add(to);
+    edges.push({from,to,kind});
+  };
+  const flag = (ref,reason,blocking=false)=>{
+    const unit=units.get(ref);
+    if (!unit) throw new Error('unknown-unit');
+    unit.reasons.push(reason);
+    if (unit.eligibility==='blocked'||(!blocking && unit.eligibility==='needs-review')) return;
+    unit.eligibility=blocking?'blocked':'needs-review';
+    queue.push(unit);
+  };
+  for (const id of elements.keys()) add(id,'identity');
+  for (const c of b.structure.contexts) add(c.id,'context');
+  for (const r of b.lifecycle.requirements) add(r.id,'requirement');
+  for (const d of b.context.externalDependencies || []) {
+    add(d.id,'external');
+    flag(d.id,{kind:'external',status:d.status});
+  }
+  for (const m of b.interaction?.stateMachines || []) {
+    add(m.id,'machine');
+    if (m.scope) edge(m.id,m.scope,'machine-scope');
+    else flag(m.id,{kind:'unscoped-machine'});
+    for (const t of m.transitions) if (typeof t.event==='object') edge(t.event.source,m.id,'event-source');
+  }
+  for (const [ref,e] of elements) {
+    for (const {contextId,nodeId} of e.designInstance.sourceNodes) {
+      edge(contextId,ref,'source-context');
+      const n = nodes.get(nodeId);
+      if (!n || (n.type==='INSTANCE' && !nodes.has(n.mainComponentId))) flag(ref,{kind:'unavailable-node',nodeId});
+    }
+  }
+  for (const unit of units.values()) {
+    if (unit.ambiguous) flag(unit.ref,{kind:'ambiguous-namespace'});
+    if (report.status==='unverified' || report.unsupported.length) flag(unit.ref,{kind:'source-review'});
+  }
+  for (const q of questions) {
+    const open=!['answered','closed'].includes(q.status);
+    for (const ref of q.refs) flag(ref,{kind:open?'question':'unavailable-decision',id:q.id},q.blocking && open);
+  }
+  for (const {ref,status} of plan.inherited) if (status!=='pinned') flag(ref,{kind:'template',status});
+  for (const {id,gaps} of plan.machines) if (gaps.length) flag(id,{kind:'incomplete-transitions'});
+  for (const {ref,status} of plan.destinations) flag(ref,{kind:'destination',status});
+  for (const {ref} of plan.conflicts) flag(ref,{kind:'different-targets'});
+  for (const unit of queue) for (const ref of consumers.get(unit.ref) || []) {
+    const target=units.get(ref);
+    if (target.eligibility==='blocked' || target.eligibility===unit.eligibility) continue;
+    flag(ref,{kind:'dependency',via:unit.ref},unit.eligibility==='blocked');
+  }
+  return {edges,units:[...units.values()],coverage:'declared-edges-only'};
+}
+
 export async function planForAgent(input,supplied) {
   const {bundle, report} = await readHandoffBundle(input);
   const index = indexBundle(bundle);
@@ -103,6 +167,7 @@ export async function planForAgent(input,supplied) {
     questions:index.questions,...destinations(index),...decisions(index,bundle,supplied),
     runtime:'not-checked', handoffReady:false
   };
+  result.work = workGraph(index,report,result);
   if (new TextEncoder().encode(JSON.stringify(result)+'\n').length > MAX_CONTRACT_ASSOCIATION_BYTES) throw new Error('output-limit');
   return result;
 }
