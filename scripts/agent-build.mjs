@@ -20,7 +20,7 @@ for (const path of ['actoglyph.mjs','SKILL.md','examples/auto-actoglyph.json','e
 await writeFile(resolve(dist,'agent.json'),JSON.stringify({
   name:'Actoglyph',formerly:'DFC Bridge', source:'https://github.com/Poliklot/dfc-bridge',
   skill:'SKILL.md', runtime:'node >=22.23.4', cli:'actoglyph.mjs',
-  commands:['demo auto','demo manual','inspect','inspect <bridgeKey>','plan','bind'],
+  commands:['demo auto','demo manual','inspect','inspect <bridgeKey>','plan','plan <bridgeKey>','bind'],
   input:'stdin JSON', output:'stdout JSON',maxBytes:2097152, network:false, writes:false,
   exits:{0:'linked',1:'partial-or-unverified',2:'rejected'},runtimeApproval:false,files
 },null,2)+'\n');

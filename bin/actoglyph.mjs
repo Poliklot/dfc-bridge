@@ -27,10 +27,16 @@ async function bind(input) {
 
 try {
   const [command, key, ...extra] = process.argv.slice(2);
-  if (extra.length || key === '' || (['bind','plan'].includes(command) && key !== undefined)) throw new Error('invalid-arguments');
+  if (extra.length || key === '' || (command === 'bind' && key !== undefined)) throw new Error('invalid-arguments');
   let result, status;
   if (command === 'plan') {
-    result = await planForAgent(await stdin());
+    const text = await stdin();
+    if (key===undefined) result = await planForAgent(text);
+    else {
+      const arg = JSON.parse(text);
+      if (!arg || Object.keys(arg).sort().join(',')!=='bundle,reference') throw new Error('expected-bundle-reference');
+      result = await planForAgent(arg.bundle,{key,reference:arg.reference});
+    }
     status = result.status;
   } else if (command === 'inspect') {
     result = await inspectForAgent(await stdin(),key);

@@ -54,6 +54,11 @@ test('SPEC-24 pinned template supplied explicitly, no automatic follow or stale 
   const verified=await inspectForAgent(input,'contact',source);
   assert.equal(verified.card.inherited.status,'pinned');
   assert.equal(verified.card.inherited.value.id,'contact-state');
+  const shared=runAllowPartial(['plan','contact'],{bundle:input,reference:source});
+  assert.equal(shared.inherited[0].status,'pinned');
+  assert.equal(shared.inherited[0].value.id,'contact-state');
+  assert.equal((await planForAgent(input,{key:'contact',reference:consumer})).inherited[0].status,'stale');
+  assert.equal(shared.questions[0].status,'open');
   assert.equal((await inspectForAgent(input,'contact',consumer)).card.inherited.status,'stale');
   assert.equal((await readHandoffBundle(input)).report.handoffReady,false);
 });
@@ -86,4 +91,26 @@ test('plan keeps exact question IDs, contexts, shared component and local except
   assert.equal(cli(['plan','bad'],JSON.stringify(demo)).status,2);
   edited.contract.bridge.openQuestions[0].question='renamed';
   await assert.rejects(planForAgent(edited));
+});
+
+function runAllowPartial(args,obj) {
+  const out=cli(args,JSON.stringify(obj));
+  assert.ok([0,1].includes(out.status),out.stderr);
+  return JSON.parse(out.stdout);
+}
+test('plan reuses exact targets, preserves competing values and treats an external URL as unavailable',async()=>{
+  const edited=await revise((b,s)=>{
+    for (const id of ['10:3','10:6']) {
+      const node=s.nodes.find(n=>n.id===id);
+      const action=id==='10:3'?'modal:one':'modal:two';
+      node.name='Contact [control] [action='+action+']';node.tags={control:[true],action:[action]};
+    }
+    Object.assign(b.openQuestions[0],{status:'answered',decisionLink:'https://example.invalid/answer'});
+  });
+  const result=await planForAgent(edited);
+  assert.equal(result.destinations.length,0);
+  assert.deepEqual(result.resolved.map(item=>item.value),['modal:one','modal:two']);
+  assert.deepEqual(result.conflicts[0].records,[0,1]);
+  assert.equal(result.answers[0].evidence,'unavailable');
+  assert.equal(result.runtime,'not-checked');
 });
