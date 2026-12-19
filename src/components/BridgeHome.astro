@@ -15,138 +15,68 @@ const agent = {
   zh: { mcp:'在 MCP 客户端中配置 Node.js、服务器路径和一个交接文件的路径。先调用 actoglyph_index。文件更改后请重启服务器。',title:'编程智能体如何读取 Figma 设计？', lead:'下载工具后，在下载目录打开终端。需要 Node.js 22.23.4 或更高版本。命令在本地运行，无需安装依赖或上传设计。', skill:'智能体使用指南', download:'下载 CLI', check:'对比 manual 模式。恢复网络后，auto 进入 loading，manual 保持 failed。将 hero 换成 contact 即可查看按钮操作的待决问题。', docs:'检查自己的文件' }
 }[locale];
 
-const copy = locale === 'ru'
-  ? {
-      eyebrow: 'Actoglyph · язык дизайна для ИИ-агентов',
-      title: 'Что будет после клика? Ответ в макете.',
-      lead: 'ИИ-дизайнер связывает слои Figma с действиями, ссылками, данными и анимацией. Агент-разработчик видит, как работает экран и какие решения ещё нужно принять.',
+const copy = {
+  ru: {
+    title: ['Что будет', 'после клика?'],
+    lead: 'С Actoglyph ИИ-дизайнер записывает в Figma действия кнопок, ссылки, данные и анимацию. ИИ-разработчик читает их прямо из макета.',
+    tools: 'Инструменты для ИИ', press: 'Жми!', action: 'Открыть окно «Связаться»', close: 'Закрыть',
+    dialog: 'Связаться', explanation: 'В имени кнопки указан адресат. Ищем окно с тем же идентификатором в макете.',
+    result: 'Нашли. В этом примере нажатие открывает именно это окно.',
+    compare: 'Два экрана. Одна кнопка.', before: 'Без меток', after: 'С Actoglyph',
+    intro: 'Посмотрите, что увидит агент в слоях для компьютера и телефона. Переключите разметку и найдите цель кнопки.',
+    note: 'На обеих ширинах кнопка открывает одно и то же окно. Реализовать это действие предстоит разработчику.',
+    test: 'А если пропала сеть?', scenario: 'Поддержка недоступна, запрос не прошёл. Восстановите связь. Должно ли приложение само повторить запрос?',
+    change: 'Смените режим повтора и попробуйте ещё раз. Макет остался прежним, а в контракте поменялся переход между состояниями.',
+    copy: 'Скопировать', copied: 'Скопировано', select: 'Выделить команду',
+    tour: 'Разобрать учебный макет',
       definitionTitle: 'Что такое Actoglyph?',
       definition: 'Actoglyph (ранее DFC Bridge) — открытый язык описания интерфейсов. Метки в Figma задают связи между слоями. В контракте можно описать источник данных, переходы между состояниями и поведение при ошибке. Вместе со снимком макета эти решения можно передать другому агенту.',
       companion: 'Методологию можно применять без плагина. Actoglyph Assistant — необязательный помощник в Figma для разметки и проверки поддерживаемых правил. Он не генерирует готовое приложение, а результат проверки исходного макета не заменяет проверку работающего интерфейса.',
       companionLink: 'Actoglyph Assistant и способы проверки',
       sourceLink: 'Официальная методология на GitHub · MIT',
       primary: 'Подготовить макет',
-      secondary: 'Проверить в Figma',
-      compareEyebrow: 'Один макет — одна понятная структура',
-      compareTitle: 'Что меняется после Actoglyph',
-      compareIntro: 'Например, кнопка «Связаться» на двух ширинах должна открывать одно и то же окно. Одинаковые имена помогают узнать элементы. Записи в квадратных скобках уточняют их смысл — это метки в именах слоёв, не код.',
-      without: 'Без Actoglyph',
-      with: 'С Actoglyph',
-      withoutNote: 'Названия показывают внешний вид, но не объясняют связи и действия.',
-      withNote: 'Видно, какие макеты относятся к одной странице и какое окно должна открыть кнопка. Теги сами не создают раскладку или работающее поведение.',
-      beforeTree: ['desktop', '  frame-42', '    heading', '    button', '', 'mobile-final-2', '  group-91', '    title'],
-      afterTree: [
-        'home [page=home] [bp=1440] [view=default]',
-        '  hero [section=home-hero]',
-        '    hero-title',
-        '    contact-button [action=modal:contact-modal]',
-        '  contact-modal [modal=contact-modal]',
-        '',
-        'home [page=home] [bp=375] [view=default]',
-        '  hero [section=home-hero]',
-        '    hero-title',
-        '    contact-button [action=modal:contact-modal]',
-        '  contact-modal [modal=contact-modal]',
-      ],
-      stepsEyebrow: 'Как начать',
-      stepsTitle: 'Три действия до передачи',
-      steps: [
-        ['01', 'Выберите часть макета', 'Начните с одной страницы или новой секции и её нужных ширин.'],
-        ['02', 'Запишите недостающие решения', 'Сохраните имена тех же элементов. Укажите, куда ведут ссылки и что делают кнопки.'],
-        ['03', 'Проверьте понятность', 'Попросите коллегу найти эти элементы и их цели. Если пришлось объяснять устно — дополните файл.'],
-      ],
-      pathsEyebrow: 'Выберите следующий шаг',
-      paths: [
-        ['Подготовить макет', 'Короткий путь для первого файла.', 'Открыть быстрый старт', 'start/designer-quick-start/'],
-        ['Проверить файл', 'Чеклист, полная проверка и плагин в Figma.', 'Открыть проверку', 'check/'],
-        ['Зачем нужен Actoglyph', 'Одна история о вопросах команды и решениях передачи.', 'Посмотреть визуальный экскурс', 'start/visual-walkthrough/'],
-      ],
-      outcomesEyebrow: 'Что получает команда',
-      outcomesTitle: 'Меньше догадок, больше решений в самом файле.',
-      outcomes: [
-        ['Дизайнер', 'Видит пропуски до передачи макета.'],
-        ['Разработчик', 'Находит нужный слой, действие и состояние.'],
-        ['Команда', 'Отличает принятые решения от открытых вопросов.'],
-      ],
-      finalTitle: 'Начните с одной страницы.',
-      finalText: 'Не нужно переносить весь архив. Возьмите реальный файл, подготовьте его по быстрому старту и проверьте передачу без автора.',
-      finalAction: 'Открыть быстрый старт',
-    }
-  : locale === 'zh'
-    ? {
-      eyebrow: 'Actoglyph · 面向 AI 智能体的设计语言',
-      title: '点击之后会怎样？设计里有答案。',
-      lead: 'AI 设计智能体把 Figma 图层与动作、链接、数据和动效关联。开发智能体能读懂界面行为，也能发现尚未决定的问题。',
-      definitionTitle: '什么是 Actoglyph？',
-      definition: 'Actoglyph（原名 DFC Bridge）是一种开放的界面设计语言。Figma 标签关联图层，契约描述数据来源、状态变化和错误处理。将设计快照和这些决定一起交给下一个智能体。',
-      companion: '无需插件也能使用这套方法。Actoglyph Assistant 是可选的 Figma 助手，帮助标注并检查已支持的规则。它不会生成完整应用，对源设计的检查也不能代替对运行中界面的验证。',
-      companionLink: 'Actoglyph Assistant 与检查方式',
-      sourceLink: 'GitHub 上的官方方法论 · MIT',
-      primary: '准备设计',
-      secondary: '在 Figma 中检查',
-      compareEyebrow: '一份设计 — 一套清晰结构',
-      compareTitle: '使用 Actoglyph 后有什么不同',
-      compareIntro: '例如，两个宽度下的“联系”按钮都应打开同一个弹窗。相同名称帮助识别对应元素。方括号中的内容补充其含义：它们是图层名称中的标签，不是代码。',
-      without: '未使用 Actoglyph',
-      with: '使用 Actoglyph',
-      withoutNote: '名称描述外观，却没有说明关系和动作。',
-      withNote: '可以看出哪些设计属于同一页面，以及按钮应打开哪个弹窗。标签本身不会创建布局或可运行的行为。',
-      beforeTree: ['desktop', '  frame-42', '    heading', '    button', '', 'mobile-final-2', '  group-91', '    title'],
-      afterTree: [
-        'home [page=home] [bp=1440] [view=default]',
-        '  hero [section=home-hero]',
-        '    hero-title',
-        '    contact-button [action=modal:contact-modal]',
-        '  contact-modal [modal=contact-modal]',
-        '',
-        'home [page=home] [bp=375] [view=default]',
-        '  hero [section=home-hero]',
-        '    hero-title',
-        '    contact-button [action=modal:contact-modal]',
-        '  contact-modal [modal=contact-modal]',
-      ],
-      stepsEyebrow: '如何开始',
-      stepsTitle: '交付前的三个动作',
-      steps: [
-        ['01', '选定设计范围', '从一个页面或新区块及其所需宽度开始。'],
-        ['02', '补充缺少的决定', '同一元素保留同一名称。写清链接去哪、按钮做什么。'],
-        ['03', '检查能否看懂', '请同事找到这些元素及其目标。需要口头解释的地方，就补进文件。'],
-      ],
-      pathsEyebrow: '选择下一步',
-      paths: [
-        ['准备设计', '从第一份文件开始。', '打开快速起步', 'start/designer-quick-start/'],
-        ['检查文件', '查看清单、完整检查或 Figma 插件。', '打开检查', 'check/'],
-        ['为什么需要 Actoglyph', '一个交付故事，说明团队疑问与决策。', '查看图解入门', 'start/visual-walkthrough/'],
-      ],
-      outcomesEyebrow: '团队收益',
-      outcomesTitle: '减少猜测，让决定留在文件中。',
-      outcomes: [
-        ['设计师', '在交付前发现缺失信息。'],
-        ['开发', '直接找到图层、动作和状态。'],
-        ['团队', '区分已确定的决定与未决问题。'],
-      ],
-      finalTitle: '从一个真实页面开始。',
-      finalText: '不需要迁移整个存档。选一份真实文件，按快速起步准备，再让作者以外的人独立完成检查。',
-      finalAction: '打开快速起步',
-    }
-  : {
-      eyebrow: 'Actoglyph · A design language for AI agents',
-      title: 'What happens after the click? The design tells you.',
-      lead: 'A design agent connects Figma layers to actions, links, data and motion. A coding agent can see how the screen works and which decisions are still open.',
+  },
+  en: {
+    title: ['What happens', 'after the click?'],
+    lead: 'With Actoglyph, a design agent writes actions, links, data and motion into Figma. A coding agent reads them straight from the design.',
+    tools: 'Tools for AI', press: 'Press!', action: 'Open the Contact dialog', close: 'Close',
+    dialog: 'Contact', explanation: 'The button name tells us which dialog to find. Look for an identical ID on a dialog layer.',
+    result: 'Match found. In this example, the button opens this very dialog.',
+    compare: 'Two screens. One button.', before: 'No tags', after: 'With Actoglyph',
+    intro: 'See what an agent reads in the desktop and mobile layers. Switch tags on and find the target of the button.',
+    note: 'At both widths the button opens the same dialog. The developer still needs to implement the action.',
+    test: 'What if the network drops?', scenario: 'Support is unreachable. The request failed. Restore the connection. Should the app retry on its own?',
+    change: 'Switch retry modes and try again. The design is identical. The contract changes which state comes next.',
+    copy: 'Copy', copied: 'Copied', select: 'Select command', tour: 'Explore a sample design',
       definitionTitle: 'What is Actoglyph?',
       definition: 'Actoglyph (formerly DFC Bridge) is an open language for describing interfaces. Figma tags connect layers. An authored contract describes data sources, state transitions and error handling. Pair it with a design snapshot to pass those decisions to another agent.',
       companion: 'You can apply the methodology without a plugin. Actoglyph Assistant is the optional Figma companion for tagging and checking supported rules. It does not generate a finished application, and a source-design check does not replace testing the running interface.',
       companionLink: 'Actoglyph Assistant and review options',
       sourceLink: 'Official methodology on GitHub · MIT',
       primary: 'Prepare a design',
-      secondary: 'Check in Figma',
-      compareEyebrow: 'One design — one clear structure',
-      compareTitle: 'What changes with Actoglyph',
-      compareIntro: 'For example, the Contact button at both widths should open the same modal. Matching names help identify the same elements. Square brackets add their meaning: these are tags in layer names, not code.',
-      without: 'Without Actoglyph',
-      with: 'With Actoglyph',
-      withoutNote: 'Names describe appearance, but not relationships or actions.',
-      withNote: 'You can tell which designs belong to one page and which modal the button should open. Tags do not create layout or working behavior.',
+  },
+  zh: {
+    title: ['点击之后', '会怎样？'],
+    lead: '借助 Actoglyph，AI 设计智能体把按钮动作、链接、数据和动效写入 Figma。编程智能体直接从设计稿中读取它们。',
+    tools: 'AI 工具', press: '按下！', action: '打开联系窗口', close: '关闭',
+    dialog: '联系我们', explanation: '按钮名称指向目标弹窗。查找带有相同标识符的弹窗图层。',
+    result: '找到了。在这个示例中，点击按钮会打开当前弹窗。',
+    compare: '两个屏幕，一个按钮。', before: '不带标签', after: '使用 Actoglyph',
+    intro: '查看智能体从桌面和移动端图层中读到的信息。开启标签，找到按钮的目标。',
+    note: '在两种宽度下，按钮都打开同一弹窗。开发者仍需实现该动作。',
+    test: '断网了怎么办？', scenario: '无法连接客服，请求失败。恢复网络后，应用应该自动重试吗？',
+    change: '切换重试模式，再试一次。设计没有改变，契约中规定的状态转换却变了。',
+    copy: '复制', copied: '已复制', select: '选择命令', tour: '探索设计示例',
+      definitionTitle: '什么是 Actoglyph？',
+      definition: 'Actoglyph（原名 DFC Bridge）是一种开放的界面设计语言。Figma 标签关联图层，契约描述数据来源、状态变化和错误处理。将设计快照和这些决定一起交给下一个智能体。',
+      companion: '无需插件也能使用这套方法。Actoglyph Assistant 是可选的 Figma 助手，帮助标注并检查已支持的规则。它不会生成完整应用，对源设计的检查也不能代替对运行中界面的验证。',
+      companionLink: 'Actoglyph Assistant 与检查方式',
+      sourceLink: 'GitHub 上的官方方法论 · MIT',
+      primary: '准备设计',
+  },
+}[locale];
+
+const trees = {
       beforeTree: ['desktop', '  frame-42', '    heading', '    button', '', 'mobile-final-2', '  group-91', '    title'],
       afterTree: [
         'home [page=home] [bp=1440] [view=default]',
@@ -161,202 +91,249 @@ const copy = locale === 'ru'
         '    contact-button [action=modal:contact-modal]',
         '  contact-modal [modal=contact-modal]',
       ],
-      stepsEyebrow: 'How to start',
-      stepsTitle: 'Three actions before handoff',
-      steps: [
-        ['01', 'Choose a design scope', 'Start with one page or new section and the widths it needs.'],
-        ['02', 'Record missing decisions', 'Keep the same names for the same elements. State where links lead and what buttons do.'],
-        ['03', 'Check understanding', 'Ask a teammate to find those elements and their targets. Add any missing explanation to the file.'],
-      ],
-      pathsEyebrow: 'Choose the next step',
-      paths: [
-        ['Prepare a design', 'A short path for the first file.', 'Open quick start', 'start/designer-quick-start/'],
-        ['Review a file', 'The checklist, full review, and Figma plugin.', 'Open review', 'check/'],
-        ['Why Actoglyph matters', 'One story about team questions and handoff decisions.', 'Read the visual introduction', 'start/visual-walkthrough/'],
-      ],
-      outcomesEyebrow: 'What the team gets',
-      outcomesTitle: 'Fewer guesses, more decisions in the file.',
-      outcomes: [
-        ['Designer', 'Finds missing information before handoff.'],
-        ['Developer', 'Finds the exact layer, action, and state.'],
-        ['Team', 'Distinguishes agreed decisions from open questions.'],
-      ],
-      finalTitle: 'Start with one page.',
-      finalText: 'You do not need to migrate the archive. Take a real file, follow the quick start, and test the handoff without the author.',
-      finalAction: 'Open quick start',
-    };
+};
+const rays = Array.from({length: 32}, (_, i) => {
+  const angle = Math.PI*i/16, r = i%2 ? 42 : 50;
+  return (50+r*Math.cos(angle))+','+(50+r*Math.sin(angle));
+}).join(' ');
 ---
 
 <div class="bridge-home bridge-home-simple not-content">
-  <section class="bridge-hero" aria-labelledby="_top">
-    <div class="bridge-hero-copy">
-      <p class="bridge-eyebrow">{copy.eyebrow}</p>
-      <h1 id="_top">{copy.title.split(/(?<=[?？])\s*/u).map(line => <span>{line}</span>)}</h1>
-      <p class="bridge-lead">{copy.lead}</p>
-      <div class="bridge-actions">
-        <a class="bridge-button bridge-button-primary" href={url('start/designer-quick-start/')}>{copy.primary}</a>
-        <a class="bridge-button bridge-button-secondary" href={url('check/')}>{copy.secondary}</a>
+  <section class="workbench" aria-labelledby="_top">
+    <div class="spread">
+      <h1 id="_top">{copy.title[0]} <span>{copy.title[1]}</span></h1>
+      <button type="button" class="switch" aria-label={copy.action} aria-haspopup="dialog" aria-controls="contact-modal">
+        <span class="frames" aria-hidden="true">
+          {Array.from({ length: 6 }, (_, i) => (
+            <img src={base+'/key-'+i+'.webp'} width="1280" height="1280" fetchpriority={i ? 'low' : 'high'} alt="" />
+          ))}
+        </span>
+        <svg class="trace" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+          <path d="M392 224h54l80-80V95M207 424h-59l-88 88v41"/>
+          <circle cx="392" cy="224" r="6"/><circle cx="207" cy="424" r="6"/>
+        </svg>
+        <span class="seal"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points={rays}/></svg>{copy.press}</span>
+        <span class="pin">contact-button</span>
+      </button>
+      <div class="pitch">
+        <p>{copy.lead}</p>
+        <div class="bridge-actions">
+          <a class="bridge-button bridge-button-primary" href={url('start/designer-quick-start/')}>{copy.primary}</a>
+          <a class="tool-link" href="#agents">{copy.tools}</a>
+        </div>
       </div>
     </div>
-    <BehaviorDemo locale={locale} />
+    <dialog id="contact-modal" aria-labelledby="modal-heading">
+      <form method="dialog"><button aria-label={copy.close} autofocus>×</button></form>
+      <h2 id="modal-heading">{copy.dialog}</h2>
+      <p>{copy.explanation}</p>
+      <code>contact-button [action=modal:<mark>contact-modal</mark>]</code>
+      <code>contact-modal [modal=<mark>contact-modal</mark>]</code>
+      <p>{copy.result}</p>
+    </dialog>
   </section>
-
-  <section class="bridge-section bridge-home-definition" aria-labelledby="about-dfc-bridge">
-    <h2 id="about-dfc-bridge">{copy.definitionTitle}</h2>
-    <p>{copy.definition}</p>
-    <p>{copy.companion}</p>
-    <p><a href={url('check/')}>{copy.companionLink}</a> · <a href="https://github.com/Poliklot/dfc-bridge">{copy.sourceLink}</a></p>
+  <section class="layers spread" aria-labelledby="compare-title">
+    <div>
+      <h2 id="compare-title">{copy.compare}</h2>
+      <p>{copy.intro}</p>
+      <p><a href={url('start/visual-walkthrough/')}>{copy.tour}</a></p>
+    </div>
+    <div class="specimen">
+      <div role="group" aria-labelledby="compare-title">
+        <button type="button" aria-pressed="true">{copy.before}</button>
+        <button type="button" aria-pressed="false">{copy.after}</button>
+      </div>
+      {[trees.beforeTree,trees.afterTree].map((tree,i) => (
+        <pre tabindex="0" hidden={!!i}>{tree.map(line => {
+          const [name, ...tags] = line.split(' [');
+          return <span>{name}{tags.map(tag => <b> [{tag}</b>)}{'\n'}</span>
+        })}</pre>
+      ))}
+      <p hidden>{copy.note}</p>
+    </div>
   </section>
-
-  <section class="bridge-section bridge-home-definition" id="agents" aria-labelledby="agents-title">
+  <section class="experiment" aria-labelledby="lab-title">
+    <div class="spread">
+      <div>
+        <h2 id="lab-title">{copy.test}</h2>
+        <p>{copy.scenario}</p><p>{copy.change}</p>
+      </div>
+      <BehaviorDemo locale={locale} />
+    </div>
+  </section>
+  <section class="spread" id="agents" aria-labelledby="agents-title">
     <h2 id="agents-title">{agent.title}</h2>
+    <div>
     <p>{agent.lead}</p>
     <p><a download href={base + '/actoglyph.mjs'}>{agent.download}</a> · <a href={base + '/SKILL.md'}>{agent.skill}</a> · <a href={base + '/llms.txt'}>llms.txt</a> · <a href={base + '/agent.json'}>agent.json</a></p>
-    <pre class="agent-command" tabindex="0"><code>node actoglyph.mjs demo auto | node actoglyph.mjs inspect hero</code></pre>
+    <div class="cli"><pre class="agent-command" tabindex="0"><code>node actoglyph.mjs demo auto | node actoglyph.mjs inspect hero</code></pre><button type="button" data-copied={copy.copied} data-select={copy.select}>{copy.copy}</button></div>
     <p>{agent.check}</p>
     <p><a download href={base + '/actoglyph-mcp.mjs'}>MCP · stdio</a> · {agent.mcp}</p>
-    <pre class="agent-command" tabindex="0"><code>node actoglyph-mcp.mjs bundle.json</code></pre>
+    <div class="cli"><pre class="agent-command" tabindex="0"><code>node actoglyph-mcp.mjs bundle.json</code></pre><button type="button" data-copied={copy.copied} data-select={copy.select}>{copy.copy}</button></div>
     <p><a href={url('reference/transfer-contract/#contract-association')}>{agent.docs}</a></p>
-  </section>
-
-  <section class="bridge-section bridge-home-compare" aria-labelledby="compare-title">
-    <p class="bridge-eyebrow">{copy.compareEyebrow}</p>
-    <h2 id="compare-title">{copy.compareTitle}</h2>
-    <p>{copy.compareIntro}</p>
-    <div class="bridge-compare-grid">
-      <article class="bridge-compare-card">
-        <header><span>01</span><h3>{copy.without}</h3></header>
-        <pre tabindex="0">{copy.beforeTree.join('\n')}</pre>
-        <p>{copy.withoutNote}</p>
-      </article>
-      <article class="bridge-compare-card bridge-compare-card--good">
-        <header><span>02</span><h3>{copy.with}</h3></header>
-        <pre tabindex="0">{copy.afterTree.join('\n')}</pre>
-        <p>{copy.withNote}</p>
-      </article>
     </div>
   </section>
-
-  <section class="bridge-section bridge-method" aria-labelledby="method-title">
-    <div>
-      <p class="bridge-eyebrow">{copy.stepsEyebrow}</p>
-      <h2 id="method-title">{copy.stepsTitle}</h2>
+  <section class="about" aria-labelledby="about-dfc-bridge">
+    <div class="spread">
+      <h2 id="about-dfc-bridge">{copy.definitionTitle}</h2>
+      <p>{copy.definition}</p>
+      <p>{copy.companion}</p>
+      <p><a href={url('check/')}>{copy.companionLink}</a><br/><a href="https://github.com/Poliklot/dfc-bridge">{copy.sourceLink}</a></p>
     </div>
-    <ol>
-      {copy.steps.map(([number, title, description]) => (
-        <li><span>{number}</span><div><h3>{title}</h3><p>{description}</p></div></li>
-      ))}
-    </ol>
-  </section>
-
-  <section class="bridge-section" aria-labelledby="paths-title">
-    <p class="bridge-eyebrow">{copy.pathsEyebrow}</p>
-    <div class="bridge-paths" id="paths-title">
-      {copy.paths.map(([title, description, action, href]) => (
-        <a class="bridge-path" href={url(href)}>
-          <h3>{title}</h3>
-          <p>{description}</p>
-          <span class="bridge-path-action">{action}<span aria-hidden="true"> →</span></span>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <section class="bridge-section bridge-outcomes" aria-labelledby="outcomes-title">
-    <header>
-      <p class="bridge-eyebrow">{copy.outcomesEyebrow}</p>
-      <h2 id="outcomes-title">{copy.outcomesTitle}</h2>
-    </header>
-    <div>
-      {copy.outcomes.map(([role, outcome]) => <article><h3>{role}</h3><p>{outcome}</p></article>)}
-    </div>
-  </section>
-
-  <section class="bridge-final" id="bridge-final">
-    <div><h2>{copy.finalTitle}</h2><p>{copy.finalText}</p></div>
-    <a class="bridge-button bridge-button-primary" href={url('start/designer-quick-start/')}>{copy.finalAction}</a>
   </section>
 </div>
 
-<style>
-  h1 span { display: block; }
-  .bridge-home-definition > p {
-    max-width: 68ch;
-    margin: 1.25rem 0 0;
-    color: var(--bridge-muted);
-    font-size: 1.02rem;
-    line-height: 1.62;
-  }
-
-  .bridge-home-compare h2 {
-    margin-top: 0;
-  }
-
-  .bridge-compare-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-    margin-top: 1.5rem;
-  }
-
-  .bridge-compare-card {
-    overflow: hidden;
-    border: 1px solid var(--bridge-line);
-    border-radius: 0.65rem;
-    background: var(--bridge-surface);
-  }
-
-  .bridge-compare-card--good {
-    border-color: color-mix(in srgb, var(--bridge-blue) 60%, var(--bridge-line));
-    background: var(--bridge-sky);
-  }
-
-  .bridge-compare-card header {
-    display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
-    border-bottom: 1px solid var(--bridge-line);
-    padding: 0.85rem 1rem;
-  }
-
-  .bridge-compare-card header span {
-    color: var(--bridge-blue-deep);
-    font-family: var(--sl-font-mono);
-    font-size: 0.75rem;
-  }
-
-  .bridge-compare-card h3 {
-    margin: 0;
-    font-size: 1rem;
-  }
-
-  .bridge-compare-card pre {
-    min-height: 13rem;
-    margin: 0;
-    overflow-x: auto;
-    padding: 1rem;
-    color: var(--sl-color-white);
-    font: 0.78rem/1.7 var(--sl-font-mono);
-    white-space: pre;
-  }
-
-  .bridge-compare-card p {
-    margin: 0;
-    border-top: 1px solid var(--bridge-line);
-    padding: 0.9rem 1rem 1rem;
-    color: var(--bridge-muted);
-    font-size: 0.92rem;
-  }
-
-  @media (max-width: 48rem) {
-    .bridge-compare-grid {
-      grid-template-columns: 1fr;
+<script>
+  const key = document.querySelector<HTMLButtonElement>('.workbench .switch')!;
+  const modal = document.querySelector<HTMLDialogElement>('#contact-modal')!;
+  const frames = key.querySelectorAll('img');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let animation = 0;
+  let position = 0;
+  function travel(target: number, done?: () => void) {
+    cancelAnimationFrame(animation);
+    const start = performance.now(), from = position;
+    function next(now: number) {
+      const t = reduced.matches ? 1 : Math.min(1, Math.max(0, now - start) / 160);
+      const frame = Math.round(from + (target-from)*t*t);
+      if (frames[frame].naturalWidth) {
+        frames[position].style.visibility = 'hidden';
+        frames[frame].style.visibility = 'visible';
+        position = frame;
+      }
+      if (t < 1) animation = requestAnimationFrame(next);
+      else done?.();
     }
-
+    animation = requestAnimationFrame(next);
   }
-</style>
+  key.addEventListener('click', () => travel(5, () => modal.showModal()));
+  modal.addEventListener('close', () => travel(0));
+
+  const specimen = document.querySelector<HTMLElement>('.specimen')!;
+  const buttons = specimen.querySelectorAll('button');
+  buttons.forEach((button, index) => button.addEventListener('click', () => {
+    buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === index)));
+    specimen.querySelectorAll('pre').forEach((pre, i) => pre.hidden = i !== index);
+    specimen.querySelector('p')!.hidden = index === 0;
+  }));
+  document.querySelectorAll<HTMLButtonElement>('.cli button').forEach(button => {
+    const command = button.previousElementSibling!;
+    const label = button.textContent;
+    let timer: number;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(command.textContent!);
+        button.textContent = button.dataset.copied!;
+      } catch {
+        window.getSelection()?.selectAllChildren(command);
+        button.textContent = button.dataset.select!;
+      }
+      clearTimeout(timer);
+      timer = window.setTimeout(() => button.textContent = label, 1800);
+    });
+  });
+</script>
 
 <style>
-  .agent-command { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; padding: 1rem; border-radius: .75rem; background: var(--sl-color-gray-6); color: var(--sl-color-white); }
-  .agent-command:focus-visible { outline: 2px solid var(--sl-color-text-accent); outline-offset: 3px; }
+  .bridge-home {
+    --ink: #102620;
+    --paper: #fcfff8;
+    --acid: #c1fa62;
+    --iris: #ded8ff;
+    --bridge-focus: #00694f;
+    width: 100%; padding: 0; color: var(--ink); background: var(--paper);
+    font-size: clamp(1rem, 1.4vw, 1.28rem); line-height: 1.48;
+    overflow-wrap: anywhere;
+  }
+  .spread {
+    display: grid; align-items: start; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: 5vw; margin: auto; width: min(90%, 82rem);
+    padding-block: clamp(4rem, 8vw, 8rem);
+  }
+  .bridge-home :is(h1,h2,p) { margin: 0; color: inherit; }
+  .bridge-home h2 { padding: 0; font-size: clamp(2.4rem, 4.65vw, 4.55rem); font-weight: 720; line-height: .99; letter-spacing: -.04em; }
+  .bridge-home p + p, .bridge-home h2 + p { margin-top: 1.2em; }
+  a { color: #00694f; text-underline-offset: .22em; text-decoration-thickness: .075em; }
+  a:hover { text-decoration-thickness: .14em; }
+  button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+  :is(a, button, pre):focus-visible { outline: 3px solid var(--bridge-focus); outline-offset: 4px; }
+  .workbench { background: var(--iris); position: relative; isolation: isolate; overflow: clip; }
+  .workbench::before {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background: radial-gradient(circle, #49446755 1px, transparent 1.4px) center / 21px 21px;
+    mask-image: linear-gradient(90deg, transparent 30%, black 70%);
+  }
+  .workbench .spread {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr 1fr; gap: 0; padding-block: clamp(2.5rem,5vw,5rem);
+    align-items: center;
+  }
+  .workbench h1 { font-size: min(7.16vw, 6.48rem); line-height: .94; letter-spacing: -.041em; font-weight: 755; align-self: end; }
+  h1 span { display: block; }
+  :lang(en) h1 { font-size: min(6.25vw,5.7rem); }
+  :lang(zh) :is(h1,h2) { line-height: 1.15; letter-spacing: -.035em; }
+  .pitch { align-self: start; margin-top: clamp(1.5rem, 2.8vw, 2.5rem); max-width: 25em; font-size: clamp(1.05rem,1.56vw,1.45rem); line-height: 1.39; }
+  .bridge-actions { margin-top: 1.6em; display: flex; flex-flow: row wrap; gap: .75rem 1.5rem; align-items: center; }
+  .bridge-actions a { width: auto; font-size: clamp(1rem,1.2vw,1.18rem); font-weight: 620; }
+  .bridge-actions .bridge-button { background: var(--ink); border: 2px solid var(--ink); color: white; border-radius: 2em; padding: .85em 1.5em; text-decoration: none; }
+  .bridge-actions .bridge-button:hover { color: var(--ink); background: var(--acid); }
+  .tool-link { color: var(--ink); text-decoration: underline; padding-block: .6em; }
+  .switch { padding: 0; position: relative; grid-area: 1 / 2 / 3; width: 100%; aspect-ratio: 1; isolation: isolate; touch-action: manipulation; }
+  .frames, .frames img, .trace { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .frames img:not(:first-child) { visibility: hidden; }
+  .frames::before {
+    content: ''; position: absolute; bottom: 1%; right: 3%; height: 27%; width: 72%; background: #2f1e5b55;
+    filter: blur(1.4vw); border-radius: 45%; rotate: 10deg; z-index: -1;
+  }
+  .trace { fill: none; stroke: var(--ink); stroke-width: 2; }
+  .trace circle { fill: var(--paper); stroke-width: 3; }
+  .seal { display: grid; place-items: center; position: absolute; right: 1%; top: 3%; width: 23%; aspect-ratio: 1; font-weight: 750; font-size: min(2vw,1.9rem); letter-spacing: -.05em; rotate: 12deg; color: var(--acid); }
+  .seal svg { position: absolute; inset: 0; fill: var(--ink); z-index: -1; }
+  .pin { position: absolute; bottom: 6%; left: 0; font: 500 clamp(.875rem,1.1vw,1.15rem)/1.2 var(--sl-font-mono); background: var(--paper); border: 2px solid; padding: .45em .7em; }
+  .switch:is(:hover,:focus-visible) .seal { rotate: -9deg; }
+  .switch:is(:hover,:focus-visible) .pin { background: var(--acid); }
+  @media (prefers-reduced-motion:no-preference) { .seal { transition: rotate .25s ease-out; } }
+  dialog { margin: auto; width: min(92%,32rem); padding: clamp(1.2rem,4vw,2.4rem); color: var(--ink); background: var(--paper); border: 2px solid; box-shadow: .5rem .5rem var(--ink); }
+  dialog::backdrop { background: rgb(16 38 32 / .57); }
+  .workbench dialog h2 { font-size: 2.2rem; }
+  dialog button { float: right; line-height: 1; font-size: 2rem; inline-size: 44px; block-size: 44px; background: var(--iris); }
+  .workbench dialog code { display: block; color: var(--ink); margin-top: 1em; background: none; font-size: .95rem; }
+  dialog mark { color: var(--ink); background: var(--acid); }
+  .workbench dialog p { margin-top: 1.2rem; }
+  .specimen { border-top: 2px solid; position: relative; }
+  .specimen button { padding: .9rem; font-size: 1rem; font-weight: 600; }
+  .specimen button[aria-pressed=true] { color: white; background: var(--ink); }
+  .specimen pre { color: var(--ink); font: 500 clamp(.875rem,1.14vw,1.1rem)/1.72 var(--sl-font-mono); white-space: pre-wrap; overflow-wrap: anywhere; padding: 1.3rem 0; margin: 0; }
+  .specimen b { color: #00694f; font-weight: 500; background: #e4facb; }
+  .specimen p { border-top: 1px solid; padding-top: 1rem; font-size: 1rem; }
+  .experiment { background: var(--ink); color: var(--paper); }
+  .bridge-home .experiment h2 { color: var(--acid); }
+  .cli { display: flex; align-items: center; flex-wrap: wrap; margin-block: 1.5rem; color: var(--acid); background: var(--ink); padding: 1.15rem; gap: 1em; --bridge-focus: var(--acid); }
+  .cli pre { flex: 1 1 19rem; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 1rem/1.5 var(--sl-font-mono); margin: 0; }
+  .cli code { color: var(--acid); border: none; font: inherit; background: none; padding: 0; }
+  .cli button { background: var(--acid); color: var(--ink); padding: .65rem; font-size: .94rem; font-weight: 650; }
+  .about { background: var(--iris); }
+  .about h2 { grid-row: span 3; }
+  .about .spread { row-gap: 0; }
+  .bridge-home .about h2 + p { margin: 0; }
+  .about a { color: inherit; }
+  @media (max-width: 54rem) {
+    .spread, .workbench .spread { grid-template-columns: minmax(0,1fr); grid-template-rows: auto; }
+    .workbench .spread { padding-block: 2rem 2.5rem; }
+    .workbench::before { mask-image: linear-gradient(0deg,transparent 23%,black 53%,transparent 90%); }
+    .switch { grid-area: auto; width: min(89%,24rem); justify-self: center; }
+    .seal { font-size: clamp(1rem,4vw,1.25rem); width: 25%; }
+    .pin { font-size: .875rem; bottom: 4%; left: -5%; }
+    .workbench h1 { font-size: min(13.45vw,5.8rem); }
+    :lang(en) h1 { font-size: min(11.9vw,5.6rem); }
+    .pitch { max-width: 32rem; margin-top: 1rem; }
+    .bridge-actions { margin-top: 1.1rem; gap: .4rem 1rem; }
+    .bridge-actions a { font-size: 1rem; }
+    .spread { gap: 2.25rem; }
+    .about h2 { grid-row: auto; margin-bottom: 1.25rem; }
+  }
+  @media (max-width: 30rem) {
+    .bridge-actions { flex-direction: column; align-items: stretch; text-align: center; }
+    .specimen button { padding-inline: .5rem; }
+  }
 </style>

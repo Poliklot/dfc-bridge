@@ -111,28 +111,29 @@ const modes = ['manual', 'auto'] as const;
   .demo {
     color: #fcfff8;
     background: #102620;
-    border-radius: 1.5rem;
+    border: 2px solid #c1fa62;
+    border-radius: .2rem;
     padding: clamp(1.1rem, 2.4vw, 2rem);
-    box-shadow: inset 0 0 0 1px #365549;
+    box-shadow: .46rem .46rem #c1fa62;
     min-width: 0;
     --bridge-focus: #c1fa62;
   }
   .demo small, .demo code, .demo a { color: #c1fa62; }
-  .demo small { font-size: .85rem; }
-  .demo h2 { margin: .4rem 0 1.25rem; font-size: clamp(1.45rem, 2.15vw, 2rem); line-height: 1.08; color: inherit; letter-spacing: -.035em; }
+  .demo small { font: 500 .9rem var(--sl-font-mono); }
+  .demo #retry-heading { margin: .4rem 0 1.25rem; font-size: clamp(1.45rem, 2.15vw, 2rem); line-height: 1.08; color: inherit; letter-spacing: -.035em; }
   .modes, .downloads { display: flex; gap: .4rem; flex-wrap: wrap; }
   .demo button, .demo summary { font: inherit; cursor: pointer; color: inherit; font-size: .92rem; }
-  .demo button { border: 1px solid #72897e; border-radius: .65rem; padding: .65rem .85rem; background: transparent; font-weight: 580; }
+  .demo button { border: 1px solid #72897e; border-radius: 2rem; padding: .65rem .85rem; background: transparent; font-weight: 580; }
   .modes button { flex: 1 1 auto; }
   .demo button:hover { border-color: #c1fa62; }
   .demo button[aria-pressed="true"] { background: #c1fa62; color: #102620; border-color: transparent; }
   .demo :is(button, summary, a):focus-visible { outline: 3px solid #c1fa62; outline-offset: 3px; }
-  .simulation { background: #1c3a30; border-radius: 1rem; padding: 1.15rem; margin: 1rem 0 .75rem; }
+  .simulation { background: #1c3a30; border-radius: .2rem; padding: 1.15rem; margin: 1rem 0 .75rem; }
   .simulation p { color: #e2eee7; margin: .3rem 0; font-size: .94rem; }
   .simulation span { color: #bfd0c9; font-size: .82rem; }
   .simulation button { display: block; margin-top: .9rem; color: #102620; background: #fcfff8; width: 100%; }
   .simulation button[aria-disabled] { opacity: .65; cursor: wait; }
-  .demo code { border: 0; background: transparent; font-size: .84rem; padding: 0; overflow-wrap: anywhere; }
+  .demo code { color: #c1fa62; border: 0; background: transparent; font-size: .84rem; padding: 0; overflow-wrap: anywhere; }
   .demo summary { padding-top: .75rem; }
   .demo details p { margin: .6rem 0; color: #e2eee7; font-size: .92rem; }
   .downloads { gap: .9rem; }

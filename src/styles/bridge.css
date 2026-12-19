@@ -249,34 +249,6 @@ main:is(:has(.bridge-home), :has(.plugin-page), :has(.preflight), :has(.rules-ex
   content: '';
 }
 
-.bridge-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.16fr) minmax(23rem, 0.84fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: center;
-  min-height: min(40rem, calc(100svh - var(--sl-nav-height)));
-  padding-block: clamp(3rem, 5vw, 4.25rem);
-}
-
-.bridge-hero h1 {
-  max-width: none;
-  margin: 0;
-  color: var(--sl-color-white);
-  text-wrap: balance;
-  font-size: clamp(3.1rem, 4.2vw, 4.35rem);
-  font-weight: 690;
-  letter-spacing: -0.05em;
-  line-height: 0.98;
-}
-
-.bridge-lead {
-  max-width: 42rem;
-  margin: 1.5rem 0 0;
-  color: var(--bridge-muted);
-  font-size: clamp(1.02rem, 1.4vw, 1.18rem);
-  line-height: 1.6;
-}
-
 .bridge-actions {
   display: flex;
   flex-wrap: wrap;
@@ -742,8 +714,7 @@ main:is(:has(.bridge-home), :has(.plugin-page), :has(.preflight), :has(.rules-ex
   line-height: 1.12;
 }
 
-.bridge-section > h2,
-.bridge-method h2 {
+.bridge-section > h2 {
   max-width: 24ch;
   margin: 0;
   color: var(--sl-color-white);
@@ -751,160 +722,6 @@ main:is(:has(.bridge-home), :has(.plugin-page), :has(.preflight), :has(.rules-ex
   font-weight: 680;
   letter-spacing: -0.055em;
   line-height: 1;
-}
-
-.bridge-paths {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: clamp(2rem, 4vw, 3rem);
-  border-block: 1px solid var(--bridge-line);
-}
-
-.bridge-path {
-  display: flex;
-  min-height: 12.5rem;
-  flex-direction: column;
-  border-inline-end: 1px solid var(--bridge-line);
-  padding: clamp(1.25rem, 2.5vw, 1.75rem);
-  color: inherit;
-  text-decoration: none;
-  transition: background-color 0.1s ease-in-out, color 0.1s ease-in-out;
-}
-
-.bridge-path:last-child {
-  border-inline-end: 0;
-}
-
-.bridge-path:hover {
-  background: var(--bridge-sky);
-  color: inherit;
-}
-
-.bridge-path h3 {
-  margin: 0;
-  color: var(--sl-color-white);
-  font-size: clamp(1.45rem, 2vw, 1.95rem);
-  letter-spacing: -0.035em;
-  line-height: 1.08;
-  text-wrap: balance;
-}
-
-.bridge-path p {
-  min-height: 0;
-  margin: 0.8rem 0 0;
-  color: var(--bridge-muted);
-  font-size: 0.94rem;
-  line-height: 1.55;
-}
-
-.bridge-path-action {
-  margin-top: auto;
-  padding-top: 1.5rem;
-  color: var(--bridge-blue-deep);
-  font-size: 0.82rem;
-  font-weight: 650;
-}
-
-.bridge-outcomes > header {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(20rem, 0.8fr);
-  gap: 1rem clamp(2rem, 5vw, 4.5rem);
-  align-items: end;
-}
-
-.bridge-outcomes > header .bridge-eyebrow {
-  grid-column: 1 / -1;
-  margin-bottom: 0.25rem;
-}
-
-.bridge-outcomes > header h2 {
-  max-width: 20ch;
-  margin: 0;
-  color: var(--sl-color-white);
-  font-size: clamp(2.15rem, 3.4vw, 3.35rem);
-  font-weight: 680;
-  letter-spacing: -0.055em;
-  line-height: 0.98;
-}
-
-.bridge-outcomes > header > p:last-child {
-  max-width: 42rem;
-  margin: 0;
-  color: var(--bridge-muted);
-  line-height: 1.65;
-}
-
-.bridge-outcomes > div {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-  border-block: 1px solid var(--bridge-line);
-}
-
-.bridge-outcomes article {
-  min-height: 11rem;
-  border-inline-end: 1px solid var(--bridge-line);
-  padding: clamp(1.25rem, 2.4vw, 1.75rem);
-}
-
-.bridge-outcomes article:last-child {
-  border-inline-end: 0;
-}
-
-.bridge-outcomes h3 {
-  margin: 0;
-  color: var(--bridge-blue-deep);
-  font-family: var(--sl-font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.bridge-outcomes article p {
-  margin: 1.5rem 0 0;
-  color: var(--sl-color-white);
-  font-size: 1rem;
-  line-height: 1.55;
-}
-
-.bridge-method {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(24rem, 1.15fr);
-  gap: clamp(2.5rem, 6vw, 5rem);
-}
-
-.bridge-method ol {
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--bridge-line);
-  list-style: none;
-}
-
-.bridge-method li {
-  display: grid;
-  grid-template-columns: 2.5rem 1fr;
-  gap: 1rem;
-  border-bottom: 1px solid var(--bridge-line);
-  padding: 1.65rem 0;
-}
-
-.bridge-method li > span {
-  color: var(--bridge-blue-deep);
-  font-family: var(--sl-font-mono);
-  font-size: 0.72rem;
-}
-
-.bridge-method h3 {
-  margin: 0;
-  color: var(--sl-color-white);
-  font-size: 1.18rem;
-}
-
-.bridge-method li p {
-  margin: 0.5rem 0 0;
-  color: var(--bridge-muted);
-  line-height: 1.55;
 }
 
 .bridge-contract-rule {
@@ -1013,37 +830,6 @@ main:is(:has(.bridge-home), :has(.plugin-page), :has(.preflight), :has(.rules-ex
   margin: 1.25rem 0 0;
   color: var(--bridge-muted);
   font-size: 1rem;
-  line-height: 1.6;
-}
-
-.bridge-final {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 2rem;
-  justify-content: space-between;
-  align-items: flex-end;
-  margin-bottom: clamp(1rem, 4vw, 3rem);
-  border-block: 1px solid var(--bridge-line);
-  border-radius: 0;
-  background: transparent;
-  padding: clamp(3rem, 6vw, 4.5rem) 0;
-  color: var(--sl-color-text);
-}
-
-.bridge-final h2 {
-  max-width: 24ch;
-  margin: 0;
-  color: var(--sl-color-white);
-  font-size: clamp(2.1rem, 4vw, 3.65rem);
-  font-weight: 680;
-  letter-spacing: -0.055em;
-  line-height: 0.98;
-}
-
-.bridge-final p {
-  max-width: 42rem;
-  margin: 1.3rem 0 0;
-  color: var(--bridge-muted);
   line-height: 1.6;
 }
 
@@ -2881,7 +2667,6 @@ main:is(:has(.bridge-home), :has(.plugin-page), :has(.preflight), :has(.rules-ex
     border-bottom: 1px solid var(--bridge-line);
   }
 
-  .bridge-method,
   .plugin-features,
   .plugin-workflow,
   .plugin-first-run {
@@ -2905,31 +2690,12 @@ main:is(:has(.bridge-home), :has(.plugin-page), :has(.preflight), :has(.rules-ex
     grid-column: 1 / -1;
   }
 
-  .bridge-paths,
-  .bridge-outcomes > div {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .bridge-path:nth-child(2n),
-  .bridge-outcomes article:nth-child(2n) {
-    border-inline-end: 0;
-  }
-
-  .bridge-path:nth-child(-n + 2),
-  .bridge-outcomes article:nth-child(-n + 2) {
-    border-bottom: 1px solid var(--bridge-line);
-  }
 }
 
 @media (max-width: 60rem) {
-  .bridge-hero,
   .plugin-hero {
     grid-template-columns: 1fr;
     min-height: auto;
-  }
-
-  .bridge-hero h1 {
-    max-width: none;
   }
 
   .bridge-inspector {
@@ -2942,7 +2708,6 @@ main:is(:has(.bridge-home), :has(.plugin-page), :has(.preflight), :has(.rules-ex
 
   .bridge-contract-heading > div,
   .plugin-showcase-heading > div,
-  .bridge-outcomes > header,
   .plugin-coverage > header > div {
     grid-template-columns: 1fr;
     gap: 1rem;
@@ -3091,54 +2856,6 @@ main:is(:has(.bridge-home), :has(.plugin-page), :has(.preflight), :has(.rules-ex
 }
 
 @media (max-width: 54rem) {
-  .bridge-paths {
-    grid-template-columns: 1fr;
-    border-inline: 0;
-  }
-
-  .bridge-path {
-    min-height: 7.5rem;
-    border-inline-end: 0;
-    border-bottom: 1px solid var(--bridge-line);
-    padding: 1.05rem 0;
-  }
-
-  .bridge-path:last-child {
-    border-bottom: 0;
-  }
-
-  .bridge-path h3 {
-    font-size: 1.35rem;
-  }
-
-  .bridge-path p {
-    margin-top: 0.45rem;
-    font-size: 0.88rem;
-  }
-
-  .bridge-path-action {
-    padding-top: 0.75rem;
-  }
-
-  .bridge-outcomes > div {
-    grid-template-columns: 1fr;
-    border-inline: 0;
-  }
-
-  .bridge-outcomes article {
-    min-height: 0;
-    border-inline-end: 0;
-    border-bottom: 1px solid var(--bridge-line);
-    padding: 1.25rem 0;
-  }
-
-  .bridge-outcomes article:last-child {
-    border-bottom: 0;
-  }
-
-  .bridge-outcomes article p {
-    margin-top: 0.75rem;
-  }
 }
 
 @media (max-width: 50rem) {
@@ -3243,23 +2960,9 @@ main:is(:has(.bridge-home), :has(.plugin-page), :has(.preflight), :has(.rules-ex
     white-space: normal;
   }
 
-  .bridge-hero,
   .plugin-hero {
     gap: 2rem;
     padding-block: 2.25rem 3rem;
-  }
-
-  .bridge-hero h1 {
-    max-width: none;
-    font-size: clamp(2rem, 9.5vw, 3.15rem);
-    letter-spacing: -0.045em;
-    line-height: 1;
-  }
-
-  .bridge-lead {
-    margin-top: 1rem;
-    font-size: 0.96rem;
-    line-height: 1.5;
   }
 
   .bridge-actions {
@@ -3290,8 +2993,6 @@ main:is(:has(.bridge-home), :has(.plugin-page), :has(.preflight), :has(.rules-ex
   }
 
   .bridge-section > h2,
-  .bridge-method h2,
-  .bridge-final h2,
   .plugin-section-heading h2,
   .plugin-first-run header h2,
   .bridge-contract-heading h2,
@@ -3422,19 +3123,9 @@ main:is(:has(.bridge-home), :has(.plugin-page), :has(.preflight), :has(.rules-ex
     grid-template-columns: 1fr;
   }
 
-  .bridge-method {
-    gap: 2rem;
-  }
-
   .bridge-contract-rule {
     flex-direction: column;
     align-items: flex-start;
-  }
-
-  .bridge-method li {
-    grid-template-columns: 2rem 1fr;
-    gap: 0.7rem;
-    padding: 1.2rem 0;
   }
 
   .plugin-first-run {
@@ -3445,15 +3136,6 @@ main:is(:has(.bridge-home), :has(.plugin-page), :has(.preflight), :has(.rules-ex
     grid-template-columns: 2rem minmax(0, 1fr);
     gap: 0.7rem;
     padding: 1rem 0;
-  }
-
-  .bridge-method h3 {
-    font-size: 1.05rem;
-  }
-
-  .bridge-method li p {
-    margin-top: 0.35rem;
-    font-size: 0.88rem;
   }
 
   .bridge-principles {
@@ -3498,7 +3180,6 @@ main:is(:has(.bridge-home), :has(.plugin-page), :has(.preflight), :has(.rules-ex
     line-height: 1.5;
   }
 
-  .bridge-final,
   .preflight-intro,
   .preflight-actions,
   .rule-card-head {
@@ -3506,16 +3187,9 @@ main:is(:has(.bridge-home), :has(.plugin-page), :has(.preflight), :has(.rules-ex
     flex-direction: column;
   }
 
-  .bridge-final,
   .preflight-actions,
   .rule-card-head {
     display: flex;
-  }
-
-  .bridge-final {
-    gap: 1.25rem;
-    margin-bottom: 1rem;
-    padding-block: 2.5rem;
   }
 
   .plugin-hero h1 {
@@ -3593,11 +3267,6 @@ main:is(:has(.bridge-home), :has(.plugin-page), :has(.preflight), :has(.rules-ex
   .plugin-coverage-actions {
     flex-direction: column;
     align-items: flex-start;
-  }
-
-  .bridge-final p {
-    margin-top: 0.85rem;
-    font-size: 0.92rem;
   }
 
   .preflight-intro {
@@ -3697,10 +3366,6 @@ main:is(:has(.bridge-home), :has(.plugin-page), :has(.preflight), :has(.rules-ex
 }
 
 @media (max-width: 36rem) {
-  .bridge-final .bridge-button {
-    width: 100%;
-  }
-
   .bridge-eyebrow {
     gap: 0.5rem;
     margin-bottom: 0.8rem;

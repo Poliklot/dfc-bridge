@@ -2,6 +2,31 @@ import { test, expect } from '@playwright/test';
 import { inspectContractAssociation, readHandoffBundle } from '../validator/contract-association.mjs';
 
 for (const locale of ['ru', 'en', 'zh']) {
+  test(locale + ' switch and both annotated breakpoints point at the same dialog', async ({page}) => {
+    await page.goto('/dfc-bridge/' + locale + '/');
+    const key = page.locator('.workbench .switch');
+    const target = await key.getAttribute('aria-controls');
+    const modal = page.getByRole('dialog');
+    await key.press('Enter');
+    await expect(modal).toBeVisible();
+    await expect(modal).toHaveAttribute('id', target);
+    await expect(modal.locator('mark')).toHaveText([target, target]);
+    await page.keyboard.press('Escape');
+    await expect(key).toBeFocused();
+    await page.emulateMedia({reducedMotion: 'reduce'});
+    await key.click();
+    await modal.locator('button').click();
+    await expect(key).toBeFocused();
+
+    const layers = page.locator('.specimen');
+    const visible = layers.locator('pre:visible');
+    await expect(visible).not.toContainText('[action=');
+    await layers.locator('button').last().click();
+    expect((await visible.innerText()).split('contact-button [action=modal:' + target + ']')).toHaveLength(3);
+    await layers.locator('button').first().click();
+    await expect(visible).not.toContainText('[action=');
+  });
+
   test(locale + ' demo matches its linked draft, cancels old requests and preserves open questions', async ({ page, request }) => {
     await page.goto('/dfc-bridge/' + locale + '/');
     const trigger = page.locator('[data-trigger]');
