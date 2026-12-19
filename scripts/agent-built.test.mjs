@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFile,mkdtemp,writeFile,rm,copyFile } from 'node:fs/promises';
+import { cp,readFile,mkdtemp,writeFile,rm,copyFile } from 'node:fs/promises';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { tmpdir } from 'node:os';
@@ -22,7 +22,20 @@ test('discover and use the exact downloadable CLI offline with the public exampl
     assert.equal(Buffer.byteLength(body),entry.bytes);
     assert.equal(createHash('sha256').update(body).digest('hex'),entry.sha256);
   }
+  assert.ok(index.includes('/'+metadata.skillIndex+')'));
+  const {files} = JSON.parse(await readFile('src/content/docs/.bridge-generated.json','utf8'));
+  for (const file of files) {
+    const html = await read(file.replace(/\.md$/u, '/index.html'));
+    assert.ok(html.includes('type="text/markdown" href="') && html.includes('/markdown/'+file+'"'),file);
+    assert.match(await read('markdown/'+file),/^# .+/u);
+  }
   for(const locale of ['ru','en','zh']){
+    const guide = await read('markdown/'+locale+'/start/figma-handoff.md');
+    assert.ok(index.includes('/'+locale+'/start/figma-handoff/)'));
+    assert.ok(guide.includes('--skill actoglyph --agent codex --copy --rename figma-handoff-actoglyph'));
+    assert.ok(guide.includes('node "$CLI" demo auto | node "$CLI" plan'));
+    assert.ok(guide.includes('contact-action'));
+
     const html = await read(locale+'/index.html');
     assert.match(html,/<link [^>]*rel="describedby"[^>]*href="[^"]*\/agent\.json"/u);
     assert.match(html,/<link [^>]*rel="help"[^>]*href="[^"]*\/llms\.txt"/u);
@@ -36,6 +49,47 @@ test('discover and use the exact downloadable CLI offline with the public exampl
     assert.equal(run(['inspect','hero'],input).card.machines[0].machine.transitions[0].to,mode==='auto'?'loading':'failed');
     assert.equal(run(['inspect','contact'],input).card.questions[0].id,'contact-action');
   }
+});
+
+test('the installed Figma handoff skill works with just its declared files', async t => {
+  const clean = await mkdtemp(resolve(tmpdir(), 'actoglyph-skill-'));
+  t.after(() => rm(clean, {recursive:true, force:true}));
+  await cp('skills/actoglyph', clean, {recursive:true});
+  const script = 'scripts/actoglyph.mjs';
+  const guide = await readFile(resolve(clean,'SKILL.md'), 'utf8');
+  const manifest = JSON.parse(await readFile('dist/agent.json','utf8'));
+  const directory = JSON.parse(await readFile(resolve('dist',manifest.skillIndex),'utf8'));
+  assert.equal(directory.$schema,'https://schemas.agentskills.io/discovery/0.2.0/schema.json');
+  const [entry] = directory.skills;
+  assert.equal(entry.name, 'actoglyph');
+  assert.equal(entry.type, 'archive');
+  assert.ok(guide.includes('description: '+entry.description+'\n'));
+  assert.match(entry.url,/^actoglyph-[a-f0-9]{16}\.zip$/u);
+  const archive = resolve('dist/.well-known/agent-skills',entry.url);
+  assert.equal('sha256:'+createHash('sha256').update(await readFile(archive)).digest('hex'),entry.digest);
+  const members = execFileSync('unzip',['-Z1',archive],{encoding:'utf8'}).trim().split('\n');
+  assert.deepEqual(members,['SKILL.md','LICENSE',script]);
+  for (const file of members) {
+    const bytes = execFileSync('unzip',['-p',archive,file],{maxBuffer:2*1024*1024});
+    assert.deepEqual(bytes,await readFile(resolve(clean,file)));
+  }
+  assert.match(guide, /^---\nname: actoglyph\ndescription: .*Figma.*handoff/u);
+  assert.ok(guide.includes('node '+script+' demo auto | node '+script+' inspect hero'));
+  assert.ok(!guide.includes('node bin/'));
+  assert.deepEqual(await readFile(resolve(clean,script)), await readFile('dist/actoglyph.mjs'),
+    'Refresh the portable CLI with node scripts/agent-build.mjs --sync-skill');
+  assert.deepEqual(await readFile(resolve(clean,'LICENSE')), await readFile('LICENSE'));
+  const run = (args, input) => JSON.parse(execFileSync(process.execPath, [script,...args], {
+    cwd:clean, input, encoding:'utf8', env:{}
+  }));
+  const help = run(['--help']);
+  for (const [key,value] of Object.entries(help)) assert.deepEqual(manifest[key], value);
+  const [demo,inspect] = help.example;
+  const bundle = JSON.stringify(run(demo));
+  assert.equal(run(inspect,bundle).card.machines[0].machine.transitions[0].to,'loading');
+  const units = run(['plan'],bundle).work.units;
+  assert.equal(units.find(u=>u.ref==='hero').eligibility,'scoped-work');
+  assert.equal(units.find(u=>u.ref==='contact').eligibility,'blocked');
 });
 
 test('standalone MCP discovers tools, scopes one file and refuses stale data',async t=>{

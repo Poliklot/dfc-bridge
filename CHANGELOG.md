@@ -11,6 +11,7 @@ All notable changes to the public Actoglyph methodology, schemas, rule catalog, 
 
 ### Added
 
+- Installable Figma handoff skill with an offline CLI and JSON help, a digest-checked skill directory, a three-language setup guide and Markdown editions of the documentation.
 - A separate version-1 association binds one saved native snapshot to the complete authored `bridge` contract with explicit context/root mapping and independent digests. The canonical bounded helper checks versions, schema, source references and scope without rewriting native source revisions or fetching external references.
 - EN/RU/ZH create/readback instructions, synthetic fixtures and the derived attached-package report contract. Linked, partial, unverified, stale and invalid remain separate; association never establishes runtime, owner approval or Handoff Ready. Snapshot-only formats are unchanged. Consumer UI/native acceptance and distribution remain separate gates.
 

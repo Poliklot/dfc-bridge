@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { createContractAssociation, MAX_CONTRACT_ASSOCIATION_BYTES as limit, readHandoffBundle } from '../validator/contract-association.mjs';
+import { usage } from './usage.mjs';
 import { draftBehavior } from './draft.mjs';
 import { planForAgent } from '../validator/agent-plan.mjs';
 import { inspectForAgent } from '../validator/behavior.mjs';
@@ -28,9 +29,11 @@ async function bind(input) {
 
 try {
   const [command, key, ...extra] = process.argv.slice(2);
-  if (extra.length || key === '' || (['bind','draft'].includes(command) && key !== undefined)) throw new Error('invalid-arguments');
+  if (extra.length || key === '' || (['bind','draft','--help'].includes(command) && key !== undefined)) throw new Error('invalid-arguments');
   let result, status;
-  if (command === 'draft') {
+  if (command === '--help') {
+    result=usage;
+  } else if (command === 'draft') {
     const input=JSON.parse(await stdin());
     if (!input || Object.keys(input).sort().join(',')!=='bundle,proposal') throw new Error('expected-bundle-proposal');
     result=await draftBehavior(input.bundle,input.proposal);
@@ -64,11 +67,11 @@ try {
     const {bundle,report} = await bind(source);
     result = bundle;
     status = report.status;
-  } else throw new Error('Usage: node bin/actoglyph.mjs demo manual|auto OR inspect [bridgeKey] < bundle.json OR plan < bundle.json OR bind < source.json OR draft < request.json');
+  } else throw new Error('Unknown command. Run the same script with --help for inputs and examples.');
   const bytes = JSON.stringify(result)+'\n';
   if (Buffer.byteLength(bytes) > limit) throw new Error('output-limit');
   process.stdout.write(bytes);
-  if (status !== 'linked') process.exitCode = 1;
+  if (command !== '--help' && status !== 'linked') process.exitCode = 1;
 } catch (error) {
   process.stderr.write(JSON.stringify({status:error.status || 'invalid',code:error.code || 'invalid-input',
     path:error.path || '/',message:error instanceof SyntaxError ? 'invalid-json' : error.message.slice(0,320),handoffReady:false})+'\n');

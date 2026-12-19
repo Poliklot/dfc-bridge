@@ -20,6 +20,12 @@ Languages: [English](README.md) · [Русский](README.ru.md) · [中文快�
 
 ## Read a Figma handoff with a coding agent
 
+[Set up the Figma handoff skill](docs/26-figma-handoff.md) to check which actions a coding agent can implement and which still need a decision. With Node.js 22.23.4 or newer, preview the public skill from a project directory before installing it.
+
+```sh
+npx skills@1.11.0 add Poliklot/actoglyph --list
+```
+
 From this checkout with Node.js 22.23.4 or newer, run the synthetic example offline. Change `auto` to `manual` to see how the retry decision changes. Use `inspect` without a key to list identities and open questions.
 
 ```sh

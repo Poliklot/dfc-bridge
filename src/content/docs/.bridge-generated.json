@@ -28,6 +28,7 @@
     "en/reference/validation-and-autochecks.md",
     "en/reference/variation-axes.md",
     "en/start/designer-quick-start.md",
+    "en/start/figma-handoff.md",
     "en/start/visual-walkthrough.md",
     "ru/check/designer-checklist.md",
     "ru/check/full-review.md",
@@ -56,6 +57,7 @@
     "ru/reference/validation-and-autochecks.md",
     "ru/reference/variation-axes.md",
     "ru/start/designer-quick-start.md",
+    "ru/start/figma-handoff.md",
     "ru/start/visual-walkthrough.md",
     "zh/check/designer-checklist.md",
     "zh/check/full-review.md",
@@ -84,6 +86,7 @@
     "zh/reference/validation-and-autochecks.md",
     "zh/reference/variation-axes.md",
     "zh/start/designer-quick-start.md",
+    "zh/start/figma-handoff.md",
     "zh/start/visual-walkthrough.md"
   ]
 }
