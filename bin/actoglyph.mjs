@@ -37,7 +37,12 @@ try {
     status='linked';
   } else if (command === 'plan') {
     const text = await stdin();
-    if (key===undefined) result = await planForAgent(text);
+    if (key===undefined) {
+      const arg=JSON.parse(text.replace(/^\uFEFF/u,''));
+      if (arg && Object.keys(arg).sort().join(',')==='bundle,decision') {
+        result=await planForAgent(arg.bundle,undefined,undefined,arg.decision);
+      } else result=await planForAgent(text);
+    }
     else {
       const arg = JSON.parse(text);
       if (!arg || Object.keys(arg).sort().join(',')!=='bundle,reference') throw new Error('expected-bundle-reference');

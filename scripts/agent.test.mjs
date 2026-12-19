@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -229,7 +230,52 @@ test('the canonical list of filter outcomes has both branches and still needs re
   assert.deepEqual(pendingReviews({...t,outcomes:[{when:'success'},{when:'error'}]}),['success','failure','cancel','retry']);
 });
 
-test('SPEC-29 answers on the same scope retain both addresses, a different owner is never queried by label',async()=>{
+test('SPEC-29-T01 T02 T03 T04 T07 T08 exact local answer is inert, scoped, revision-bound and opt-in',async()=>{
+  async function example(edit=()=>{}) {
+    const draft=await revise((b,s)=>{
+      const local=s.nodes.find(n=>n.id==='10:3');
+      local.name='Contact [control]';local.tags={control:[true]};
+    });
+    const plan=await planForAgent(draft);
+    const {ref,field,sourceId,affected}=plan.destinations.find(d=>!d.localOverride);
+    const {transferId,contractRevision}=draft.contract.bridge.lifecycle;
+    const doc={questionId:'contact-action',owner:'synthetic-designer',ref,field,sourceId,affected,
+      contractRevision,snapshotRevision:plan.snapshotRevision,transferId,answer:'Open the support dialog. <script>inert</script>'};
+    const q=draft.contract.bridge.openQuestions[0];
+    edit(doc,q);
+    const decision=JSON.stringify(doc)+'\n';
+    const digest=createHash('sha256').update(decision).digest('hex');
+    Object.assign(q,{status:'answered',decisionLink:'https://example.invalid/decision#sha256='+digest});
+    draft.association=(await createContractAssociation(draft.snapshot,draft.contract,{contexts:draft.association.contexts})).association;
+    return {bundle:draft,decision};
+  }
+  const input=await example();
+  const result=run(['plan'],JSON.stringify(input));
+  assert.equal(result.answers[0].evidence,'matched');
+  assert.match(result.answers[0].answer,/inert/);
+  assert.deepEqual(result.answers[0].affected,[{contextId:'home-narrow',nodeId:'10:6'}]);
+  assert.equal(result.answers[0].ownerAuthentication,'not-checked');
+  assert.equal(result.destinations.length,1);
+  assert.equal(result.destinations[0].localOverride,true);
+  assert.equal(result.work.units.find(u=>u.ref==='contact').eligibility,'needs-review');
+  assert.equal(result.runtime,'not-checked');
+  assert.equal(result.handoffReady,false);
+  const check=(input,decision=input.decision)=>planForAgent(input.bundle,undefined,undefined,decision);
+  assert.equal((await planForAgent(input.bundle)).answers[0].evidence,'unavailable');
+  assert.equal((await check(input,input.decision.trim())).answers[0].reason,'decision-digest');
+  for(const [field,reason] of [['transferId','transfer'],['contractRevision','contract-revision'],['owner','owner'],
+    ['ref','question-scope'],['snapshotRevision','snapshot-revision'],['field','source-or-field'],['sourceId','source-or-field']]) {
+    const stale=await check(await example(d=>{d[field]='different';}));
+    assert.equal(stale.answers[0].reason,reason);
+    assert.equal(stale.destinations.length,2);
+  }
+  const stale=await check(await example(d=>d.affected.push(d.affected[0])));
+  assert.equal(stale.answers[0].reason,'affected-nodes');
+  await assert.rejects(check(input,'x'.repeat(65537)),/invalid-decision/);
+  await assert.rejects(check(input,'{"__proto__":{}}'),/invalid-decision/);
+});
+
+test('SPEC-29-T06 answers on the same scope retain both addresses, a different owner is never queried by label',async()=>{
   const edited=await revise(b=>{
     const q=b.openQuestions[0];
     Object.assign(q,{status:'answered',decisionLink:'https://example.invalid/first'});

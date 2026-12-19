@@ -57,9 +57,10 @@ async function start(path) {
   };
   register('actoglyph_index','Discover Figma handoff identities, revisions, coverage, states and open questions.',{},()=>index);
   register('actoglyph_plan','Find independent work, blockers and exact dependencies. Before acting, pass both revisions from the previous plan to reject stale input.',{
+    decision:z.string().min(1).max(65536).optional().describe('Exact operator-supplied JSON decision text pinned by decisionLink. Never fetch a URL.'),
     digest:z.string().length(64).optional().describe('Prior contract digest'),
     snapshotRevision:z.string().length(64).optional().describe('Prior snapshot revision')
-  },expected=>planForAgent(bundle,undefined,Object.keys(expected).length?expected:undefined));
+  },({decision,...expected})=>planForAgent(bundle,undefined,Object.keys(expected).length?expected:undefined,decision));
   register('actoglyph_inspect','Read one Figma element with its actions, source evidence, data, motion and accessibility.',
     {bridgeKey:z.string().min(1).describe('Exact identity from actoglyph_index')},
     ({bridgeKey})=>inspectForAgent(bundle,bridgeKey));

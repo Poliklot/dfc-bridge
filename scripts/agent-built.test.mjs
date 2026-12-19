@@ -82,3 +82,34 @@ test('standalone MCP discovers tools, scopes one file and refuses stale data',as
     assert.equal((await call('actoglyph_plan')).isError,true);
   } finally { await client.close(); }
 });
+
+test('SPEC-29 packaged MCP matches one supplied answer without retaining it',async t=>{
+  const dir=await mkdtemp(resolve(tmpdir(),'actoglyph-answer-'));
+  t.after(()=>rm(dir,{recursive:true,force:true}));
+  const cli=resolve('dist/actoglyph.mjs');
+  const run=(args,input)=>JSON.parse(execFileSync(process.execPath,[cli,...args],{cwd:dir,input:JSON.stringify(input),encoding:'utf8'}));
+  const bundle=JSON.parse(await readFile('dist/examples/auto-actoglyph.json','utf8'));
+  const {contract,snapshot,association:{contexts}}=bundle;
+  const {transferId,contractRevision}=contract.bridge.lifecycle;
+  const {field,ref,sourceId,affected}=run(['plan'],bundle).destinations[0];
+  const q=contract.bridge.openQuestions[0];
+  const decision=JSON.stringify({transferId,contractRevision,snapshotRevision:snapshot.revision,questionId:q.id,
+    owner:q.owner,field,ref,sourceId,affected,answer:'Open the contact form.'});
+  q.status='answered';
+  q.decisionLink='urn:sha256:'+createHash('sha256').update(decision).digest('hex');
+  const revised=run(['bind'],{contract,snapshot,contexts});
+  const file=resolve(dir,'design.json');
+  await writeFile(file,JSON.stringify(revised));
+  const client=new Client({name:'actoglyph-test',version:'0.1.0'});
+  try {
+    await client.connect(new StdioClientTransport({command:process.execPath,args:[resolve('dist/actoglyph-mcp.mjs'),file],cwd:dir}));
+    const read=async args=>(await client.callTool({name:'actoglyph_plan',arguments:args})).structuredContent;
+    const plan=await read({decision});
+    assert.deepEqual(plan,run(['plan'],{bundle:revised,decision}));
+    assert.equal(plan.answers[0].evidence,'matched');
+    assert.equal(plan.destinations.length,0);
+    assert.equal(plan.runtime,'not-checked');
+    assert.equal((await read({decision:decision+' '})).answers[0].reason,'decision-digest');
+    assert.equal((await read({})).answers[0].evidence,'unavailable');
+  } finally {await client.close();}
+});

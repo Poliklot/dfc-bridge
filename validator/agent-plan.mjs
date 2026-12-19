@@ -1,3 +1,5 @@
+import { canonicalHandoffJSON } from './handoff.mjs';
+import { sha256 } from './handoff-sha256.mjs';
 import { describeBehavior, behaviorCard } from './behavior.mjs';
 import { readHandoffBundle, MAX_CONTRACT_ASSOCIATION_BYTES } from './contract-association.mjs';
 
@@ -103,6 +105,47 @@ function decisions(index,bundle,supplied) {
   return {machines,answers,inherited};
 }
 
+// Only an explicitly supplied document may satisfy a destination question.
+// A digest binds the exact UTF-8 bytes, not the identity of the signer. Never
+// open decisionLink or promote an answer into a tag, an action or a QA result.
+function matchDecision(text,index,plan) {
+  if (typeof text!=='string' || text.length>65536) throw new Error('invalid-decision');
+  const bytes=new TextEncoder().encode(text);
+  if (!bytes.length || bytes.length>65536) throw new Error('invalid-decision');
+  const digest=Array.from(sha256(bytes),v=>v.toString(16).padStart(2,'0')).join('');
+  const doc=JSON.parse(text);
+  if (!doc || Object.keys(doc).sort().join(',')!=='affected,answer,contractRevision,field,owner,questionId,ref,snapshotRevision,sourceId,transferId' ||
+      !['questionId','ref','field','answer','transferId','contractRevision','snapshotRevision','sourceId','owner']
+        .every(k=>typeof doc[k]==='string' && doc[k].trim()===doc[k] && doc[k]) ||
+      !Array.isArray(doc.affected) || !doc.affected.length || doc.affected.some(item=>!item ||
+        Object.keys(item).sort().join(',')!=='contextId,nodeId' ||
+        typeof item.contextId!=='string' || typeof item.nodeId!=='string')) throw new Error('invalid-decision');
+  const decision=plan.answers.find(a=>a.id===doc.questionId);
+  if (!decision) throw new Error('unknown-decision');
+  const question=index.questions.find(q=>q.id===doc.questionId);
+  const stale=reason=>Object.assign(decision,{evidence:'stale',reason});
+  if (decision.decisionLink!=='urn:sha256:'+digest &&
+      !(/^https:\/\/[^\s#\\]+#sha256=[a-f0-9]{64}$/iu.test(decision.decisionLink) &&
+        decision.decisionLink.endsWith('#sha256='+digest))) return stale('decision-digest');
+  if (plan.status!=='linked'||plan.scope.completeness!=='full') return stale('scope-not-verified');
+  if (doc.transferId!==index.b.lifecycle.transferId) return stale('transfer');
+  if (doc.snapshotRevision!==plan.snapshotRevision) return stale('snapshot-revision');
+  if (doc.contractRevision!==plan.contractRevision) return stale('contract-revision');
+  const owner=typeof question.owner==='string'?question.owner:question.owner.id;
+  if (doc.owner!==owner) return stale('owner');
+  if (question.refs.length!==1 || question.refs[0]!==doc.ref) return stale('question-scope');
+  if (plan.conflicts.some(c=>c.ref===doc.ref)||plan.overlaps.some(c=>c.ref===doc.ref)) return stale('competing-decisions');
+  const matches=plan.destinations.filter(d=>d.ref===doc.ref && d.field===doc.field && !d.localOverride &&
+    d.sourceId===doc.sourceId && d.questionIds.includes(doc.questionId));
+  if (matches.length!==1) return stale('source-or-field');
+  const [group]=matches;
+  const keys=items=>items.map(({contextId,nodeId})=>JSON.stringify([contextId,nodeId])).sort();
+  if (canonicalHandoffJSON(keys(group.affected))!==canonicalHandoffJSON(keys(doc.affected))) return stale('affected-nodes');
+  Object.assign(decision,{evidence:'matched',owner,answer:doc.answer,field:group.field,sourceId:group.sourceId,
+    affected:group.affected,ownerAuthentication:'not-checked'});
+  plan.destinations=plan.destinations.filter(d=>d!==group);
+}
+
 // Build only directed, authored dependencies. Tree containment and matching
 // labels are not consumption. Keep one predecessor per unit and all original
 // edges so explanations remain bounded even in cycles and diamonds.
@@ -159,11 +202,12 @@ function workGraph({b,nodes,elements,questions},report,plan) {
     if (unit.ambiguous) flag(unit.ref,{kind:'ambiguous-namespace'});
     if (report.status==='unverified' || report.unsupported.length) flag(unit.ref,{kind:'source-review'});
   }
+  const matched=new Set(plan.answers.filter(a=>a.evidence==='matched').map(a=>a.id));
   for (const q of questions) {
     const open=!['answered','closed'].includes(q.status);
     const fallback=open && !q.blocking;
     const validFallback=!!(q.fallback?.trim() && (q.due || q.reviewAt?.trim()));
-    for (const ref of q.refs) flag(ref,{kind:open?'question':'unavailable-decision',id:q.id,
+    for (const ref of q.refs) flag(ref,{kind:open?'question':matched.has(q.id)?'review-decision':'unavailable-decision',id:q.id,
       ...(fallback ? {fallback:validFallback?'owner-review-required':'missing'} : {})},open && (q.blocking || !validFallback));
   }
   for (const {ref,status} of plan.inherited) if (status!=='pinned') flag(ref,{kind:'template',status});
@@ -184,7 +228,7 @@ function workGraph({b,nodes,elements,questions},report,plan) {
   return {edges,units:[...units.values()],coverage:'declared-edges-only'};
 }
 
-export async function planForAgent(input,supplied,expected) {
+export async function planForAgent(input,supplied,expected,decisionText) {
   const {bundle, report} = await readHandoffBundle(input);
   if (expected!==undefined && (expected?.digest!==report.contractSha256 ||
       expected?.snapshotRevision!==bundle.snapshot.revision)) throw new Error('stale-plan');
@@ -196,6 +240,7 @@ export async function planForAgent(input,supplied,expected) {
     questions:index.questions,...destinations(index),...decisions(index,bundle,supplied),
     runtime:'not-checked', handoffReady:false
   };
+  if (decisionText!==undefined) matchDecision(decisionText,index,result);
   result.work = workGraph(index,report,result);
   if (new TextEncoder().encode(JSON.stringify(result)+'\n').length > MAX_CONTRACT_ASSOCIATION_BYTES) throw new Error('output-limit');
   return result;
