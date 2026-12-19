@@ -5,6 +5,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
 import { MAX_CONTRACT_ASSOCIATION_BYTES as limit,readHandoffBundle } from '../validator/contract-association.mjs';
+import { draftBehavior } from './draft.mjs';
 import { inspectForAgent } from '../validator/behavior.mjs';
 import { planForAgent } from '../validator/agent-plan.mjs';
 
@@ -44,8 +45,11 @@ async function start(path) {
       if (!fresh) return failure('Bundle changed or unavailable. Restart with the intended revision.');
       try {
         const data=await read(args);
-        return {content:[{type:'text',text:JSON.stringify(data)}],structuredContent:data};
-      } catch {
+        const text=JSON.stringify(data);
+        if (Buffer.byteLength(text)>limit) return failure('Choose a smaller scope.');
+        return {content:[{type:'text',text}],structuredContent:data};
+      } catch (error) {
+        if (name==='actoglyph_draft') return failure('Draft rejected. '+(error.code || error.message).slice(0,100));
         return failure('Unavailable for this scope. Check actoglyph_index and select an exact identity.');
       }
     });
@@ -55,6 +59,15 @@ async function start(path) {
   register('actoglyph_inspect','Read one Figma element with its actions, source evidence, data, motion and accessibility.',
     {bridgeKey:z.string().min(1).describe('Exact identity from actoglyph_index')},
     ({bridgeKey})=>inspectForAgent(bundle,bridgeKey));
+  register('actoglyph_draft','Preview one complete state machine, data display or motion sequence in a linked draft. Returns a scoped card and digest. No files or Figma nodes change.',{
+    bridgeKey:z.string().min(1),expectedDigest:z.string().length(64),snapshotRevision:z.string().length(64),
+    revision:z.string().min(1).describe('New contract revision'),
+    module:z.enum(['interaction','data','motion']),
+    record:z.record(z.string(),z.unknown()).describe('Complete authored record with the same scope, displayId or driver.source as bridgeKey')
+  },async proposal=>{
+    const draft=await draftBehavior(bundle,proposal);
+    return {...await inspectForAgent(draft,proposal.bridgeKey),previousDigest:index.digest,previewOnly:true};
+  });
   await server.connect(new StdioServerTransport());
 }
 

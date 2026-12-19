@@ -53,6 +53,16 @@ test('standalone MCP discovers tools, scopes one file and refuses stale data',as
     assert.equal(card.structuredContent.card.machines[0].machine.transitions[0].to,'loading');
     const plan=(await call('actoglyph_plan')).structuredContent;
     assert.equal(plan.work.units.find(u=>u.ref==='contact').eligibility,'blocked');
+    const machine=structuredClone(card.structuredContent.card.machines[0].machine);
+    machine.transitions[0].to='failed';
+    const proposal={bridgeKey:'hero',expectedDigest:index.digest,snapshotRevision:index.snapshotRevision,
+      revision:'support-3',module:'interaction',record:machine};
+    const preview=(await call('actoglyph_draft',proposal)).structuredContent;
+    assert.equal(preview.previewOnly,true);
+    assert.equal(preview.previousDigest,index.digest);
+    assert.equal(preview.card.machines[0].machine.transitions[0].to,'failed');
+    assert.equal((await call('actoglyph_index')).structuredContent.digest,index.digest);
+    assert.equal((await call('actoglyph_draft',{...proposal,expectedDigest:preview.digest})).isError,true);
     assert.equal((await call('actoglyph_inspect',{bridgeKey:'hero',path:'any'})).isError,true);
     assert.equal((await call('actoglyph_inspect',{bridgeKey:'unknown'})).isError,true);
     await writeFile(file,await readFile('dist/examples/manual-actoglyph.json'));

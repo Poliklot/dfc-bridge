@@ -32,8 +32,8 @@ await writeFile(resolve(dist,'agent.json'),JSON.stringify({
   name:'Actoglyph',formerly:'DFC Bridge', source:'https://github.com/Poliklot/dfc-bridge',
   skill:'SKILL.md', runtime:'node >=22.23.4', cli:'actoglyph.mjs',
   mcp:{server:'actoglyph-mcp.mjs',transport:'stdio',command:'node',args:['actoglyph-mcp.mjs','<bundle.json>'],
-    tools:['actoglyph_index','actoglyph_plan','actoglyph_inspect'],readOnly:true},
-  commands:['demo auto','demo manual','inspect','inspect <bridgeKey>','plan','plan <bridgeKey>','bind'],
+    tools:['actoglyph_index','actoglyph_plan','actoglyph_inspect','actoglyph_draft'],readOnly:true},
+  commands:['demo auto','demo manual','inspect','inspect <bridgeKey>','plan','plan <bridgeKey>','bind','draft'],
   input:'stdin JSON', output:'stdout JSON',maxBytes:2097152, network:false, writes:false,
   exits:{0:'linked',1:'partial-or-unverified',2:'rejected'},runtimeApproval:false,files
 },null,2)+'\n');

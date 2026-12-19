@@ -136,3 +136,30 @@ test('plan follows explicit dependencies through cycles, preserves unrelated wor
   assert.equal(result.handoffReady,false);
   assert.equal(result.runtime,'not-checked');
 });
+
+test('draft revises one complete authored record and preserves immutable inputs and open decisions',()=>{
+  const text=JSON.stringify(demo), index=run(['inspect'],text);
+  const propose=(module,record,extra={})=>JSON.stringify({bundle:demo,proposal:{
+    module,record,bridgeKey:'hero',expectedDigest:index.digest,snapshotRevision:index.snapshotRevision,revision:'support-3',...extra}});
+  const b=demo.contract.bridge;
+  const machine=structuredClone(b.interaction.stateMachines[0]);
+  machine.transitions[0].to='failed';
+  for (const [module,record] of [['interaction',machine],['data',{...b.data.displays[0],purpose:'Revised'}],
+    ['motion',{...b.motion.sequences[0],reducedMotion:'Show status text'}]]) {
+    const next=run(['draft'],propose(module,record));
+    assert.deepEqual(next.snapshot,demo.snapshot);
+    assert.deepEqual(next.contract.bridge.openQuestions,b.openQuestions);
+    assert.equal(next.contract.bridge.lifecycle.status,'draft');
+    const card=run(['inspect','hero'],JSON.stringify(next));
+    assert.notEqual(card.digest,index.digest);
+    assert.equal(card.contractRevision,'support-3');
+    assert.deepEqual(module==='interaction'?card.card.machines[0].machine:card.card[module][0],record);
+  }
+  for(const arg of [propose('interaction',machine,{bridgeKey:'home'}),propose('interaction',machine,{revision:'support-2'}),
+    propose('interaction',machine,{expectedDigest:'0'.repeat(64)}),propose('interaction',machine,{snapshotRevision:'0'.repeat(64)}),
+    propose('interaction',b.interaction.stateMachines[0]),propose('interaction',{...machine,initial:'missing'}),
+    propose('interaction',{...machine,scope:'contact'},{bridgeKey:'contact'}),propose('lifecycle',{})]){
+    const rejected=cli(['draft'],arg);assert.equal(rejected.status,2);assert.equal(rejected.stdout,'');
+  }
+  assert.equal(JSON.stringify(demo),text);
+});
