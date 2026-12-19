@@ -26,3 +26,8 @@ build/
 
 # Static legacy URL compatibility delivery.
 legacy-dist/
+
+# Offline CLI and agent entry points generated before Astro starts.
+public/actoglyph.mjs
+public/SKILL.md
+public/agent.json

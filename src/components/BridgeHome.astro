@@ -9,6 +9,12 @@ const { locale } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/u, '');
 const url = (path: string) => `${base}/${locale}/${path.replace(/^\//u, '')}`;
 
+const agent = {
+  ru: { title:'Как передать макет Figma ИИ-разработчику?', lead:'Скачайте инструмент и откройте терминал в папке загрузки. Нужен Node.js 22.23.4 или новее. Команда работает локально без установки и отправки макета.', skill:'Инструкция для агента', download:'Скачать CLI', check:'Сравните с режимом manual. В режиме auto после восстановления сети будет loading, в ручном останется failed. Запросите contact вместо hero, чтобы увидеть вопрос о назначении кнопки.', docs:'Как проверить свой файл' },
+  en: { title:'How can a coding agent read a Figma design?', lead:'Download the tool and open a terminal in the download directory with Node.js 22.23.4 or newer. It runs locally without installation or uploading your design.', skill:'Agent instructions', download:'Download CLI', check:'Compare with manual. On reconnect auto leads to loading, while manual stays failed. Request contact instead of hero to see the unresolved button action.', docs:'Check your own file' },
+  zh: { title:'编程智能体如何读取 Figma 设计？', lead:'下载工具后，在下载目录打开终端。需要 Node.js 22.23.4 或更高版本。命令在本地运行，无需安装依赖或上传设计。', skill:'智能体使用指南', download:'下载 CLI', check:'对比 manual 模式。恢复网络后，auto 进入 loading，manual 保持 failed。将 hero 换成 contact 即可查看按钮操作的待决问题。', docs:'检查自己的文件' }
+}[locale];
+
 const copy = locale === 'ru'
   ? {
       eyebrow: 'Actoglyph · язык дизайна для ИИ-агентов',
@@ -202,6 +208,15 @@ const copy = locale === 'ru'
     <p><a href={url('check/')}>{copy.companionLink}</a> · <a href="https://github.com/Poliklot/dfc-bridge">{copy.sourceLink}</a></p>
   </section>
 
+  <section class="bridge-section bridge-home-definition" id="agents" aria-labelledby="agents-title">
+    <h2 id="agents-title">{agent.title}</h2>
+    <p>{agent.lead}</p>
+    <p><a download href={base + '/actoglyph.mjs'}>{agent.download}</a> · <a href={base + '/SKILL.md'}>{agent.skill}</a> · <a href={base + '/llms.txt'}>llms.txt</a> · <a href={base + '/agent.json'}>agent.json</a></p>
+    <pre class="agent-command" tabindex="0"><code>node actoglyph.mjs demo auto | node actoglyph.mjs inspect hero</code></pre>
+    <p>{agent.check}</p>
+    <p><a href={url('reference/transfer-contract/#contract-association')}>{agent.docs}</a></p>
+  </section>
+
   <section class="bridge-section bridge-home-compare" aria-labelledby="compare-title">
     <p class="bridge-eyebrow">{copy.compareEyebrow}</p>
     <h2 id="compare-title">{copy.compareTitle}</h2>
@@ -337,4 +352,9 @@ const copy = locale === 'ru'
     }
 
   }
+</style>
+
+<style>
+  .agent-command { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; padding: 1rem; border-radius: .75rem; background: var(--sl-color-gray-6); color: var(--sl-color-white); }
+  .agent-command:focus-visible { outline: 2px solid var(--sl-color-text-accent); outline-offset: 3px; }
 </style>

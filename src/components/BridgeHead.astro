@@ -51,4 +51,6 @@ const serialized = JSON.stringify(graph).replaceAll('<', '\\u003c');
 ---
 
 <DefaultHead />
+<link rel="help" type="text/plain" href={base + '/llms.txt'} title="Actoglyph agent guide" />
+<link rel="describedby" type="application/json" href={base + '/agent.json'} title="Actoglyph CLI" />
 <script type="application/ld+json" set:html={serialized} />

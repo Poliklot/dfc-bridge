@@ -18,6 +18,16 @@ Actoglyph — открытый язык описания интерфейсов 
 
 **Сайт документации:** [poliklot.github.io/dfc-bridge](https://poliklot.github.io/dfc-bridge/)
 
+## Как передать макет Figma ИИ-разработчику
+
+Из этой рабочей копии с Node.js 22.23.4 или новее запустите синтетический пример локально. Замените `auto` на `manual` и сравните повтор запроса. Для списка элементов и открытых вопросов вызовите `inspect` без ключа.
+
+```sh
+node bin/actoglyph.mjs demo auto | node bin/actoglyph.mjs inspect hero
+```
+
+[SKILL.md](skills/actoglyph/SKILL.md) · [CLI](bin/actoglyph.mjs) · [JSON Schema](validator/bridge.schema.json)
+
 ## С чего начать
 
 Не читайте документацию подряд. Выберите свою задачу:

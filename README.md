@@ -18,6 +18,16 @@ Languages: [English](README.md) · [Русский](README.ru.md) · [中文快�
 
 **Documentation site:** [poliklot.github.io/dfc-bridge](https://poliklot.github.io/dfc-bridge/)
 
+## Read a Figma handoff with a coding agent
+
+From this checkout with Node.js 22.23.4 or newer, run the synthetic example offline. Change `auto` to `manual` to see how the retry decision changes. Use `inspect` without a key to list identities and open questions.
+
+```sh
+node bin/actoglyph.mjs demo auto | node bin/actoglyph.mjs inspect hero
+```
+
+[SKILL.md](skills/actoglyph/SKILL.md) · [CLI](bin/actoglyph.mjs) · [JSON Schema](validator/bridge.schema.json)
+
 ## Where to start
 
 Do not read the documentation front to back. Choose your task:
