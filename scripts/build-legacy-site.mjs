@@ -57,6 +57,7 @@ writeFileSync(join(output, 'README.md'), `# Actoglyph legacy URL compatibility\n
 const previous = join(root, 'legacy-dist', 'dfc-bridge');
 cpSync(output, previous, { recursive: true });
 const agent = JSON.parse(readFileSync(join(dist, 'agent.json'), 'utf8'));
+cpSync(join(dist, '.well-known'), join(previous, '.well-known'), { recursive: true });
 for (const name of readdirSync(dist)) {
   if (/^(?:agent\.json|llms\.txt|examples|key-\d+\.webp|sitemap-[\w-]+\.xml)$/u.test(name) || Object.hasOwn(agent.files, name)) {
     cpSync(join(dist, name), join(previous, name), { recursive: true });

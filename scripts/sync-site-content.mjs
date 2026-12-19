@@ -19,6 +19,7 @@ const contentRoot = join(root, 'src', 'content', 'docs');
 const generatedManifestFile = join(contentRoot, '.bridge-generated.json');
 const validatorRoot = join(root, 'validator');
 const publicData = join(root, 'public', 'data');
+const publicMarkdown = join(root, 'public', 'markdown');
 const publicSchema = join(root, 'public', 'schema');
 const checkOnly = process.argv.includes('--check');
 const siteBase = process.env.SITE_BASE || projectPath;
@@ -210,6 +211,7 @@ function headingAliases(localizedMarkdown, canonicalMarkdown) {
 }
 
 const outputs = new Map();
+const articles = new Map();
 for (const entry of entries) {
   for (const locale of locales) {
     const source = resolve(root, entry[locale]);
@@ -222,6 +224,8 @@ for (const entry of entries) {
       const canonical = readFileSync(resolve(root, entry.en), 'utf8').replace(/\r\n?/gu, '\n');
       body = headingAliases(body, readMarkdownContent(canonical, { source: entry.en, locale: 'en' }).body);
     }
+    const article = join(publicMarkdown, locale, `${entry.route}.md`);
+    articles.set(article, Buffer.from(`# ${title}\n\n${body.trim()}\n`));
     const output = join(contentRoot, locale, `${entry.route}.md`);
     const sidebarLabel = entry.sidebarLabel?.[locale];
     const sidebar = sidebarLabel
@@ -254,7 +258,7 @@ function readPreviousGeneratedFiles() {
 }
 
 function publicCopies() {
-  const copies = new Map();
+  const copies = new Map(articles);
   for (const [source, name] of publicDataFiles) {
     if (!existsSync(source)) continue;
     if (name === 'bridge-section-contract.valid.json') {
@@ -293,12 +297,14 @@ for (const [output, contents] of outputs) {
 const previousGenerated = readPreviousGeneratedFiles();
 for (const staleRelative of previousGenerated) {
   if (generatedFiles.includes(staleRelative)) continue;
-  const stale = resolve(contentRoot, staleRelative);
-  if (!stale.startsWith(`${contentRoot}${sep}`)) throw new Error(`Unsafe generated path: ${staleRelative}`);
-  if (checkOnly) {
-    if (existsSync(stale)) mismatches.push(relative(root, stale));
-  } else {
-    rmSync(stale, { force: true });
+  for (const directory of [contentRoot, publicMarkdown]) {
+    const stale = resolve(directory, staleRelative);
+    if (!stale.startsWith(`${directory}${sep}`)) throw new Error(`Unsafe generated path: ${staleRelative}`);
+    if (checkOnly) {
+      if (existsSync(stale)) mismatches.push(relative(root, stale));
+    } else {
+      rmSync(stale, { force: true });
+    }
   }
 }
 

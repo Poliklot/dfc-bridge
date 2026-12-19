@@ -19,6 +19,7 @@ public/assets/diagrams/
 public/assets/tutorial/
 public/data/
 public/schema/
+public/markdown/
 build/
 *.log
 .env

@@ -22,7 +22,20 @@ test('discover and use the exact downloadable CLI offline with the public exampl
     assert.equal(Buffer.byteLength(body),entry.bytes);
     assert.equal(createHash('sha256').update(body).digest('hex'),entry.sha256);
   }
+  assert.ok(index.includes('/'+metadata.skillIndex+')'));
+  const {files} = JSON.parse(await readFile('src/content/docs/.bridge-generated.json','utf8'));
+  for (const file of files) {
+    const html = await read(file.replace(/\.md$/u, '/index.html'));
+    assert.ok(html.includes('type="text/markdown" href="') && html.includes('/markdown/'+file+'"'),file);
+    assert.match(await read('markdown/'+file),/^# .+/u);
+  }
   for(const locale of ['ru','en','zh']){
+    const guide = await read('markdown/'+locale+'/start/figma-handoff.md');
+    assert.ok(index.includes('/'+locale+'/start/figma-handoff/)'));
+    assert.ok(guide.includes('--skill actoglyph --agent codex --copy --rename figma-handoff-actoglyph'));
+    assert.ok(guide.includes('node "$CLI" demo auto | node "$CLI" plan'));
+    assert.ok(guide.includes('contact-action'));
+
     const html = await read(locale+'/index.html');
     assert.match(html,/<link [^>]*rel="describedby"[^>]*href="[^"]*\/agent\.json"/u);
     assert.match(html,/<link [^>]*rel="help"[^>]*href="[^"]*\/llms\.txt"/u);

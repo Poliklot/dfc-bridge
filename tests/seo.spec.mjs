@@ -9,6 +9,19 @@ test('project URL preserves incoming query and section', async ({ page }) => {
 });
 
 for (const [locale, language] of [['en', 'en'], ['ru', 'ru'], ['zh', 'zh-CN']]) {
+  test(`${locale}: discover the Figma handoff skill from the homepage`, async ({ page }) => {
+    await page.goto(`${base}/${locale}/`);
+    const route = `${base}/${locale}/start/figma-handoff/`;
+    await page.locator(`#agents a[href="${route}"]`).click();
+    await expect(page).toHaveURL(route);
+    await expect(page.locator('h1')).toContainText('Figma');
+    await expect(page.locator('main')).toContainText('contact-action');
+    await expect(page.locator('main')).toContainText('figma-handoff-actoglyph');
+    await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveAttribute(
+      'href', `${base}/markdown/${locale}/start/figma-handoff.md`);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+
   test(`${locale}: official identities and JSON-LD agree with visible content`, async ({ page }, testInfo) => {
     for (const suffix of ['', 'check/']) {
       await page.goto(`${base}/${locale}/${suffix}`);
