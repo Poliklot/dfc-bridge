@@ -18,7 +18,7 @@ test('discover and use the exact downloadable CLI offline with the public exampl
   assert.ok(skill.includes('node '+metadata.cli+' demo auto | node '+metadata.cli+' inspect hero'));
   for (const [file,entry] of Object.entries(metadata.files)) {
     assert.ok(index.includes('/'+file+')'));
-    const body=await read(file);
+    const body=await readFile(resolve('dist',file));
     assert.equal(Buffer.byteLength(body),entry.bytes);
     assert.equal(createHash('sha256').update(body).digest('hex'),entry.sha256);
   }

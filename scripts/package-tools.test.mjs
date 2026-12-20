@@ -13,6 +13,7 @@ test('install the exact public tarball offline and run the registry command', as
   const cwd = await mkdtemp(resolve(tmpdir(), 'actoglyph-install-'));
   t.after(() => rm(cwd, {recursive:true, force:true}));
   const archive = resolve('build/tools', pkg.name+'-'+pkg.version+'.tgz');
+  assert.deepEqual(await readFile('public/actoglyph.tgz'), await readFile(archive));
   const files = execFileSync('tar', ['-tzf', archive], {encoding:'utf8'}).trim().split('\n');
   assert.deepEqual(files.sort(), ['LICENSE','README.md','actoglyph-mcp.mjs','actoglyph.mjs','package.json','run.mjs'].map(f=>'package/'+f));
   const [entry] = registry.packages;
@@ -68,4 +69,28 @@ test('both plugin catalogs ship the reviewed skill from the same directory', asy
     assert.equal(resolve(dir,skill), resolve('skills/actoglyph'));
     assert.match(await readFile(resolve(dir,skill,'SKILL.md'),'utf8'), /^---\nname: actoglyph\n/);
   }
+});
+
+test('the MCPB file picker binds the packaged server to one operator-selected file', async t => {
+  const cwd = await mkdtemp(resolve(tmpdir(), 'actoglyph-bundle-'));
+  t.after(() => rm(cwd, {recursive:true, force:true}));
+  const archive = 'public/actoglyph.mcpb';
+  assert.deepEqual(execFileSync('unzip',['-Z1',archive],{encoding:'utf8'}).trim().split('\n').sort(),
+    ['LICENSE','actoglyph-mcp.mjs','manifest.json']);
+  execFileSync('unzip',['-q', archive,'-d',cwd]);
+  const manifest = JSON.parse(await readFile(resolve(cwd,'manifest.json'),'utf8'));
+  assert.equal(manifest.version, pkg.version);
+  assert.equal(manifest.user_config.bundle.type, 'file');
+  assert.equal(manifest.user_config.bundle.required, true);
+  assert.deepEqual(await readFile(resolve(cwd,manifest.server.entry_point)), await readFile('public/actoglyph-mcp.mjs'));
+  const file = resolve(cwd, 'local design.json');
+  await writeFile(file, execFileSync(process.execPath,['public/actoglyph.mjs','demo','manual']));
+  const {command,args} = manifest.server.mcp_config;
+  const client = new Client({name:'mcpb-test',version:pkg.version});
+  try {
+    await client.connect(new StdioClientTransport({command,cwd,
+      args:args.map(a=>a.replace('${__dirname}',cwd).replace('${user_config.bundle}',file))}));
+    const result = await client.callTool({name:'actoglyph_inspect',arguments:{bridgeKey:'hero'}});
+    assert.equal(result.structuredContent.card.machines[0].machine.transitions[0].to, 'failed');
+  } finally { await client.close(); }
 });
