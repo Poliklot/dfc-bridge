@@ -2,6 +2,49 @@
 
 The network comes back. Should the app retry immediately or wait for a click? The two screens can look identical. Actoglyph lets an agent read that decision from a Figma handoff, find the affected layers and flag missing answers before writing code.
 
+## Run the CLI without cloning the repository
+
+Use Node.js 22.23.4 or newer with npm. Review [actoglyph 1.0.0](https://www.npmjs.com/package/actoglyph/v/1.0.0). Run the following in a terminal. The first call downloads the package.
+
+```sh
+npx -y actoglyph@1.0.0 demo auto | npx -y actoglyph@1.0.0 plan
+```
+
+Look for `hero` marked `scoped-work` and `contact` marked `blocked` in `work.units`. For MCP, choose one authorized local bundle. Use `npx` as the command and the arguments below. Replace the final argument with the full file path. Start with `actoglyph_index`. Check the [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=actoglyph) for `io.github.Poliklot/actoglyph`.
+
+```json
+["-y", "actoglyph@1.0.0", "mcp", "/absolute/path/to/bundle.json"]
+```
+
+## Install from an agent catalog or archive
+
+Choose one option. Use Node.js 22.23.4 or newer and review the [skill](https://github.com/Poliklot/actoglyph/tree/main/skills/actoglyph) first. The next section covers a separate project-only installation.
+
+In a terminal with the Codex CLI, add the project catalog and install the skill.
+
+```sh
+codex plugin marketplace add Poliklot/actoglyph --sparse .agents/plugins --sparse skills
+codex plugin add actoglyph@poliklot-actoglyph
+```
+
+For Claude Code, use these commands instead.
+
+```sh
+claude plugin marketplace add Poliklot/actoglyph --sparse .claude-plugin skills
+claude plugin install actoglyph@poliklot-actoglyph
+```
+
+Start a new session and check that Actoglyph appears in the installed plugins. Ask the agent to compare the two bundled retry examples. Automatic retry should reach `loading`. Manual retry should stay in `failed`.
+
+To use the CLI directly, download [the npm archive](https://poliklot.github.io/actoglyph/actoglyph.tgz) into the project. Verify its SHA-256 against a trusted copy of [agent.json](https://poliklot.github.io/actoglyph/agent.json), then run the following commands. The plan should mark `contact` as `blocked`.
+
+```sh
+npm install --save-dev ./actoglyph.tgz
+npx actoglyph demo auto | npx actoglyph plan
+```
+
+For an MCPB client, verify and install [actoglyph.mcpb](https://poliklot.github.io/actoglyph/actoglyph.mcpb). Select one authorized local JSON bundle up to 2 MiB. Call `actoglyph_index` and check `identities`. The client may send results to its model. Restart the server when the file changes.
+
 ## Install the skill in one project
 
 Use Node.js 22.23.4 or newer and a POSIX shell in the project root. The first command lists skills.

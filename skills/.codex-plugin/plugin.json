@@ -1,0 +1,16 @@
+{
+  "name": "actoglyph",
+  "version": "1.0.0",
+  "description": "Read a Figma handoff locally. Check links, interactions, data, motion and unresolved decisions before writing UI code.",
+  "author": { "name": "Poliklot", "url": "https://github.com/Poliklot" },
+  "homepage": "https://poliklot.github.io/actoglyph/",
+  "repository": "https://github.com/Poliklot/actoglyph",
+  "license": "MIT",
+  "skills": "./",
+  "interface": {
+    "displayName": "Actoglyph",
+    "shortDescription": "Check Figma interactions before coding",
+    "category": "Design",
+    "defaultPrompt": ["Inspect my Actoglyph handoff and list unresolved button actions before implementing the UI."]
+  }
+}

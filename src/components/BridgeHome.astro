@@ -166,6 +166,8 @@ const rays = Array.from({length: 32}, (_, i) => {
     <h2 id="agents-title">{agent.title}</h2>
     <div>
     <p><a href={url('start/figma-handoff/')}>{agent.install}</a></p>
+    <p><a href="https://www.npmjs.com/package/actoglyph/v/1.0.0">npm · 1.0.0</a> · <a download href={base + '/actoglyph.tgz'}>.tgz</a> · <a download href={base + '/actoglyph.mcpb'}>MCPB</a> · <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=actoglyph">MCP Registry</a></p>
+    <p><a href={repository + '/blob/main/.agents/plugins/marketplace.json'}>Codex</a> · <a href={repository + '/blob/main/.claude-plugin/marketplace.json'}>Claude Code</a></p>
     <p>{agent.lead}</p>
     <p><a download href={base + '/actoglyph.mjs'}>{agent.download}</a> · <a href={base + '/SKILL.md'}>{agent.skill}</a> · <a href={base + '/llms.txt'}>llms.txt</a> · <a href={base + '/agent.json'}>agent.json</a></p>
     <div class="cli"><pre class="agent-command" tabindex="0"><code>node actoglyph.mjs demo auto | node actoglyph.mjs inspect hero</code></pre><button type="button" data-copied={copy.copied} data-select={copy.select}>{copy.copy}</button></div>

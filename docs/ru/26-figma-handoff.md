@@ -2,6 +2,49 @@
 
 Связь восстановилась. Приложение само повторит запрос или подождёт нажатия кнопки? Экраны могут выглядеть одинаково. С помощью Actoglyph агент читает решение из пакета передачи макета, находит связанные слои и отмечает открытые вопросы до начала разработки.
 
+## Запуск из терминала без копии репозитория
+
+Понадобятся Node.js 22.23.4 или новее и npm. Ознакомьтесь со страницей [actoglyph 1.0.0](https://www.npmjs.com/package/actoglyph/v/1.0.0) и выполните команду. При первом запуске npm скачает пакет.
+
+```sh
+npx -y actoglyph@1.0.0 demo auto | npx -y actoglyph@1.0.0 plan
+```
+
+Проверьте статусы в `work.units`. У `hero` будет `scoped-work`, у `contact` — `blocked`. Для MCP выберите один локальный пакет, с которым разрешено работать. Укажите команду `npx` и аргументы ниже. Замените последний аргумент полным путём к файлу. Начните с `actoglyph_index`. В [реестре MCP](https://registry.modelcontextprotocol.io/v0.1/servers?search=actoglyph) ищите `io.github.Poliklot/actoglyph`.
+
+```json
+["-y", "actoglyph@1.0.0", "mcp", "/absolute/path/to/bundle.json"]
+```
+
+## Установка из каталога или архива
+
+Выберите один вариант. Понадобится Node.js 22.23.4 или новее. Изучите [навык](https://github.com/Poliklot/actoglyph/tree/main/skills/actoglyph) перед установкой. Следующий раздел описывает отдельный вариант установки только в одном проекте.
+
+Если вы работаете с Codex через терминал, добавьте каталог проекта и установите навык.
+
+```sh
+codex plugin marketplace add Poliklot/actoglyph --sparse .agents/plugins --sparse skills
+codex plugin add actoglyph@poliklot-actoglyph
+```
+
+Для Claude Code используйте эти команды.
+
+```sh
+claude plugin marketplace add Poliklot/actoglyph --sparse .claude-plugin skills
+claude plugin install actoglyph@poliklot-actoglyph
+```
+
+Откройте новую сессию и найдите Actoglyph в списке установленных плагинов. Попросите агента сравнить два учебных примера повторного запроса. При автоматическом повторе состояние сменится на `loading`, при ручном останется `failed`.
+
+Для работы в терминале скачайте [архив npm](https://poliklot.github.io/actoglyph/actoglyph.tgz) в папку проекта. Сверьте SHA-256 с доверенной копией [agent.json](https://poliklot.github.io/actoglyph/agent.json) и выполните команды. В плане у `contact` должен появиться статус `blocked`.
+
+```sh
+npm install --save-dev ./actoglyph.tgz
+npx actoglyph demo auto | npx actoglyph plan
+```
+
+Если клиент поддерживает MCPB, сверьте контрольную сумму и установите [actoglyph.mcpb](https://poliklot.github.io/actoglyph/actoglyph.mcpb). Выберите один локальный пакет JSON до 2 МиБ, с которым разрешено работать. Вызовите `actoglyph_index` и проверьте `identities`. Клиент может передать ответ модели. После изменения файла перезапустите сервер.
+
 ## Подключите навык в одном проекте
 
 Понадобятся Node.js 22.23.4 или новее и оболочка POSIX в корне проекта. Первая команда покажет список навыков.

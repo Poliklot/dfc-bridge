@@ -34,7 +34,7 @@ node bin/actoglyph.mjs demo auto | node bin/actoglyph.mjs inspect hero
 
 For local MCP, run `npm ci`, `npm run content:sync` and `node scripts/agent-build.mjs` in that order. Configure the client to launch `node` with the absolute paths to `public/actoglyph-mcp.mjs` and one approved bundle. The client can discover the index, plan independent work, inspect an identity and preview an authored change. Restart when the bundle changes. The server reads one file and never writes to Figma.
 
-[MCP server](bin/actoglyph-mcp.mjs) · [SKILL.md](skills/actoglyph/SKILL.md) · [CLI](bin/actoglyph.mjs) · [JSON Schema](validator/bridge.schema.json)
+[MCP server](bin/actoglyph-mcp.mjs) · [MCPB](https://poliklot.github.io/actoglyph/actoglyph.mcpb) · [npm 1.0.0](https://www.npmjs.com/package/actoglyph/v/1.0.0) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=actoglyph) · [Codex](.agents/plugins/marketplace.json) · [Claude Code](.claude-plugin/marketplace.json) · [SKILL.md](skills/actoglyph/SKILL.md) · [CLI](bin/actoglyph.mjs) · [JSON Schema](validator/bridge.schema.json)
 
 ## Where to start
 

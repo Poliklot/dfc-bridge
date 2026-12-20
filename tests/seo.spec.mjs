@@ -58,7 +58,7 @@ for (const [locale, language] of [['en', 'en'], ['ru', 'ru'], ['zh', 'zh-CN']]) 
           'node actoglyph.mjs demo auto | node actoglyph.mjs inspect hero',
           'node actoglyph-mcp.mjs bundle.json'
         ]);
-        for (const asset of ['SKILL.md','agent.json','llms.txt','actoglyph.mjs','actoglyph-mcp.mjs']) {
+        for (const asset of ['actoglyph.tgz','actoglyph.mcpb','SKILL.md','agent.json','llms.txt','actoglyph.mjs','actoglyph-mcp.mjs']) {
           await expect(agents.locator(`a[href$="/${asset}"]`)).toBeVisible();
         }
         await agents.screenshot({path:testInfo.outputPath('agents.png')});
