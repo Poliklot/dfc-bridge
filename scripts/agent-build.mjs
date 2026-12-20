@@ -46,9 +46,11 @@ for (const path of ['actoglyph.tgz','actoglyph.mcpb','actoglyph.mjs','actoglyph-
 await writeFile(resolve(dist,'agent.json'),JSON.stringify({
   name:'Actoglyph',formerly:'DFC Bridge', source:repository,
   skill:'SKILL.md', skillIndex:'.well-known/agent-skills/index.json', cli:'actoglyph.mjs',
-  packages:{version:pkg.version,npmArchive:'actoglyph.tgz',mcpb:'actoglyph.mcpb'},
+  packages:{version:pkg.version,npm:pkg.name+'@'+pkg.version,npmArchive:'actoglyph.tgz',mcpb:'actoglyph.mcpb'},
   marketplaces:{codex:repository+'/blob/main/.agents/plugins/marketplace.json',claudeCode:repository+'/blob/main/.claude-plugin/marketplace.json',plugin:'actoglyph@poliklot-actoglyph'},
-  mcp:{name:pkg.mcpName,server:'actoglyph-mcp.mjs',transport:'stdio',command:'node',args:['actoglyph-mcp.mjs','<bundle.json>'],
+  mcp:{name:pkg.mcpName,registry:'https://registry.modelcontextprotocol.io/v0.1/servers?search=actoglyph',
+    npx:{command:'npx',args:['-y',pkg.name+'@'+pkg.version,'mcp','<absolute-bundle-path>']},
+    server:'actoglyph-mcp.mjs',transport:'stdio',command:'node',args:['actoglyph-mcp.mjs','<bundle.json>'],
     tools:['actoglyph_index','actoglyph_plan','actoglyph_inspect','actoglyph_draft'],readOnly:true},
   ...usage, files
 },null,2)+'\n');
