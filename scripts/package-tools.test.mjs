@@ -49,3 +49,23 @@ test('install the exact public tarball offline and run the registry command', as
     assert.equal((await index()).isError, true);
   } finally { await client.close(); }
 });
+
+test('both plugin catalogs ship the reviewed skill from the same directory', async () => {
+  const json = async file => JSON.parse(await readFile(file, 'utf8'));
+  for (const [catalog, manifest] of [
+    ['.agents/plugins/marketplace.json', '.codex-plugin/plugin.json'],
+    ['.claude-plugin/marketplace.json', '.claude-plugin/plugin.json']
+  ]) {
+    const {name,plugins:[plugin]} = await json(catalog);
+    assert.equal(name, 'poliklot-actoglyph');
+    assert.equal(plugin.name, pkg.name);
+    const dir = plugin.source.path ?? plugin.source;
+    assert.equal(dir, './skills');
+    const config = await json(resolve(dir,manifest));
+    assert.equal(config.version, pkg.version);
+    assert.equal(config.name, pkg.name);
+    const skill = Array.isArray(config.skills) ? config.skills[0] : config.skills+plugin.name;
+    assert.equal(resolve(dir,skill), resolve('skills/actoglyph'));
+    assert.match(await readFile(resolve(dir,skill,'SKILL.md'),'utf8'), /^---\nname: actoglyph\n/);
+  }
+});
