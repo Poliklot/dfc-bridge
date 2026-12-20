@@ -35,6 +35,10 @@ test('discover and use the exact downloadable CLI offline with the public exampl
     assert.ok(guide.includes('--skill actoglyph --agent codex --copy --rename figma-handoff-actoglyph'));
     assert.ok(guide.includes('node "$CLI" demo auto | node "$CLI" plan'));
     assert.ok(guide.includes('contact-action'));
+    // Claude renames its owner-repo cache to the marketplace name. On a
+    // case-insensitive volume a case-only rename can remove the source.
+    assert.ok(guide.includes('claude plugin marketplace add poliklot/actoglyph --sparse .claude-plugin skills'));
+    assert.ok(guide.includes('claude plugin install '+metadata.marketplaces.plugin));
 
     const html = await read(locale+'/index.html');
     assert.match(html,/<link [^>]*rel="describedby"[^>]*href="[^"]*\/agent\.json"/u);
