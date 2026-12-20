@@ -30,7 +30,7 @@ codex plugin add actoglyph@poliklot-actoglyph
 For Claude Code, use these commands instead.
 
 ```sh
-claude plugin marketplace add Poliklot/actoglyph --sparse .claude-plugin skills
+claude plugin marketplace add poliklot/actoglyph --sparse .claude-plugin skills
 claude plugin install actoglyph@poliklot-actoglyph
 ```
 
