@@ -15,11 +15,11 @@ const { prev, next } = Astro.locals.starlightRoute.pagination;
 const hasPagination = Boolean(prev || next);
 const copy = locale === 'ru'
   ? {
-      description: 'Открытая методология передачи макетов без скрытых предположений. Реализация Figma-плагина частная.',
+      description: 'Открытый формат передачи дизайна из Figma между ИИ-агентами.',
       sections: 'Разделы',
       resources: 'Ресурсы',
       overview: 'Обзор',
-      start: 'Быстрый старт',
+      start: 'Агентам',
       plugin: 'Центр проверки',
       rules: 'Каталог правил',
       figma: 'Actoglyph Assistant · Figma',
@@ -29,11 +29,11 @@ const copy = locale === 'ru'
     }
   : locale === 'zh'
     ? {
-      description: '一套用于交付界面设计的开源方法，无需隐含假设。Figma 插件的实现代码不公开。',
+      description: '用于在 AI 智能体之间交付 Figma 设计的开放格式。',
       sections: '导航',
       resources: '资源',
       overview: '概览',
-      start: '快速入门',
+      start: '智能体',
       plugin: '检查中心',
       rules: '规则目录',
       figma: 'Actoglyph Assistant · Figma',
@@ -43,11 +43,11 @@ const copy = locale === 'ru'
       license: '方法与文档 · MIT 许可证',
     }
   : {
-      description: 'An open methodology for handing off interface designs without hidden assumptions. The Figma plugin implementation is private.',
+      description: 'An open format for passing Figma designs between AI agents.',
       sections: 'Sections',
       resources: 'Resources',
       overview: 'Overview',
-      start: 'Quick start',
+      start: 'Agents',
       plugin: 'Review hub',
       rules: 'Rule catalog',
       figma: 'Actoglyph Assistant · Figma',
@@ -78,7 +78,7 @@ const copy = locale === 'ru'
     <nav aria-label={copy.sections}>
       <strong>{copy.sections}</strong>
       <a href={url()}>{copy.overview}</a>
-      <a href={url('start/designer-quick-start/')}>{copy.start}</a>
+      <a href={url('start/figma-handoff/')}>{copy.start}</a>
       <a href={url('check/')}>{copy.plugin}</a>
       <a href={url('rules/')}>{copy.rules}</a>
     </nav>

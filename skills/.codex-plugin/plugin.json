@@ -1,16 +1,22 @@
 {
   "name": "actoglyph",
-  "version": "1.0.0",
-  "description": "Read a Figma handoff locally. Check links, interactions, data, motion and unresolved decisions before writing UI code.",
-  "author": { "name": "Poliklot", "url": "https://github.com/Poliklot" },
+  "version": "1.0.1",
+  "description": "Pass a Figma contract from an AI design agent to a coding agent. Bind the snapshot, inspect evidence and plan independent work locally.",
+  "author": {
+    "name": "Poliklot",
+    "url": "https://github.com/Poliklot"
+  },
   "homepage": "https://poliklot.github.io/actoglyph/",
   "repository": "https://github.com/Poliklot/actoglyph",
   "license": "MIT",
   "skills": "./",
   "interface": {
     "displayName": "Actoglyph",
-    "shortDescription": "Check Figma interactions before coding",
+    "shortDescription": "Figma handoff between AI agents",
     "category": "Design",
-    "defaultPrompt": ["Inspect my Actoglyph handoff and list unresolved button actions before implementing the UI."]
+    "defaultPrompt": [
+      "Plan implementation from this Actoglyph bundle. Identify independent work and group missing decisions by question ID.",
+      "Prepare an Actoglyph handoff from the authorized Figma snapshot, contract and contexts. Check the linked revision before sharing."
+    ]
   }
 }

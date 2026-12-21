@@ -7,9 +7,9 @@
 <figcaption>Выглядит готовым. Что именно передали — пока непонятно.</figcaption>
 </figure>
 
-Frontend, backend и ИИ гадают: что собирать, откуда данные и куда ведут кнопки?
+ИИ-разработчик получил два экрана без истории диалога. Как понять, какие слои в них соответствуют друг другу?
 
-Actoglyph не диктует дизайн. Передаём **решения, а не догадки**.
+ИИ-дизайнер сохраняет **связи между слоями** в Figma с помощью Actoglyph.
 
 <a class="bridge-lesson-download" href="../../assets/tutorial/dfc-bridge-workshop.fig" download="dfc-bridge-workshop.fig"><span aria-hidden="true">↓</span> Скачать макет <span class="bridge-lesson-download-format">.fig</span></a>
 
@@ -46,7 +46,7 @@ Actoglyph не диктует дизайн. Передаём **решения, �
 </figure>
 <figure class="bridge-lesson-figure bridge-lesson-screenshot">
 <aside class="bridge-lesson-comment">
-<p><strong>Frontend:</strong> Короче текст, кнопки под картинкой — можно.</p>
+<p><strong>ИИ · Frontend:</strong> Короче текст, кнопки под картинкой — можно.</p>
 <img class="bridge-lesson-penguin" src="../../assets/tutorial/illustrations/handoff-penguin-frontend-display.png" width="216" height="274" alt="" aria-hidden="true" draggable="false" loading="lazy" />
 </aside>
 <img src="../../assets/tutorial/screenshots/figma-before-hero-mobile.png" width="344" height="632" alt="Фрагмент настоящего скрина Figma: mobile-final-2, сокращённый заголовок и обе кнопки после картинки; имя корня сохранено" loading="lazy" />
@@ -54,7 +54,7 @@ Actoglyph не диктует дизайн. Передаём **решения, �
 </figure>
 </div>
 
-Но нужно согласовать вариант текста и описать перенос. Здесь этого нет: frontend и ИИ гадают.
+Нужно согласовать вариант текста и описать перенос. ИИ-разработчик отметит оба вопроса.
 
 ## 2. Связали экраны
 
@@ -79,11 +79,11 @@ workshop [page=workshop] [route=/workshop] [bp=375] [view=default]
 <figcaption>Один вид; две ширины.</figcaption>
 </figure>
 
-Frontend знает, что собирать. ИИ не ищет «самый final». Теги описывают договорённость, не создают раскладку или код.
+ИИ-разработчик видит, какие экраны собирать. Теги описывают решение. Саму раскладку и код ещё предстоит создать.
 
 ## 3. Нашли те же элементы
 
-Назвали по роли, не по устройству. Теперь frontend и ИИ могут сопоставить элементы:
+ИИ-дизайнер дал слоям имена по роли. Теперь ИИ-разработчик может сопоставить элементы на двух экранах.
 
 | Было на 1440 / 375 | Стало на обеих ширинах |
 | --- | --- |
@@ -133,7 +133,7 @@ Frontend знает, что собирать. ИИ не ищет «самый fi
 
 `button-primary` и `button-secondary` стали общими компонентами. Правим источник — обновляются экземпляры.
 
-В **UI-kit** показали состояния обоих стилей, в **Modals** — общий вид окна. Frontend и ИИ видят образцы, а не придумывают их.
+В **UI-kit** ИИ-дизайнер показал состояния обоих стилей, в **Modals** — общий вид окна. ИИ-разработчик может свериться с образцами.
 
 <figure class="bridge-lesson-figure bridge-lesson-screenshot">
 <img src="../../assets/tutorial/screenshots/figma-kit-modals.png" width="1160" height="1514" alt="Настоящие UI-kit: два стиля кнопок в обычном состоянии, при наведении, фокусе, нажатии и недоступности; рядом Modals с contact-modal" loading="lazy" />
@@ -194,7 +194,7 @@ Frontend знает, что собирать. ИИ не ищет «самый fi
 
 <figure class="bridge-lesson-figure bridge-lesson-screenshot">
 <aside class="bridge-lesson-comment">
-<p><strong>Backend:</strong> Карточки пока примеры. Источник данных ещё согласуем.</p>
+<p><strong>ИИ · Backend:</strong> Карточки пока примеры. Источник данных ещё согласуем.</p>
 <img class="bridge-lesson-penguin" src="../../assets/tutorial/illustrations/handoff-penguin-backend-display.png" width="216" height="274" alt="" aria-hidden="true" draggable="false" loading="lazy" />
 </aside>
 <img src="../../assets/tutorial/screenshots/figma-final-overview.png" width="1560" height="1072" alt="Подготовленные корни workshop на 1440 и 375 px рядом с UI-kit со состояниями кнопок и Modals в настоящей Figma" loading="lazy" />

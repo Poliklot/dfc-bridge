@@ -15,7 +15,7 @@ export default defineConfig({
     starlight({
       title: { ru: 'Actoglyph', en: 'Actoglyph', 'zh-CN': 'Actoglyph' },
       description:
-        'Actoglyph is a methodology for interface designs that can be implemented without guesswork.',
+        'Actoglyph carries structured Figma behavior from an AI design agent to a coding agent.',
       logo: {
         light: '/assets/brand/actoglyph-lockup-light.svg',
         dark: '/assets/brand/actoglyph-lockup-dark.svg',
@@ -70,9 +70,9 @@ export default defineConfig({
           label: 'Начать',
           translations: { en: 'Start', 'zh-CN': '开始' },
           items: [
+            { slug: 'start/figma-handoff' },
             { slug: 'start/designer-quick-start' },
             { slug: 'start/visual-walkthrough' },
-            { slug: 'start/figma-handoff' },
             { slug: 'examples' },
             { slug: 'check' },
           ],

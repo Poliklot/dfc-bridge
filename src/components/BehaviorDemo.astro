@@ -5,25 +5,25 @@ const { locale } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/u, '') + '/examples/';
 const copy = {
   ru: {
-    title: 'Связь вернулась. Что дальше?', subtitle: 'Один макет, два сценария повтора',
+    title: 'Повтор запроса', subtitle: 'Один макет, два сценария повтора',
     manual: 'Вручную', auto: 'Автоматически', start: 'Восстановить связь', retry: 'Повторить запрос', reset: 'Ещё раз',
     support: 'Доступность поддержки', failed: 'Сеть пропала. Запрос не прошёл.', waiting: 'Связь есть. Ждём нажатия.', loading: 'Запрашиваем расписание…', available: 'Поддержка на связи',
     calls: 'Повторных запросов', download: 'Пример для агента', files: ['Всё одним файлом', 'Снимок', 'Контракт', 'Связь'],
-    note: 'Синтетические данные. Передайте агенту один общий файл. Попросите объяснить повтор и найти открытый вопрос о кнопке Contact.',
+    note: 'Синтетические данные. Передайте агенту один общий файл. Сверьте его план с выбранным режимом повтора.',
   },
   en: {
-    title: 'Back online. What happens next?', subtitle: 'One design, two retry policies',
+    title: 'Request retry', subtitle: 'One design, two retry policies',
     manual: 'Manual', auto: 'Automatic', start: 'Restore connection', retry: 'Retry request', reset: 'Try again',
     support: 'Support availability', failed: 'Offline. The request failed.', waiting: 'Online. Waiting for a click.', loading: 'Checking support hours…', available: 'Support is online',
     calls: 'Retry requests', download: 'Example for an agent', files: ['All in one file', 'Snapshot', 'Contract', 'Association'],
-    note: 'Synthetic data. Give the combined file to an agent. Ask it to explain the retry and find the open question about the Contact button.',
+    note: 'Synthetic data. Give the combined file to an agent. Check its plan against the selected retry policy.',
   },
   zh: {
-    title: '网络已恢复。下一步呢？', subtitle: '相同的设计，两种重试策略',
+    title: '请求重试', subtitle: '相同的设计，两种重试策略',
     manual: '手动', auto: '自动', start: '恢复网络', retry: '重试请求', reset: '重新开始',
     support: '客服状态', failed: '网络断开，请求失败。', waiting: '网络已恢复，等待点击。', loading: '正在查询服务时间…', available: '客服在线',
     calls: '重试请求数', download: '智能体示例', files: ['完整文件', '快照', '契约', '关联'],
-    note: '模拟数据。将完整文件交给智能体，请它解释重试逻辑，并找出 Contact 按钮尚未解决的问题。',
+    note: '模拟数据。将完整文件交给智能体，核对计划与所选重试策略是否一致。',
   },
 }[locale];
 const modes = ['manual', 'auto'] as const;

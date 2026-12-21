@@ -12,7 +12,7 @@ Use this page when naming a Actoglyph product or choosing its mark for a site, d
 
 **Actoglyph** combines *act* and *glyph*. A design agent attaches behavior to a visual element. A coding agent reads it in context. The Figma menu says **Actoglyph**. Use **Actoglyph Assistant** for the plugin in prose and **Actoglyph Explorer** for the viewer.
 
-**What happens after the click? The design tells you.** Show one decision, such as a retry after reconnecting, and identify anything still undecided.
+**Two AI agents. One contract.** Show the Figma bundle the design agent prepared and the plan the coding agent can produce from that revision in a new session. Include a missing decision by ID. Explain individual interactions on request.
 
 ## Meaning
 

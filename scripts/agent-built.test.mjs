@@ -12,6 +12,14 @@ test('discover and use the exact downloadable CLI offline with the public exampl
   const read = path => readFile(resolve('dist',path),'utf8');
   const index = await read('llms.txt');
   const metadata = JSON.parse(await read('agent.json'));
+  assert.equal(metadata.mcp.listing,'https://mcpservers.org/servers/poliklot/actoglyph');
+  assert.ok(index.includes(metadata.mcp.listing));
+  assert.ok(index.includes(metadata.packages.npm+' plan'));
+  for (const file of ['README.md','README.ru.md','packaging/npm/README.md']) {
+    const intro = await readFile(file,'utf8');
+    assert.ok(intro.includes('[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)]('+metadata.mcp.listing+')'),file);
+    assert.ok(intro.includes(metadata.packages.npm),file);
+  }
   const skill=await read(metadata.skill);
   assert.ok(skill.includes('](./agent.json)'));
   assert.ok(!skill.includes('node bin/'));
@@ -35,6 +43,8 @@ test('discover and use the exact downloadable CLI offline with the public exampl
     assert.ok(guide.includes('--skill actoglyph --agent codex --copy --rename figma-handoff-actoglyph'));
     assert.ok(guide.includes('node "$CLI" demo auto | node "$CLI" plan'));
     assert.ok(guide.includes('contact-action'));
+    assert.ok(guide.includes(metadata.packages.npm));
+    assert.ok(guide.includes('node "$CLI" bind < source.json > bundle.json'));
     // Claude renames its owner-repo cache to the marketplace name. On a
     // case-insensitive volume a case-only rename can remove the source.
     assert.ok(guide.includes('claude plugin marketplace add poliklot/actoglyph --sparse .claude-plugin skills'));

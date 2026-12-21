@@ -70,7 +70,7 @@ jobs:
             const {version} = JSON.parse(fs.readFileSync('server.json'))
             const {data:release} = await github.rest.repos.createRelease({
               owner, repo, tag_name:tag, name:'Actoglyph tools '+version, draft:true,
-              body:'[npm](https://www.npmjs.com/package/actoglyph/v/'+version+') · [Setup and examples](https://poliklot.github.io/actoglyph/en/start/figma-handoff/)\n\nUse Node.js 22.23.4 or newer. Verify SHA256SUMS, then select one authorized local JSON bundle in your MCPB client. Start with `actoglyph_index`.'
+              body:'[npm](https://www.npmjs.com/package/actoglyph/v/'+version+') · [Setup and examples](https://poliklot.github.io/actoglyph/en/start/figma-handoff/)\n\nAn AI design agent binds a Figma snapshot to a behavior contract. A coding agent reads the same revision and plans implementation around open decisions.\n\nUse Node.js 22.23.4 or newer. Verify SHA256SUMS, then select one authorized local JSON bundle in your MCPB client. Start with `actoglyph_index`.'
             })
             for (const name of ['actoglyph.mcpb','actoglyph.tgz','SHA256SUMS','server.json']) {
               await github.rest.repos.uploadReleaseAsset({owner,repo,release_id:release.id,name,data:fs.readFileSync(name)})

@@ -7,9 +7,9 @@ The design—desktop and mobile:
 <figcaption>Looks finished. What was handed over is still unclear.</figcaption>
 </figure>
 
-The design looks good. Frontend, backend and AI still guess: what to build, where data comes from and where buttons lead.
+A coding agent receives two screens in a fresh session. Which layers represent the same element?
 
-Actoglyph does not dictate design. Hand off **decisions, not guesses**.
+An AI design agent uses Actoglyph to record **relationships between layers** in Figma.
 
 <a class="bridge-lesson-download" href="../assets/tutorial/dfc-bridge-workshop.fig" download="dfc-bridge-workshop.fig"><span aria-hidden="true">↓</span> Download the design <span class="bridge-lesson-download-format">.fig</span></a>
 
@@ -46,7 +46,7 @@ Two more “looks better on mobile” decisions:
 </figure>
 <figure class="bridge-lesson-figure bridge-lesson-screenshot">
 <aside class="bridge-lesson-comment">
-<p><strong>Frontend:</strong> Shorter text, buttons below the image—allowed.</p>
+<p><strong>AI · Frontend:</strong> Shorter text, buttons below the image—allowed.</p>
 <img class="bridge-lesson-penguin" src="../assets/tutorial/illustrations/handoff-penguin-frontend-display.png" width="216" height="274" alt="" aria-hidden="true" draggable="false" loading="lazy" />
 </aside>
 <img src="../assets/tutorial/screenshots/figma-before-hero-mobile.png" width="344" height="632" alt="Native Figma mobile-final-2 hero detail: shortened heading, both controls after the illustration, original root label retained" loading="lazy" />
@@ -54,7 +54,7 @@ Two more “looks better on mobile” decisions:
 </figure>
 </div>
 
-Agree on the copy variant and describe the move. Here neither is declared: frontend and AI guess.
+Agree on the copy variant and describe the move. The coding agent needs both decisions.
 
 ## 2. Connected the screens
 
@@ -79,11 +79,11 @@ Details: “View fullscreen” below → “Original size”.
 <figcaption>One page/view, two widths.</figcaption>
 </figure>
 
-Frontend knows what to build. AI stops hunting for the “most final” screen. Tags describe the agreement; they do not create layout or code.
+The coding agent can identify the intended screens. Tags record decisions. Layout and code still require implementation.
 
 ## 3. Found the same elements
 
-Named by role, not device. Frontend and AI can now match elements:
+The design agent named each layer by role. The coding agent can now match elements across screens.
 
 | Before at 1440 / 375 | After at both widths |
 | --- | --- |
@@ -133,7 +133,7 @@ The heading stays text. `workshop-art [decor] [asset]` stays one image. Do not f
 
 `button-primary` and `button-secondary` became shared components. Edit the source; instances update. No fixing every copy.
 
-**UI-kit** shows both styles’ states; **Modals** holds the shared modal appearance. Frontend and AI see examples, not gaps to fill.
+The design agent put the states for both styles in **UI-kit** and the shared dialog design in **Modals**. The coding agent can reference both.
 
 <figure class="bridge-lesson-figure bridge-lesson-screenshot">
 <img src="../assets/tutorial/screenshots/figma-kit-modals.png" width="1160" height="1514" alt="Actual UI-kit: two button styles shown as default, hover, focused, pressed and disabled; Modals with contact-modal beside them" loading="lazy" />
@@ -194,7 +194,7 @@ Page 02 shows this solution with UI-kit and Modals.
 
 <figure class="bridge-lesson-figure bridge-lesson-screenshot">
 <aside class="bridge-lesson-comment">
-<p><strong>Backend:</strong> The cards are examples. The data source still needs agreement.</p>
+<p><strong>AI · Backend:</strong> The cards are examples. The data source still needs agreement.</p>
 <img class="bridge-lesson-penguin" src="../assets/tutorial/illustrations/handoff-penguin-backend-display.png" width="216" height="274" alt="" aria-hidden="true" draggable="false" loading="lazy" />
 </aside>
 <img src="../assets/tutorial/screenshots/figma-final-overview.png" width="1560" height="1072" alt="Prepared workshop roots at 1440 and 375 px beside UI-kit button states and Modals in actual Figma" loading="lazy" />

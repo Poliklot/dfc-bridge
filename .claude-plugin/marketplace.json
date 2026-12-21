@@ -1,12 +1,12 @@
 {
   "name": "poliklot-actoglyph",
   "owner": { "name": "Poliklot", "url": "https://github.com/Poliklot" },
-  "metadata": { "description": "Actoglyph tools for handing off Figma behavior to coding agents." },
+  "metadata": { "description": "Actoglyph tools for Figma handoff between AI agents." },
   "plugins": [
     {
       "name": "actoglyph",
       "source": "./skills",
-      "description": "Check Figma interactions, data, motion and unresolved decisions before coding.",
+      "description": "Pass Figma behavior from an AI design agent to a coding agent. Plan work and flag missing decisions.",
       "category": "design",
       "keywords": ["figma", "design-handoff", "design-to-code", "accessibility"]
     }

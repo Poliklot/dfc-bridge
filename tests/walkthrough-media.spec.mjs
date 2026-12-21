@@ -92,7 +92,15 @@ for (const locale of ['ru', 'en', 'zh']) {
     });
     const firstLead = introduction.find(({ beforeImage }) => beforeImage);
     expect(firstLead?.text).toMatch(locale === 'ru' ? /^Макет:/u : locale === 'zh' ? /设计|稿|看看/u : /design|look/iu);
-    expect(introduction.some(({ text, beforeImage }) => !beforeImage && /frontend|前(?:后)?端/iu.test(text))).toBe(true);
+    const roles = {
+      ru: ['ИИ-дизайнер', 'ИИ-разработчик'],
+      en: ['design agent', 'coding agent'],
+      zh: ['设计智能体', '编程智能体'],
+    };
+    const handoff = introduction.filter(({ beforeImage }) => !beforeImage).slice(0, 2);
+    for (const role of roles[locale]) {
+      expect(handoff.some(({ text }) => text.includes(role))).toBe(true);
+    }
     await expect(firstImage).toBeVisible();
     const pair = page.locator('.bridge-lesson-tree-pair');
     await expect(pair).toHaveCount(1);

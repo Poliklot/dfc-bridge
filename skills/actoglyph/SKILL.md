@@ -1,11 +1,15 @@
 ---
 name: actoglyph
-description: Inspect Figma design handoffs before implementing UI. Use with an Actoglyph bundle, bridgeKey or tagged layers to check button targets, links, retry states, data, motion and unresolved decisions. Skip for screenshot-only styling or unrelated UI work.
+description: Prepare or consume a Figma handoff between an AI design agent and a coding agent. Use with tagged Figma layers, an Actoglyph bundle or a bridgeKey to bind interaction, data and motion to a snapshot, plan implementation and flag missing decisions. Skip unrelated UI work and screenshot-only styling.
 license: MIT
 compatibility: Node.js 22.23.4 or newer for the offline CLI. No Figma access or account required for examples.
 ---
 
-# Actoglyph for Figma handoff
+# Actoglyph for Figma handoff between AI agents
+
+Choose the role that matches the task. A design agent authors the behavior and links it to the authorized snapshot. A coding agent reads that revision, plans independent work and returns missing decisions by ID. One agent can perform both roles in separate sessions.
+
+If asked why Actoglyph is useful, explain one decision from the supplied evidence. Give its source, affected IDs and effect on implementation. Use a labeled synthetic example only when the user asks for an example without providing a bundle. For implementation tasks, start with the plan.
 
 For a supplied bundle, inspect its identities and plan the work before coding. For a tagged design without a bundle, use the Design section. A Figma URL, screenshot or raw REST response cannot be read as a bundle. If the task requires missing behavior, ask for the relevant evidence. Never substitute demo answers for a real design.
 
