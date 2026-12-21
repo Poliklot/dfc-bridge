@@ -55,13 +55,13 @@ home [page=home] [route=/] [bp=375] [view=default]
   contact-modal [modal=contact-modal]
 ```
 
-Now the reader can see that `contact-button` is the same control at both widths and should open `contact-modal`. Figma still holds the actual layout. The action tag declares the intended behavior; it does not wire up a prototype or implement the modal. This tree is a naming excerpt, not a complete handoff: modal states, closing behavior, and layout still need to be prepared and checked.
+The coding agent can now verify that `contact-button` is the same control at both widths and should open `contact-modal`. Figma still holds the actual layout. The action tag declares the intended behavior; it does not wire up a prototype or implement the modal. This tree is a naming excerpt, not a complete handoff: modal states, closing behavior, and layout still need to be prepared and checked.
 
 </details>
 
 ## Core idea
 
-Use the information where it belongs:
+The AI design agent prepares the source in three steps. The coding agent can then trace each decision back to its layer or contract entry.
 
 1. **Build the real structure in Figma.** Use its hierarchy, Auto Layout, components, variants, and layout settings. Do not copy these native properties into hand-written metadata.
 2. **Use stable names and short tags for meaning.** Names connect the same element across widths. Tags identify a page or section, a link destination, an action, a state, or an intentional exception.
@@ -84,12 +84,12 @@ A coding agent can trace a decision to its source, find the affected scope and a
 
 ### Practice
 
-- [Visual introduction: why handoff decisions matter](docs/25-visual-walkthrough.md)
-- [Designer quick start](docs/00-designer-quick-start.md)
+- [Inspect the design agent’s layers in Figma](docs/25-visual-walkthrough.md)
+- [Prepare layers as an AI design agent](docs/00-designer-quick-start.md)
 - [Actoglyph by example](examples/README.md)
-- [Designer checklist](docs/17-designer-checklist.md)
+- [Preflight for the design agent](docs/17-designer-checklist.md)
 - [Full preflight review](docs/08-preflight-checklist.md)
-- [Common designer mistakes](docs/09-common-designer-mistakes.md)
+- [Common authoring errors](docs/09-common-designer-mistakes.md)
 - [Hard cases and edge cases](docs/10-hard-cases-and-edge-cases.md)
 
 ### Core rules
