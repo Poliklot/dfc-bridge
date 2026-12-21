@@ -7,9 +7,9 @@ The design—desktop and mobile:
 <figcaption>Looks finished. What was handed over is still unclear.</figcaption>
 </figure>
 
-The design looks good. Frontend, backend and AI still guess: what to build, where data comes from and where buttons lead.
+A coding agent receives two screens in a fresh session. Which layers represent the same element?
 
-Actoglyph does not dictate design. Hand off **decisions, not guesses**.
+An AI design agent uses Actoglyph to record **relationships between layers** in Figma.
 
 <a class="bridge-lesson-download" href="../assets/tutorial/dfc-bridge-workshop.fig" download="dfc-bridge-workshop.fig"><span aria-hidden="true">↓</span> Download the design <span class="bridge-lesson-download-format">.fig</span></a>
 
@@ -54,7 +54,7 @@ Two more “looks better on mobile” decisions:
 </figure>
 </div>
 
-Agree on the copy variant and describe the move. Here neither is declared: frontend and AI guess.
+The copy variant and the move are both missing. The coding agent needs clarification on each.
 
 ## 2. Connected the screens
 
@@ -79,11 +79,11 @@ Details: “View fullscreen” below → “Original size”.
 <figcaption>One page/view, two widths.</figcaption>
 </figure>
 
-Frontend knows what to build. AI stops hunting for the “most final” screen. Tags describe the agreement; they do not create layout or code.
+The coding agent can identify the intended screens. Tags record decisions. Layout and code still require implementation.
 
 ## 3. Found the same elements
 
-Named by role, not device. Frontend and AI can now match elements:
+The design agent named each layer by role. The coding agent can now match elements across screens.
 
 | Before at 1440 / 375 | After at both widths |
 | --- | --- |
@@ -133,7 +133,7 @@ The heading stays text. `workshop-art [decor] [asset]` stays one image. Do not f
 
 `button-primary` and `button-secondary` became shared components. Edit the source; instances update. No fixing every copy.
 
-**UI-kit** shows both styles’ states; **Modals** holds the shared modal appearance. Frontend and AI see examples, not gaps to fill.
+The design agent put the states for both styles in **UI-kit** and the shared dialog design in **Modals**. The coding agent can reference both.
 
 <figure class="bridge-lesson-figure bridge-lesson-screenshot">
 <img src="../assets/tutorial/screenshots/figma-kit-modals.png" width="1160" height="1514" alt="Actual UI-kit: two button styles shown as default, hover, focused, pressed and disabled; Modals with contact-modal beside them" loading="lazy" />

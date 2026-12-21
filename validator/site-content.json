@@ -415,9 +415,9 @@
         "zh": "图解入门"
       },
       "description": {
-        "en": "Why Actoglyph matters to designers, frontend, backend and AI: one handoff story connects each uncertainty to a decision and its benefit.",
-        "ru": "Зачем Actoglyph дизайнеру, frontend, backend и ИИ: одна история связывает каждый вопрос передачи с решением и его пользой.",
-        "zh": "为什么设计师、前端、后端与 AI 需要 Actoglyph：一个交付故事说明疑问、决策与各方收益之间的关系。"
+        "en": "See how design and coding agents keep page identities, responsive layout and states aligned across a Figma handoff.",
+        "ru": "Как ИИ-дизайнер и ИИ-разработчик сопоставляют страницы, адаптивы и состояния при передаче макета Figma.",
+        "zh": "了解设计智能体和编程智能体如何在 Figma 交付过程中对应页面、响应式布局与状态。"
       }
     },
     {
@@ -429,14 +429,14 @@
         "zh": "docs/zh/26-figma-handoff.md"
       },
       "sidebarLabel": {
-        "en": "Figma handoff for AI agents",
-        "ru": "Макет Figma для ИИ-агента",
-        "zh": "将 Figma 设计交给 AI 智能体"
+        "en": "Figma handoff between AI agents",
+        "ru": "Макет Figma между ИИ-агентами",
+        "zh": "AI 智能体之间的 Figma 交付"
       },
       "description": {
-        "en": "Give a coding agent Figma interactions, data and motion. Install the Actoglyph skill, compare retry states offline and find the missing button destination before coding.",
-        "ru": "Как передать ИИ-агенту действия, данные и анимацию из Figma. Установите навык Actoglyph, сравните два сценария повтора и найдите кнопку без назначения до начала разработки.",
-        "zh": "如何把 Figma 中的交互、数据和动效交给编程智能体。安装 Actoglyph 技能，在本地比较两种重试方式，找出尚未确认的按钮目标。"
+        "en": "An AI design agent binds UI states, data and motion to a Figma snapshot. A coding agent reads that revision, plans independent work and returns missing decisions by ID. The agents can work in separate sessions.",
+        "ru": "ИИ-дизайнер связывает состояния интерфейса, данные и анимацию с конкретным снимком Figma. ИИ-разработчик читает эту версию, строит план и возвращает открытые вопросы с идентификаторами. Агенты могут работать в разных сессиях.",
+        "zh": "AI 设计智能体将界面状态、数据和动效关联到特定的 Figma 快照。编程智能体读取该版本，规划可以独立开展的工作，并按标识符反馈待确认的问题。两个智能体可以在不同会话中工作。"
       }
     }
   ]

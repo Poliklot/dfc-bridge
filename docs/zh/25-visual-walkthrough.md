@@ -7,9 +7,9 @@
 <figcaption>交付对象不明。</figcaption>
 </figure>
 
-前端、后端和 AI 都要猜数据来源和按钮去向。
+编程智能体如何跨屏匹配图层？
 
-Actoglyph 让设计传达**明确的决定**。
+设计智能体用 Actoglyph **标明关联**。
 
 <a class="bridge-lesson-download" href="../../assets/tutorial/dfc-bridge-workshop.fig" download="dfc-bridge-workshop.fig"><span aria-hidden="true">↓</span> 下载设计 <span class="bridge-lesson-download-format">.fig</span></a>
 
@@ -54,7 +54,7 @@ Actoglyph 让设计传达**明确的决定**。
 </figure>
 </div>
 
-但需约定文案变体、结构变换，否则只能猜。
+文案、移位均待确认。
 
 ## 2. 连起两个画面
 
@@ -83,7 +83,7 @@ Figma 各操作的连续录屏。自动逐字输入与剪切粘贴；光标不�
 
 ## 3. 找到同一元素
 
-按用途命名，不按设备：
+按用途命名，跨屏匹配。
 
 | 原名称 1440 / 375 | 两种宽度的新名称 |
 | --- | --- |
@@ -133,7 +133,7 @@ Figma 各操作的连续录屏。自动逐字输入与剪切粘贴；光标不�
 
 `button-primary`、`button-secondary` 均为可复用组件：改源头，实例更新。
 
-**UI-kit** 展示两种样式的状态，**Modals** 管窗口外观。
+**UI-kit** 展示两种样式的状态，**Modals** 展示共用弹窗。
 
 <figure class="bridge-lesson-figure bridge-lesson-screenshot">
 <img src="../../assets/tutorial/screenshots/figma-kit-modals.png" width="1160" height="1514" alt="真实 UI-kit：两种按钮样式的默认、悬停、焦点、按下与禁用示例；旁边是包含 contact-modal 的 Modals" loading="lazy" />
