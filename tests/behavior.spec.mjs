@@ -1,10 +1,37 @@
+import { planForAgent } from '../validator/agent-plan.mjs';
 import { test, expect } from '@playwright/test';
 import { inspectContractAssociation, readHandoffBundle } from '../validator/contract-association.mjs';
 
 for (const locale of ['ru', 'en', 'zh']) {
+  test(locale + ' design agent and coding agent share the downloaded revision', async ({page,request}) => {
+    await page.goto('/actoglyph/' + locale + '/');
+    const card = page.locator('.exchange');
+    const file = await card.locator('a[download]').getAttribute('href');
+    const bundle = await (await request.get(file)).json();
+    const plan = await planForAgent(bundle);
+    const contract = bundle.contract.bridge;
+    await expect(card).toContainText(contract.data.displays[0].source.dataset);
+    await expect(card).toContainText(contract.motion.sequences[0].sequenceId);
+    await expect(card.locator('.stamp')).toContainText(plan.contractRevision);
+    const roles = card.getByRole('button');
+    await roles.last().press('Enter');
+    await expect(roles.last()).toHaveAttribute('aria-pressed','true');
+    await expect(card.locator('#contract-view')).toBeHidden();
+    const units = plan.work.units.filter(unit=>unit.kind==='identity');
+    await expect(card.locator('#plan-view dt')).toHaveText(units.map(unit=>unit.ref));
+    expect(await card.locator('#plan-view dd').evaluateAll(nodes=>nodes.map(el=>el.dataset.status))).toEqual(units.map(unit=>unit.eligibility));
+    await expect(card.locator('.question')).toContainText(plan.destinations[0].questionIds[0]);
+    await expect(card.locator('.stamp')).toContainText(plan.digest.slice(0,8));
+    await roles.first().click();
+    await expect(card.locator('#contract-view')).toBeVisible();
+  });
+
   test(locale + ' switch and both annotated breakpoints point at the same dialog', async ({page}) => {
     await page.goto('/actoglyph/' + locale + '/');
     const key = page.locator('.workbench .switch');
+    await expect(key).toBeHidden();
+    await page.locator('.breakdown > summary').press('Enter');
+    await expect(key).toBeVisible();
     const target = await key.getAttribute('aria-controls');
     const modal = page.getByRole('dialog');
     await key.press('Enter');

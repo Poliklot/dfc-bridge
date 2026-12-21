@@ -1,0 +1,123 @@
+---
+import { getStaticPaths } from '../example-files.js';
+import { planForAgent } from '../../validator/agent-plan.mjs';
+
+interface Props { locale: 'ru' | 'en' | 'zh' }
+const { locale } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/u, '');
+const copy = {
+  ru: {
+    sample: 'Учебный пакет', from: 'ИИ-дизайнер', to: 'ИИ-разработчик',
+    input: 'Снимок Figma и контракт', output: 'План по этой версии',
+    data: 'Данные', state: 'Переход', motion: 'Анимация', open: 'Вопрос',
+    ready: 'Можно начать', blocked: 'Нужно решение', download: 'Скачать JSON',
+  },
+  en: {
+    sample: 'Sample bundle', from: 'Design agent', to: 'Coding agent',
+    input: 'Figma + contract', output: 'Plan for this revision',
+    data: 'Data', state: 'Transition', motion: 'Motion', open: 'Question',
+    ready: 'Can start', blocked: 'Needs a decision', download: 'Get JSON',
+  },
+  zh: {
+    sample: '示例文件', from: '设计智能体', to: '编程智能体',
+    input: 'Figma 快照与契约', output: '当前版本的实施计划',
+    data: '数据', state: '状态转换', motion: '动效', open: '待确认',
+    ready: '可以开始', blocked: '需要决策', download: '下载 JSON',
+  },
+}[locale];
+
+// Render the same association and plan that a fresh CLI session will read.
+const example = (await getStaticPaths()).find(item => item.params.file === 'auto-actoglyph')!;
+const bundle = JSON.parse(example.props.body);
+const plan = await planForAgent(bundle);
+const { data, interaction, motion } = bundle.contract.bridge;
+const { from, to } = interaction.stateMachines[0].transitions[0];
+const question = plan.destinations[0].questionIds[0];
+const fields = [
+  [copy.data, data.displays[0].source.dataset],
+  [copy.state, from + ' → ' + to],
+  [copy.motion, motion.sequences[0].sequenceId],
+];
+if (!('work' in plan) || !plan.work || typeof plan.work !== 'object' ||
+    !('units' in plan.work) || !Array.isArray(plan.work.units)) {
+  throw new Error('Missing work units for the published example');
+}
+const tasks = plan.work.units.filter(unit => unit.kind === 'identity');
+---
+<div class="exchange">
+  <div class="topline">
+    <span>{copy.sample}</span>
+    <a download href={base + '/examples/' + example.params.file + '.json'}>{copy.download} ↓</a>
+  </div>
+  <div class="roles" role="group" aria-label={copy.sample}>
+    <button type="button" aria-controls="contract-view" aria-pressed="true">{copy.from}</button>
+    <span aria-hidden="true">→</span>
+    <button type="button" aria-controls="plan-view" aria-pressed="false">{copy.to}</button>
+  </div>
+  <div class="document">
+    <div aria-live="polite">
+      <section id="contract-view">
+        <h2>{copy.input}</h2>
+        <dl>{fields.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+      </section>
+      <section id="plan-view" hidden>
+        <h2>{copy.output}</h2>
+        <dl>{tasks.map((task: {ref: string, eligibility: string}) => (
+          <div><dt>{task.ref}</dt><dd data-status={task.eligibility}>{task.eligibility === 'scoped-work' ? copy.ready : copy.blocked}</dd></div>
+        ))}</dl>
+      </section>
+    </div>
+    <div class="question"><span>{copy.open}</span> <b>{question}</b></div>
+    <div class="stamp">
+      <img width="34" height="34" alt="" src={base+'/assets/brand/actoglyph-mark.svg'}/>
+      <span>{plan.contractRevision}</span>
+      <span>#{plan.digest.slice(0,8)}</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  const roles = document.querySelectorAll<HTMLButtonElement>('.roles button[aria-controls]');
+  roles.forEach(role => role.addEventListener('click', () => {
+    roles.forEach(button => {
+      button.setAttribute('aria-pressed', String(role === button));
+      document.getElementById(button.getAttribute('aria-controls')!)!.hidden = role !== button;
+    });
+  }));
+</script>
+
+<style>
+  .exchange { width: min(94%, 33rem); justify-self: center; position: relative; color: var(--ink); }
+  .topline, .roles, .stamp, dl div, .question { display: flex; align-items: center; gap: .75rem; justify-content: space-between; }
+  .topline { font-size: .92rem; font-weight: 580; }
+  a { color: inherit; text-underline-offset: .22em; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--bridge-focus); outline-offset: 4px; }
+  .roles { margin: .85rem 0 1.65rem; }
+  .roles span { font-size: 1.65rem; }
+  button { flex: 1; cursor: pointer; border: 2px solid; background: var(--paper); color: var(--ink); font: inherit; font-size: clamp(.9rem, 1.25vw, 1.12rem); font-weight: 650; padding: .68rem .25rem; }
+  button[aria-pressed=true] { border-color: var(--ink); color: var(--acid); background: var(--ink); }
+  button[aria-pressed=false]:hover { background: var(--acid); }
+  .document { position: relative; background: var(--paper); border: 2px solid; padding: clamp(1rem, 2.15vw, 2rem); box-shadow: .36rem .36rem var(--ink); }
+  .document::before { content: ''; position: absolute; inset: .5rem -.18rem -.5rem .35rem; rotate: -4deg; background: var(--acid); border: 2px solid; z-index: -1; }
+  .document:has(#plan-view:not([hidden]))::before { rotate: 4deg; }
+  @media (prefers-reduced-motion:no-preference) { .document::before { transition: rotate .24s; } }
+  .document section h2 { padding: 0; font-size: clamp(1.42rem, 2.3vw, 2.1rem); color: inherit; margin: 0; line-height: 1.12; letter-spacing: -.035em; }
+  dl { margin: 1.25rem 0 .75rem; }
+  dl div { border-top: 1px solid #10262055; min-height: 3.2em; }
+  dl div, .question, .stamp { font-size: clamp(.86rem,1.14vw,1.04rem); }
+  dd, #plan-view dt, b, .stamp { margin: 0; font: 500 1em/1.35 var(--sl-font-mono); }
+  dd { text-align: right; }
+  dd[data-status] { font-family: inherit; font-weight: 650; }
+  dd[data-status=scoped-work] { color: #00694f; }
+  .question { border: 1px dashed; padding: .6rem .75rem; background: var(--iris); }
+  .stamp { margin-top: 1.5rem; border-top: 2px dashed; padding-top: 1rem; }
+  .stamp span:last-child { margin-left: auto; }
+  @media (max-width: 34rem) {
+    .exchange { width: 96%; }
+    .roles { gap: .38rem; }
+    button { font-size: clamp(.77rem, 3.5vw, .94rem); }
+    dl div, .question { flex-wrap: wrap; gap: .25rem .4rem; padding-block: .56rem; }
+    dl div { font-size: .825rem; }
+    dd { margin-left: auto; }
+  }
+</style>

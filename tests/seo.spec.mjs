@@ -1,6 +1,9 @@
 import { test, expect } from '@playwright/test';
 
+import pkg from '../packaging/npm/package.json' with {type:'json'};
+
 const base = '/actoglyph';
+const cli = 'npx -y actoglyph@' + pkg.version;
 
 test('project URL preserves incoming query and section', async ({ page }) => {
   await page.goto(`${base}/?ref=docs#about-dfc-bridge`);
@@ -12,6 +15,8 @@ for (const [locale, language] of [['en', 'en'], ['ru', 'ru'], ['zh', 'zh-CN']]) 
   test(`${locale}: discover the Figma handoff skill from the homepage`, async ({ page }) => {
     await page.goto(`${base}/${locale}/`);
     const route = `${base}/${locale}/start/figma-handoff/`;
+    await expect(page.locator('.bridge-primary-nav a').nth(1)).toHaveAttribute('href',route);
+    await expect(page.locator('.bridge-site-footer a[href="'+route+'"]')).toHaveCount(1);
     await page.locator(`#agents a[href="${route}"]`).click();
     await expect(page).toHaveURL(route);
     await expect(page.locator('h1')).toContainText('Figma');
@@ -55,8 +60,8 @@ for (const [locale, language] of [['en', 'en'], ['ru', 'ru'], ['zh', 'zh-CN']]) 
         await page.locator('section[aria-labelledby="about-dfc-bridge"]').screenshot({ path: testInfo.outputPath('definition.png') });
         const agents=page.locator('section#agents[aria-labelledby="agents-title"]');
         await expect(agents.locator('.agent-command')).toHaveText([
-          'node actoglyph.mjs demo auto | node actoglyph.mjs inspect hero',
-          'node actoglyph-mcp.mjs bundle.json'
+          cli + ' demo auto | ' + cli + ' plan',
+          cli + ' mcp /absolute/path/to/bundle.json'
         ]);
         for (const asset of ['actoglyph.tgz','actoglyph.mcpb','SKILL.md','agent.json','llms.txt','actoglyph.mjs','actoglyph-mcp.mjs']) {
           await expect(agents.locator(`a[href$="/${asset}"]`)).toBeVisible();

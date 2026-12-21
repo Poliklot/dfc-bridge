@@ -34,7 +34,7 @@ test('primary quick-start action is keyboard operable', async ({ page }) => {
   await quickStart.focus();
   await expect(quickStart).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(new RegExp(`${base}/ru/start/designer-quick-start/?$`));
+  await expect(page).toHaveURL(new RegExp(`${base}/ru/start/figma-handoff/?$`));
 });
 
 test('check hub exposes three clear review paths', async ({ page }) => {

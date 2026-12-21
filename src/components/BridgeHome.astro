@@ -1,5 +1,7 @@
 ---
 import { repository } from '../product.mjs';
+import pkg from '../../packaging/npm/package.json';
+import AgentExchange from './AgentExchange.astro';
 import BehaviorDemo from './BehaviorDemo.astro';
 
 interface Props {
@@ -10,70 +12,95 @@ const { locale } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/u, '');
 const url = (path: string) => `${base}/${locale}/${path.replace(/^\//u, '')}`;
 
+const cli = 'npx -y actoglyph@' + pkg.version;
 const agent = {
-  ru: { install:'Как подключить навык для передачи макета из Figma', mcp:'Для клиента MCP укажите Node.js, путь к серверу и путь к одному пакету. Откройте actoglyph_index. После изменения пакета перезапустите сервер.',title:'Как передать макет Figma ИИ-разработчику?', lead:'Скачайте инструмент и откройте терминал в папке загрузки. Нужен Node.js 22.23.4 или новее. Команда работает локально без установки и отправки макета.', skill:'Инструкция для агента', download:'Скачать CLI', check:'Сравните с режимом manual. В режиме auto после восстановления сети будет loading, в ручном останется failed. Запросите contact вместо hero, чтобы увидеть вопрос о назначении кнопки.', docs:'Как проверить свой файл' },
-  en: { install:'Install the Figma handoff skill for a coding agent', mcp:'Configure an MCP client with Node.js, the server path and a single bundle path. Start with actoglyph_index. Restart the server after changing the bundle.',title:'How can a coding agent read a Figma design?', lead:'Download the tool and open a terminal in the download directory with Node.js 22.23.4 or newer. It runs locally without installation or uploading your design.', skill:'Agent instructions', download:'Download CLI', check:'Compare with manual. On reconnect auto leads to loading, while manual stays failed. Request contact instead of hero to see the unresolved button action.', docs:'Check your own file' },
-  zh: { install:'为编程智能体安装 Figma 交付技能', mcp:'在 MCP 客户端中配置 Node.js、服务器路径和一个交接文件的路径。先调用 actoglyph_index。文件更改后请重启服务器。',title:'编程智能体如何读取 Figma 设计？', lead:'下载工具后，在下载目录打开终端。需要 Node.js 22.23.4 或更高版本。命令在本地运行，无需安装依赖或上传设计。', skill:'智能体使用指南', download:'下载 CLI', check:'对比 manual 模式。恢复网络后，auto 进入 loading，manual 保持 failed。将 hero 换成 contact 即可查看按钮操作的待决问题。', docs:'检查自己的文件' }
+  ru: {
+    title: 'От макета до плана за один запуск',
+    lead: 'Команда берёт учебный пакет ИИ-дизайнера и строит план для ИИ-разработчика. Нужен Node.js 22.23.4 или новее. При первом запуске npm скачает инструмент. Пакет с макетом останется на вашем устройстве.',
+    check: 'В разделе work.units видно, что агент может начать работу над hero. Для contact нужен ответ на один вопрос, общий для двух версий экрана. Его идентификатор — contact-action.',
+    install: 'Подключить навык в Codex или Claude Code', skill: 'Инструкция для агента', download: 'Скачать CLI',
+    mcp: 'Для работы со своим пакетом укажите путь к разрешённому файлу JSON. Начните с actoglyph_index. При замене пакета перезапустите сервер.',
+    docs: 'Как связать контракт со снимком', prepare: 'Подготовить слои в Figma',
+  },
+  en: {
+    title: 'From Figma to a plan in one command',
+    lead: 'Run a sample design agent bundle through the coding agent’s planner. Use Node.js 22.23.4 or newer. The first run downloads the tool from npm. Your bundle stays local.',
+    check: 'In work.units, the agent can start hero. Work on contact is blocked by one decision shared across two layouts. Look for contact-action.',
+    install: 'Install the skill in Codex or Claude Code', skill: 'Agent instructions', download: 'Download CLI',
+    mcp: 'Point the server at one authorized JSON bundle. Start with actoglyph_index. Restart the server after changing the bundle.',
+    docs: 'Bind a contract to a snapshot', prepare: 'Prepare layers in Figma',
+  },
+  zh: {
+    title: '一条命令，从设计到计划',
+    lead: '将设计智能体的示例文件交给编程智能体的规划工具。需要 Node.js 22.23.4 或更高版本。首次运行时会从 npm 下载工具，设计文件保留在本地。',
+    check: '查看 work.units。智能体可以开始处理 hero。两个布局的 contact 都在等待同一个决定，标识符为 contact-action。',
+    install: '在 Codex 或 Claude Code 中安装技能', skill: '智能体使用指南', download: '下载 CLI',
+    mcp: '指定一个已获授权的本地 JSON 文件。先调用 actoglyph_index。文件更改后请重启服务器。',
+    docs: '将契约关联到快照', prepare: '准备 Figma 图层',
+  },
 }[locale];
 
 const copy = {
   ru: {
-    title: ['Что будет', 'после клика?'],
-    lead: 'С Actoglyph ИИ-дизайнер записывает в Figma действия кнопок, ссылки, данные и анимацию. ИИ-разработчик читает их прямо из макета.',
-    tools: 'Инструменты для ИИ', press: 'Жми!', action: 'Открыть окно «Связаться»', close: 'Закрыть',
+    summary: 'Разбор по запросу · Как агент находит цель действия',
+    title: ['Два ИИ-агента.', 'Один контракт.'],
+    lead: 'ИИ-дизайнер связывает состояния, данные и анимацию со снимком Figma. Через Actoglyph ИИ-разработчик получает один файл и продолжает работу в новой сессии без истории переписки.',
+    tools: 'Запустить пример', press: 'Жми!', action: 'Открыть окно «Связаться»', close: 'Закрыть',
     dialog: 'Связаться', explanation: 'В имени кнопки указан адресат. Ищем окно с тем же идентификатором в макете.',
     result: 'Нашли. В этом примере нажатие открывает именно это окно.',
-    compare: 'Два экрана. Одна кнопка.', before: 'Без меток', after: 'С Actoglyph',
+    compare: 'Агент проверяет связь', before: 'Без меток', after: 'С Actoglyph',
     intro: 'Посмотрите, что увидит агент в слоях для компьютера и телефона. Переключите разметку и найдите цель кнопки.',
-    note: 'На обеих ширинах кнопка открывает одно и то же окно. Реализовать это действие предстоит разработчику.',
-    test: 'А если пропала сеть?', scenario: 'Поддержка недоступна, запрос не прошёл. Восстановите связь. Должно ли приложение само повторить запрос?',
-    change: 'Смените режим повтора и попробуйте ещё раз. Макет остался прежним, а в контракте поменялся переход между состояниями.',
+    note: 'На обеих ширинах агент видит одно и то же окно. Осталось реализовать переход и проверить его в приложении.',
+    test: 'Как агент различает две версии', scenario: 'На вид экраны одинаковы. В версии support-1 ИИ-разработчик должен предусмотреть ручной повтор запроса. В support-2 запрос повторяется автоматически при восстановлении связи.',
+    change: 'Сравните режимы и передайте один из пакетов агенту. Попросите его найти переход, от которого зависит реализация.',
     copy: 'Скопировать', copied: 'Скопировано', select: 'Выделить команду',
     tour: 'Разобрать учебный макет',
-      definitionTitle: 'Что такое Actoglyph?',
-      definition: 'Actoglyph — открытый язык описания интерфейсов. Метки в Figma задают связи между слоями. В контракте можно описать источник данных, переходы между состояниями и поведение при ошибке. Вместе со снимком макета эти решения можно передать другому агенту.',
-      companion: 'Методологию можно применять без плагина. Actoglyph Assistant — необязательный помощник в Figma для разметки и проверки поддерживаемых правил. Он не генерирует готовое приложение, а результат проверки исходного макета не заменяет проверку работающего интерфейса.',
-      companionLink: 'Actoglyph Assistant и способы проверки',
-      sourceLink: 'Официальная методология на GitHub · MIT',
-      primary: 'Подготовить макет',
+    definitionTitle: 'Что получает следующий агент',
+    definition: 'Actoglyph — открытый формат передачи дизайна между ИИ-агентами. В одном пакете JSON собраны снимок Figma, контракт поведения и привязка решений к слоям. Агент сверяет версию, находит зависимости и возвращает вопросы по идентификаторам.',
+    companion: 'Методологию можно применять без плагина. Actoglyph Assistant — необязательный помощник в Figma для разметки и проверки поддерживаемых правил. Он не генерирует готовое приложение, а результат проверки исходного макета не заменяет проверку работающего интерфейса.',
+    companionLink: 'Actoglyph Assistant и способы проверки',
+    sourceLink: 'Официальная методология на GitHub · MIT',
+    primary: 'Подключить агента',
   },
   en: {
-    title: ['What happens', 'after the click?'],
-    lead: 'With Actoglyph, a design agent writes actions, links, data and motion into Figma. A coding agent reads them straight from the design.',
-    tools: 'Tools for AI', press: 'Press!', action: 'Open the Contact dialog', close: 'Close',
+    summary: 'On demand · How an agent resolves an action',
+    title: ['Two AI agents.', 'One contract.'],
+    lead: 'An AI design agent ties states, data and motion to a Figma snapshot. Actoglyph gives a coding agent one file to pick up the work in a fresh session without the original chat.',
+    tools: 'Run the example', press: 'Press!', action: 'Open the Contact dialog', close: 'Close',
     dialog: 'Contact', explanation: 'The button name tells us which dialog to find. Look for an identical ID on a dialog layer.',
     result: 'Match found. In this example, the button opens this very dialog.',
-    compare: 'Two screens. One button.', before: 'No tags', after: 'With Actoglyph',
+    compare: 'Matching the target', before: 'No tags', after: 'With Actoglyph',
     intro: 'See what an agent reads in the desktop and mobile layers. Switch tags on and find the target of the button.',
-    note: 'At both widths the button opens the same dialog. The developer still needs to implement the action.',
-    test: 'What if the network drops?', scenario: 'Support is unreachable. The request failed. Restore the connection. Should the app retry on its own?',
-    change: 'Switch retry modes and try again. The design is identical. The contract changes which state comes next.',
+    note: 'The agent finds the same target at both widths. The action still needs implementation and runtime testing.',
+    test: 'How an agent tells revisions apart', scenario: 'The screens look identical. In support-1, the coding agent must implement a manual retry. In support-2 the request retries automatically when the connection returns.',
+    change: 'Compare both modes. Give the agent one bundle and ask it to identify the transition that determines the implementation.',
     copy: 'Copy', copied: 'Copied', select: 'Select command', tour: 'Explore a sample design',
-      definitionTitle: 'What is Actoglyph?',
-      definition: 'Actoglyph is an open language for describing interfaces. Figma tags connect layers. An authored contract describes data sources, state transitions and error handling. Pair it with a design snapshot to pass those decisions to another agent.',
-      companion: 'You can apply the methodology without a plugin. Actoglyph Assistant is the optional Figma companion for tagging and checking supported rules. It does not generate a finished application, and a source-design check does not replace testing the running interface.',
-      companionLink: 'Actoglyph Assistant and review options',
-      sourceLink: 'Official methodology on GitHub · MIT',
-      primary: 'Prepare a design',
+    definitionTitle: 'What the next agent gets',
+    definition: 'Actoglyph is an open format for passing designs between AI agents. One JSON bundle holds a Figma snapshot, a behavior contract and the mapping back to layers. The coding agent checks the revision, traces dependencies and returns open questions by ID.',
+    companion: 'You can apply the methodology without a plugin. Actoglyph Assistant is the optional Figma companion for tagging and checking supported rules. It does not generate a finished application, and a source-design check does not replace testing the running interface.',
+    companionLink: 'Actoglyph Assistant and review options',
+    sourceLink: 'Official methodology on GitHub · MIT',
+    primary: 'Connect an agent',
   },
   zh: {
-    title: ['点击之后', '会怎样？'],
-    lead: '借助 Actoglyph，AI 设计智能体把按钮动作、链接、数据和动效写入 Figma。编程智能体直接从设计稿中读取它们。',
-    tools: 'AI 工具', press: '按下！', action: '打开联系窗口', close: '关闭',
+    summary: '按需查看 · 智能体如何确定动作目标',
+    title: ['两个 AI 智能体。', '一份契约。'],
+    lead: '设计智能体将状态、数据和动效关联到 Figma 快照。通过 Actoglyph，编程智能体只需一个文件即可在新会话中继续工作，无需原始聊天记录。',
+    tools: '运行示例', press: '按下！', action: '打开联系窗口', close: '关闭',
     dialog: '联系我们', explanation: '按钮名称指向目标弹窗。查找带有相同标识符的弹窗图层。',
     result: '找到了。在这个示例中，点击按钮会打开当前弹窗。',
-    compare: '两个屏幕，一个按钮。', before: '不带标签', after: '使用 Actoglyph',
+    compare: '匹配动作目标', before: '不带标签', after: '使用 Actoglyph',
     intro: '查看智能体从桌面和移动端图层中读到的信息。开启标签，找到按钮的目标。',
-    note: '在两种宽度下，按钮都打开同一弹窗。开发者仍需实现该动作。',
-    test: '断网了怎么办？', scenario: '无法连接客服，请求失败。恢复网络后，应用应该自动重试吗？',
-    change: '切换重试模式，再试一次。设计没有改变，契约中规定的状态转换却变了。',
+    note: '在两种宽度下，智能体都能找到同一个弹窗。还需要实现该动作并测试实际运行效果。',
+    test: '智能体如何区分两个版本', scenario: '两个界面看起来完全相同。在 support-1 中，编程智能体需要实现手动重试。在 support-2 中，网络恢复后应自动重试。',
+    change: '比较两种模式，将其中一个文件交给智能体，请它找出决定实现方式的状态转换。',
     copy: '复制', copied: '已复制', select: '选择命令', tour: '探索设计示例',
-      definitionTitle: '什么是 Actoglyph？',
-      definition: 'Actoglyph是一种开放的界面设计语言。Figma 标签关联图层，契约描述数据来源、状态变化和错误处理。将设计快照和这些决定一起交给下一个智能体。',
-      companion: '无需插件也能使用这套方法。Actoglyph Assistant 是可选的 Figma 助手，帮助标注并检查已支持的规则。它不会生成完整应用，对源设计的检查也不能代替对运行中界面的验证。',
-      companionLink: 'Actoglyph Assistant 与检查方式',
-      sourceLink: 'GitHub 上的官方方法论 · MIT',
-      primary: '准备设计',
+    definitionTitle: '下一个智能体会收到什么',
+    definition: 'Actoglyph 是 AI 智能体之间交付设计的开放格式。一个 JSON 文件包含 Figma 快照、行为契约以及对应的图层映射。编程智能体核对版本、追踪依赖关系，并按标识符返回待确认的问题。',
+    companion: '无需插件也能使用这套方法。Actoglyph Assistant 是可选的 Figma 助手，帮助标注并检查已支持的规则。它不会生成完整应用，对源设计的检查也不能代替对运行中界面的验证。',
+    companionLink: 'Actoglyph Assistant 与检查方式',
+    sourceLink: 'GitHub 上的官方方法论 · MIT',
+    primary: '连接智能体',
   },
 }[locale];
 
@@ -102,28 +129,81 @@ const rays = Array.from({length: 32}, (_, i) => {
 <div class="bridge-home bridge-home-simple not-content">
   <section class="workbench" aria-labelledby="_top">
     <div class="spread">
-      <h1 id="_top">{copy.title[0]} <span>{copy.title[1]}</span></h1>
-      <button type="button" class="switch" aria-label={copy.action} aria-haspopup="dialog" aria-controls="contact-modal">
-        <span class="frames" aria-hidden="true">
-          {Array.from({ length: 6 }, (_, i) => (
-            <img src={base+'/key-'+i+'.webp'} width="1280" height="1280" fetchpriority={i ? 'low' : 'high'} alt="" />
-          ))}
-        </span>
-        <svg class="trace" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
-          <path d="M392 224h54l80-80V95M207 424h-59l-88 88v41"/>
-          <circle cx="392" cy="224" r="6"/><circle cx="207" cy="424" r="6"/>
-        </svg>
-        <span class="seal"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points={rays}/></svg>{copy.press}</span>
-        <span class="pin">contact-button</span>
-      </button>
-      <div class="pitch">
-        <p>{copy.lead}</p>
-        <div class="bridge-actions">
-          <a class="bridge-button bridge-button-primary" href={url('start/designer-quick-start/')}>{copy.primary}</a>
-          <a class="tool-link" href="#agents">{copy.tools}</a>
+      <div>
+        <h1 id="_top">{copy.title[0]} <span>{copy.title[1]}</span></h1>
+        <div class="pitch">
+          <p>{copy.lead}</p>
+          <div class="bridge-actions">
+            <a class="bridge-button bridge-button-primary" href={url('start/figma-handoff/')}>{copy.primary}</a>
+            <a class="tool-link" href="#agents">{copy.tools}</a>
+          </div>
         </div>
       </div>
+      <AgentExchange locale={locale} />
     </div>
+  </section>
+  <section class="spread" id="agents" aria-labelledby="agents-title">
+    <div>
+      <h2 id="agents-title">{agent.title}</h2>
+      <p><a href={url('start/figma-handoff/')}>{agent.install}</a></p>
+      <p><a href={repository + '/blob/main/.agents/plugins/marketplace.json'}>Codex</a> · <a href={repository + '/blob/main/.claude-plugin/marketplace.json'}>Claude Code</a></p>
+      <p><a href={'https://www.npmjs.com/package/actoglyph/v/' + pkg.version}>npm · {pkg.version}</a> · <a download href={base + '/actoglyph.tgz'}>.tgz</a> · <a download href={base + '/actoglyph.mcpb'}>MCPB</a></p>
+      <p><a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=actoglyph">MCP Registry</a> · <a href="https://mcpservers.org/servers/poliklot/actoglyph">mcpservers.org</a></p>
+    </div>
+    <div>
+      <p>{agent.lead}</p>
+      <div class="cli"><pre class="agent-command" tabindex="0"><code>{cli + ' demo auto | ' + cli + ' plan'}</code></pre><button type="button" data-copied={copy.copied} data-select={copy.select}>{copy.copy}</button></div>
+      <p>{agent.check}</p>
+      <p><a download href={base + '/actoglyph-mcp.mjs'}>MCP · stdio</a> · {agent.mcp}</p>
+      <div class="cli"><pre class="agent-command" tabindex="0"><code>{cli + ' mcp /absolute/path/to/bundle.json'}</code></pre><button type="button" data-copied={copy.copied} data-select={copy.select}>{copy.copy}</button></div>
+      <p><a download href={base + '/actoglyph.mjs'}>{agent.download}</a> · <a href={base + '/SKILL.md'}>{agent.skill}</a> · <a href={base + '/llms.txt'}>llms.txt</a> · <a href={base + '/agent.json'}>agent.json</a></p>
+      <p><a href={url('reference/transfer-contract/#contract-association')}>{agent.docs}</a></p>
+    </div>
+  </section>
+  <section class="experiment" aria-labelledby="lab-title">
+    <div class="spread">
+      <div>
+        <h2 id="lab-title">{copy.test}</h2>
+        <p>{copy.scenario}</p><p>{copy.change}</p>
+        <p><a href={url('start/visual-walkthrough/')}>{copy.tour}</a></p>
+      </div>
+      <BehaviorDemo locale={locale} />
+    </div>
+  </section>
+  <details class="workbench breakdown">
+    <summary>{copy.summary}</summary>
+    <section class="spread" aria-labelledby="compare-title">
+      <div>
+        <h2 id="compare-title">{copy.compare}</h2>
+        <p>{copy.intro}</p>
+        <button type="button" class="switch" aria-label={copy.action} aria-haspopup="dialog" aria-controls="contact-modal">
+          <span class="frames" aria-hidden="true">
+            {Array.from({ length: 6 }, (_, i) => (
+              <img src={base+'/key-'+i+'.webp'} width="1280" height="1280" loading="lazy" alt="" />
+            ))}
+          </span>
+          <svg class="trace" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+            <path d="M392 224h54l80-80V95M207 424h-59l-88 88v41"/>
+            <circle cx="392" cy="224" r="6"/><circle cx="207" cy="424" r="6"/>
+          </svg>
+          <span class="seal"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points={rays}/></svg>{copy.press}</span>
+          <span class="pin">contact-button</span>
+        </button>
+      </div>
+      <div class="specimen">
+        <div role="group" aria-labelledby="compare-title">
+          <button type="button" aria-pressed="true">{copy.before}</button>
+          <button type="button" aria-pressed="false">{copy.after}</button>
+        </div>
+        {[trees.beforeTree,trees.afterTree].map((tree,i) => (
+          <pre tabindex="0" hidden={!!i}>{tree.map(line => {
+            const [name, ...tags] = line.split(' [');
+            return <span>{name}{tags.map(tag => <b> [{tag}</b>)}{'\n'}</span>
+          })}</pre>
+        ))}
+        <p hidden>{copy.note}</p>
+      </div>
+    </section>
     <dialog id="contact-modal" aria-labelledby="modal-heading">
       <form method="dialog"><button aria-label={copy.close} autofocus>×</button></form>
       <h2 id="modal-heading">{copy.dialog}</h2>
@@ -132,57 +212,13 @@ const rays = Array.from({length: 32}, (_, i) => {
       <code>contact-modal [modal=<mark>contact-modal</mark>]</code>
       <p>{copy.result}</p>
     </dialog>
-  </section>
-  <section class="layers spread" aria-labelledby="compare-title">
-    <div>
-      <h2 id="compare-title">{copy.compare}</h2>
-      <p>{copy.intro}</p>
-      <p><a href={url('start/visual-walkthrough/')}>{copy.tour}</a></p>
-    </div>
-    <div class="specimen">
-      <div role="group" aria-labelledby="compare-title">
-        <button type="button" aria-pressed="true">{copy.before}</button>
-        <button type="button" aria-pressed="false">{copy.after}</button>
-      </div>
-      {[trees.beforeTree,trees.afterTree].map((tree,i) => (
-        <pre tabindex="0" hidden={!!i}>{tree.map(line => {
-          const [name, ...tags] = line.split(' [');
-          return <span>{name}{tags.map(tag => <b> [{tag}</b>)}{'\n'}</span>
-        })}</pre>
-      ))}
-      <p hidden>{copy.note}</p>
-    </div>
-  </section>
-  <section class="experiment" aria-labelledby="lab-title">
-    <div class="spread">
-      <div>
-        <h2 id="lab-title">{copy.test}</h2>
-        <p>{copy.scenario}</p><p>{copy.change}</p>
-      </div>
-      <BehaviorDemo locale={locale} />
-    </div>
-  </section>
-  <section class="spread" id="agents" aria-labelledby="agents-title">
-    <h2 id="agents-title">{agent.title}</h2>
-    <div>
-    <p><a href={url('start/figma-handoff/')}>{agent.install}</a></p>
-    <p><a href="https://www.npmjs.com/package/actoglyph/v/1.0.0">npm · 1.0.0</a> · <a download href={base + '/actoglyph.tgz'}>.tgz</a> · <a download href={base + '/actoglyph.mcpb'}>MCPB</a> · <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=actoglyph">MCP Registry</a></p>
-    <p><a href={repository + '/blob/main/.agents/plugins/marketplace.json'}>Codex</a> · <a href={repository + '/blob/main/.claude-plugin/marketplace.json'}>Claude Code</a></p>
-    <p>{agent.lead}</p>
-    <p><a download href={base + '/actoglyph.mjs'}>{agent.download}</a> · <a href={base + '/SKILL.md'}>{agent.skill}</a> · <a href={base + '/llms.txt'}>llms.txt</a> · <a href={base + '/agent.json'}>agent.json</a></p>
-    <div class="cli"><pre class="agent-command" tabindex="0"><code>node actoglyph.mjs demo auto | node actoglyph.mjs inspect hero</code></pre><button type="button" data-copied={copy.copied} data-select={copy.select}>{copy.copy}</button></div>
-    <p>{agent.check}</p>
-    <p><a download href={base + '/actoglyph-mcp.mjs'}>MCP · stdio</a> · {agent.mcp}</p>
-    <div class="cli"><pre class="agent-command" tabindex="0"><code>node actoglyph-mcp.mjs bundle.json</code></pre><button type="button" data-copied={copy.copied} data-select={copy.select}>{copy.copy}</button></div>
-    <p><a href={url('reference/transfer-contract/#contract-association')}>{agent.docs}</a></p>
-    </div>
-  </section>
+  </details>
   <section class="about" aria-labelledby="about-dfc-bridge">
     <div class="spread">
       <h2 id="about-dfc-bridge">{copy.definitionTitle}</h2>
       <p>{copy.definition}</p>
       <p>{copy.companion}</p>
-      <p><a href={url('check/')}>{copy.companionLink}</a><br/><a href={repository}>{copy.sourceLink}</a></p>
+      <p><a href={url('start/designer-quick-start/')}>{agent.prepare}</a><br/><a href={url('check/')}>{copy.companionLink}</a><br/><a href={repository}>{copy.sourceLink}</a></p>
     </div>
   </section>
 </div>
@@ -260,7 +296,7 @@ const rays = Array.from({length: 32}, (_, i) => {
   a { color: #00694f; text-underline-offset: .22em; text-decoration-thickness: .075em; }
   a:hover { text-decoration-thickness: .14em; }
   button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
-  :is(a, button, pre):focus-visible { outline: 3px solid var(--bridge-focus); outline-offset: 4px; }
+  :is(a, button, pre, summary):focus-visible { outline: 3px solid var(--bridge-focus); outline-offset: 4px; }
   .workbench { background: var(--iris); position: relative; isolation: isolate; overflow: clip; }
   .workbench::before {
     content: ''; position: absolute; inset: 0; z-index: -1;
@@ -269,10 +305,10 @@ const rays = Array.from({length: 32}, (_, i) => {
   }
   .workbench .spread {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    grid-template-rows: 1fr 1fr; gap: 0; padding-block: clamp(2.5rem,5vw,5rem);
+    gap: 3vw; padding-block: clamp(2.5rem,5vw,5rem);
     align-items: center;
   }
-  .workbench h1 { font-size: min(7.16vw, 6.48rem); line-height: .94; letter-spacing: -.041em; font-weight: 755; align-self: end; }
+  .workbench h1 { font-size: min(5.74vw, 5.2rem); line-height: 1; letter-spacing: -.041em; font-weight: 755; align-self: end; }
   h1 span { display: block; }
   :lang(en) h1 { font-size: min(6.25vw,5.7rem); }
   :lang(zh) :is(h1,h2) { line-height: 1.15; letter-spacing: -.035em; }
@@ -282,7 +318,7 @@ const rays = Array.from({length: 32}, (_, i) => {
   .bridge-actions .bridge-button { background: var(--ink); border: 2px solid var(--ink); color: white; border-radius: 2em; padding: .85em 1.5em; text-decoration: none; }
   .bridge-actions .bridge-button:hover { color: var(--ink); background: var(--acid); }
   .tool-link { color: var(--ink); text-decoration: underline; padding-block: .6em; }
-  .switch { padding: 0; position: relative; grid-area: 1 / 2 / 3; width: 100%; aspect-ratio: 1; isolation: isolate; touch-action: manipulation; }
+  .switch { padding: 0; position: relative; display: block; width: min(100%, 22rem); margin: 1.5rem auto 0; aspect-ratio: 1; isolation: isolate; touch-action: manipulation; }
   .frames, .frames img, .trace { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .frames img:not(:first-child) { visibility: hidden; }
   .frames::before {
@@ -299,6 +335,10 @@ const rays = Array.from({length: 32}, (_, i) => {
   @media (prefers-reduced-motion:no-preference) { .seal { transition: rotate .25s ease-out; } }
   dialog { margin: auto; width: min(92%,32rem); padding: clamp(1.2rem,4vw,2.4rem); color: var(--ink); background: var(--paper); border: 2px solid; box-shadow: .5rem .5rem var(--ink); }
   dialog::backdrop { background: rgb(16 38 32 / .57); }
+  summary { width: min(90%,82rem); margin: auto; padding-block: 1.4rem; cursor: pointer; font-weight: 640; }
+  .breakdown { border-bottom: 2px solid; }
+  .breakdown .spread { padding-top: 1rem; }
+  .experiment a { color: var(--acid); --bridge-focus: var(--acid); }
   .workbench dialog h2 { font-size: 2.2rem; }
   dialog button { float: right; line-height: 1; font-size: 2rem; inline-size: 44px; block-size: 44px; background: var(--iris); }
   .workbench dialog code { display: block; color: var(--ink); margin-top: 1em; background: none; font-size: .95rem; }
@@ -328,7 +368,7 @@ const rays = Array.from({length: 32}, (_, i) => {
     .switch { grid-area: auto; width: min(89%,24rem); justify-self: center; }
     .seal { font-size: clamp(1rem,4vw,1.25rem); width: 25%; }
     .pin { font-size: .875rem; bottom: 4%; left: -5%; }
-    .workbench h1 { font-size: min(13.45vw,5.8rem); }
+    .workbench h1 { font-size: min(11.45vw,5.6rem); }
     :lang(en) h1 { font-size: min(11.9vw,5.6rem); }
     .pitch { max-width: 32rem; margin-top: 1rem; }
     .bridge-actions { margin-top: 1.1rem; gap: .4rem 1rem; }
