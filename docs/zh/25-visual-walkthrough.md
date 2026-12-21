@@ -46,7 +46,7 @@
 </figure>
 <figure class="bridge-lesson-figure bridge-lesson-screenshot">
 <aside class="bridge-lesson-comment">
-<p><strong>前端:</strong> 短文案、图下按钮，都可以。</p>
+<p><strong>AI 前端:</strong> 短文案、图下按钮，都可以。</p>
 <img class="bridge-lesson-penguin" src="../../assets/tutorial/illustrations/handoff-penguin-frontend-display.png" width="216" height="274" alt="" aria-hidden="true" draggable="false" loading="lazy" />
 </aside>
 <img src="../../assets/tutorial/screenshots/figma-before-hero-mobile.png" width="344" height="632" alt="真实 Figma mobile-final-2 首屏局部：缩短的标题，两个按钮在插图之后，保留原始根节点名称" loading="lazy" />
@@ -54,7 +54,7 @@
 </figure>
 </div>
 
-文案、移位均待确认。
+需约定文案变体和移位。
 
 ## 2. 连起两个画面
 
@@ -194,7 +194,7 @@ Figma 各操作的连续录屏。自动逐字输入与剪切粘贴；光标不�
 
 <figure class="bridge-lesson-figure bridge-lesson-screenshot">
 <aside class="bridge-lesson-comment">
-<p><strong>后端:</strong> 卡片仍是示例，数据来源还需确认。</p>
+<p><strong>AI 后端:</strong> 卡片仍是示例，数据来源还需确认。</p>
 <img class="bridge-lesson-penguin" src="../../assets/tutorial/illustrations/handoff-penguin-backend-display.png" width="216" height="274" alt="" aria-hidden="true" draggable="false" loading="lazy" />
 </aside>
 <img src="../../assets/tutorial/screenshots/figma-final-overview.png" width="1560" height="1072" alt="真实 Figma 中准备好的 workshop 根节点，宽度为 1440 和 375 px，旁边是按钮状态 UI-kit 和 Modals" loading="lazy" />

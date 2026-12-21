@@ -16,9 +16,9 @@
         "zh": "docs/zh/00-designer-quick-start.md"
       },
       "sidebarLabel": {
-        "en": "Quick start",
-        "ru": "Быстрый старт",
-        "zh": "快速起步"
+        "en": "Prepare Figma layers",
+        "ru": "Подготовить слои в Figma",
+        "zh": "准备 Figma 图层"
       }
     },
     {
@@ -435,7 +435,7 @@
       },
       "description": {
         "en": "An AI design agent binds UI states, data and motion to a Figma snapshot. A coding agent reads that revision, plans independent work and returns missing decisions by ID. The agents can work in separate sessions.",
-        "ru": "ИИ-дизайнер связывает состояния интерфейса, данные и анимацию с конкретным снимком Figma. ИИ-разработчик читает эту версию, строит план и возвращает открытые вопросы с идентификаторами. Агенты могут работать в разных сессиях.",
+        "ru": "ИИ-дизайнер связывает состояния, данные и анимацию со снимком Figma. ИИ-разработчик читает эту версию в новой сессии, строит план и возвращает открытые вопросы с идентификаторами.",
         "zh": "AI 设计智能体将界面状态、数据和动效关联到特定的 Figma 快照。编程智能体读取该版本，规划可以独立开展的工作，并按标识符反馈待确认的问题。两个智能体可以在不同会话中工作。"
       }
     }

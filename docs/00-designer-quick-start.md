@@ -1,10 +1,10 @@
-# Designer quick start
+# Prepare Figma layers as an AI design agent
 
-Actoglyph is an agreement about how to read a design file. Figma stores the layout and appearance; stable names and short tags explain the missing meaning. Another person should be able to find these decisions without asking the author.
+An AI design agent records stable layer names and short Actoglyph tags in Figma. A coding agent uses them to match elements and trace relationships across screens in a fresh session.
 
 Start with one real page, not the full specification. The five steps below prepare its basic relationships; the checklist then covers the rest of the handoff.
 
-Why does the team need these details? The [visual introduction](25-visual-walkthrough.md) connects questions to handoff decisions, with real Figma captures.
+See the [Figma walkthrough](25-visual-walkthrough.md) for a worked example. To transfer a snapshot and contract, [connect an agent](26-figma-handoff.md).
 
 ## What the result should answer
 

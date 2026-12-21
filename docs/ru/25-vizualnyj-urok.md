@@ -46,7 +46,7 @@
 </figure>
 <figure class="bridge-lesson-figure bridge-lesson-screenshot">
 <aside class="bridge-lesson-comment">
-<p><strong>Frontend:</strong> Короче текст, кнопки под картинкой — можно.</p>
+<p><strong>ИИ · Frontend:</strong> Короче текст, кнопки под картинкой — можно.</p>
 <img class="bridge-lesson-penguin" src="../../assets/tutorial/illustrations/handoff-penguin-frontend-display.png" width="216" height="274" alt="" aria-hidden="true" draggable="false" loading="lazy" />
 </aside>
 <img src="../../assets/tutorial/screenshots/figma-before-hero-mobile.png" width="344" height="632" alt="Фрагмент настоящего скрина Figma: mobile-final-2, сокращённый заголовок и обе кнопки после картинки; имя корня сохранено" loading="lazy" />
@@ -54,7 +54,7 @@
 </figure>
 </div>
 
-Вариант текста и перенос пока не описаны. ИИ-разработчику нужно уточнить оба решения.
+Нужно согласовать вариант текста и описать перенос. ИИ-разработчик отметит оба вопроса.
 
 ## 2. Связали экраны
 
@@ -194,7 +194,7 @@ workshop [page=workshop] [route=/workshop] [bp=375] [view=default]
 
 <figure class="bridge-lesson-figure bridge-lesson-screenshot">
 <aside class="bridge-lesson-comment">
-<p><strong>Backend:</strong> Карточки пока примеры. Источник данных ещё согласуем.</p>
+<p><strong>ИИ · Backend:</strong> Карточки пока примеры. Источник данных ещё согласуем.</p>
 <img class="bridge-lesson-penguin" src="../../assets/tutorial/illustrations/handoff-penguin-backend-display.png" width="216" height="274" alt="" aria-hidden="true" draggable="false" loading="lazy" />
 </aside>
 <img src="../../assets/tutorial/screenshots/figma-final-overview.png" width="1560" height="1072" alt="Подготовленные корни workshop на 1440 и 375 px рядом с UI-kit со состояниями кнопок и Modals в настоящей Figma" loading="lazy" />

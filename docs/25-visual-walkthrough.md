@@ -46,7 +46,7 @@ Two more “looks better on mobile” decisions:
 </figure>
 <figure class="bridge-lesson-figure bridge-lesson-screenshot">
 <aside class="bridge-lesson-comment">
-<p><strong>Frontend:</strong> Shorter text, buttons below the image—allowed.</p>
+<p><strong>AI · Frontend:</strong> Shorter text, buttons below the image—allowed.</p>
 <img class="bridge-lesson-penguin" src="../assets/tutorial/illustrations/handoff-penguin-frontend-display.png" width="216" height="274" alt="" aria-hidden="true" draggable="false" loading="lazy" />
 </aside>
 <img src="../assets/tutorial/screenshots/figma-before-hero-mobile.png" width="344" height="632" alt="Native Figma mobile-final-2 hero detail: shortened heading, both controls after the illustration, original root label retained" loading="lazy" />
@@ -54,7 +54,7 @@ Two more “looks better on mobile” decisions:
 </figure>
 </div>
 
-The copy variant and the move are both missing. The coding agent needs clarification on each.
+Agree on the copy variant and describe the move. The coding agent needs both decisions.
 
 ## 2. Connected the screens
 
@@ -194,7 +194,7 @@ Page 02 shows this solution with UI-kit and Modals.
 
 <figure class="bridge-lesson-figure bridge-lesson-screenshot">
 <aside class="bridge-lesson-comment">
-<p><strong>Backend:</strong> The cards are examples. The data source still needs agreement.</p>
+<p><strong>AI · Backend:</strong> The cards are examples. The data source still needs agreement.</p>
 <img class="bridge-lesson-penguin" src="../assets/tutorial/illustrations/handoff-penguin-backend-display.png" width="216" height="274" alt="" aria-hidden="true" draggable="false" loading="lazy" />
 </aside>
 <img src="../assets/tutorial/screenshots/figma-final-overview.png" width="1560" height="1072" alt="Prepared workshop roots at 1440 and 375 px beside UI-kit button states and Modals in actual Figma" loading="lazy" />
