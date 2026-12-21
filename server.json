@@ -2,18 +2,18 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Poliklot/actoglyph",
   "title": "Actoglyph",
-  "description": "Read a local Figma handoff to check interactions, data, motion and blockers before coding.",
+  "description": "Pass Figma behavior from an AI design agent to a coding agent. Plan work and flag missing decisions.",
   "repository": {
     "url": "https://github.com/Poliklot/actoglyph",
     "source": "github"
   },
   "websiteUrl": "https://poliklot.github.io/actoglyph/",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "actoglyph",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "transport": { "type": "stdio" },
       "packageArguments": [
         { "type": "positional", "value": "mcp" },

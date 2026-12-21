@@ -1,7 +1,7 @@
 {
   "name": "actoglyph",
-  "version": "1.0.0",
-  "description": "Read a Figma handoff locally. Check links, interactions, data, motion and unresolved decisions before writing UI code.",
+  "version": "1.0.1",
+  "description": "Pass a Figma contract from an AI design agent to a coding agent. Bind the snapshot, inspect evidence and plan independent work locally.",
   "author": {
     "name": "Poliklot",
     "url": "https://github.com/Poliklot"

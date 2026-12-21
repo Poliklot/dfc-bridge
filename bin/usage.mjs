@@ -1,7 +1,7 @@
 // Published by both the downloadable CLI and agent.json.
 export const usage = {
   example: [['demo','auto'], ['inspect','hero']],
-  purpose: 'Read a Figma design handoff before coding. Check recorded interactions, data, motion and unresolved button targets.',
+  purpose: 'Pass a Figma design contract between AI agents. Bind a snapshot, inspect exact identities and plan implementation around unresolved decisions.',
   runtime: 'node >=22.23.4',
   commands: ['demo auto', 'demo manual', 'inspect', 'inspect <bridgeKey>', 'plan', 'plan <bridgeKey>', 'bind', 'draft', '--help'],
   inputs: {
