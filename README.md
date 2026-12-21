@@ -6,48 +6,38 @@
   </picture>
 </h1>
 
-## What happens after the click? The design tells you.
+## Figma to code, from one AI agent to another
 
-Actoglyph is an open design language for AI agents. A design agent connects Figma layers to actions, links, states, data and motion. The next agent can read those decisions and spot open questions before writing code.
+**Actoglyph is an open format for passing Figma designs between AI agents.** An AI design agent binds UI states, data sources, motion and unresolved decisions to a specific Figma snapshot. A coding agent takes one JSON bundle into a fresh session, checks the revision and plans implementation without the original chat history.
 
-Actoglyph Assistant v1.0.0 keeps the same Figma plugin ID. The Community listing may still show an earlier name or version.
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/poliklot/actoglyph)
 
-[Actoglyph Assistant](https://www.figma.com/community/plugin/1654485530503673254) is the optional companion Figma plugin for tagging and checking supported rules. The methodology works without it; a source-design check does not generate or certify a working application.
+[Agent setup](https://poliklot.github.io/actoglyph/en/start/figma-handoff/) · [Русский](README.ru.md) · [中文](https://poliklot.github.io/actoglyph/zh/start/figma-handoff/)
 
-Languages: [English](README.md) · [Русский](README.ru.md) · [中文快速入门](docs/zh/00-designer-quick-start.md)
+## Run a handoff
 
-**Documentation site:** [poliklot.github.io/actoglyph](https://poliklot.github.io/actoglyph/)
-
-## Read a Figma handoff with a coding agent
-
-[Set up the Figma handoff skill](docs/26-figma-handoff.md) to check which actions a coding agent can implement and which still need a decision. With Node.js 22.23.4 or newer, preview the public skill from a project directory before installing it.
+Use Node.js 22.23.4 or newer with network access for the first npm download. The first command supplies a synthetic design agent bundle. The second returns the coding agent’s plan.
 
 ```sh
-npx skills@1.11.0 add Poliklot/actoglyph --list
+npx -y actoglyph@1.0.1 demo auto | npx -y actoglyph@1.0.1 plan
 ```
 
-From this checkout with Node.js 22.23.4 or newer, run the synthetic example offline. Change `auto` to `manual` to see how the retry decision changes. Use `inspect` without a key to list identities and open questions.
-
-```sh
-node bin/actoglyph.mjs demo auto | node bin/actoglyph.mjs inspect hero
-```
-
-For local MCP, run `npm ci`, `npm run content:sync` and `node scripts/agent-build.mjs` in that order. Configure the client to launch `node` with the absolute paths to `public/actoglyph-mcp.mjs` and one approved bundle. The client can discover the index, plan independent work, inspect an identity and preview an authored change. Restart when the bundle changes. The server reads one file and never writes to Figma.
-
-[MCP server](bin/actoglyph-mcp.mjs) · [MCPB](https://poliklot.github.io/actoglyph/actoglyph.mcpb) · [npm 1.0.0](https://www.npmjs.com/package/actoglyph/v/1.0.0) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=actoglyph) · [Codex](.agents/plugins/marketplace.json) · [Claude Code](.claude-plugin/marketplace.json) · [SKILL.md](skills/actoglyph/SKILL.md) · [CLI](bin/actoglyph.mjs) · [JSON Schema](validator/bridge.schema.json)
+In `work.units`, the agent can start `hero` within the declared dependencies. It keeps `contact` blocked. Both layouts share `contact-action`, so the agent can raise one question with both source references.
 
 ## Where to start
 
-Do not read the documentation front to back. Choose your task:
-
-| I want to… | Start here | Then use |
+| Agent task | Input | Result |
 | --- | --- | --- |
-| prepare a design for the first time | **[Designer quick start](docs/00-designer-quick-start.md)** | [Actoglyph by example](examples/README.md) |
-| review a design before handoff | **[Designer checklist](docs/17-designer-checklist.md)** | [Full preflight review](docs/08-preflight-checklist.md) |
-| resolve one specific question | **[Example catalog](examples/README.md)** | [Tag grammar](docs/13-tag-grammar.md) |
-| build a validator or adapter | **[Transfer contract](docs/04-transfer-contract.md)** | [Validation and autochecks](docs/11-validation-and-autochecks.md) |
+| [AI design agent](docs/00-designer-quick-start.md) prepares a handoff | Snapshot, authored contract and context mapping | `bind` links decisions to one revision |
+| [Coding agent](docs/26-figma-handoff.md) plans implementation | One authorized JSON bundle | `inspect` lists identities and `plan` maps dependencies and blockers |
+| Agent reviews a change | Pinned revision and proposed behavior record | `draft` previews a change before writing |
 
-> **Recommended designer path:** quick start → matching example → checklist. The full specification is reference material, not a prerequisite.
+For MCP, configure `npx -y actoglyph@1.0.1 mcp /absolute/path/to/bundle.json`. Start with `actoglyph_index` and `actoglyph_plan`. The server reads only the selected file. Restart and replan after a change. A screenshot or plain Figma URL alone cannot supply the linked bundle.
+
+[MCP server](bin/actoglyph-mcp.mjs) · [MCPB](https://poliklot.github.io/actoglyph/actoglyph.mcpb) · [npm 1.0.1](https://www.npmjs.com/package/actoglyph/v/1.0.1) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=actoglyph) · [Codex](.agents/plugins/marketplace.json) · [Claude Code](.claude-plugin/marketplace.json) · [SKILL.md](skills/actoglyph/SKILL.md) · [CLI](bin/actoglyph.mjs) · [JSON Schema](validator/bridge.schema.json)
+
+<details>
+<summary>Example on request — verify a target across two layouts</summary>
 
 ## Minimal example
 
@@ -67,6 +57,8 @@ home [page=home] [route=/] [bp=375] [view=default]
 
 Now the reader can see that `contact-button` is the same control at both widths and should open `contact-modal`. Figma still holds the actual layout. The action tag declares the intended behavior; it does not wire up a prototype or implement the modal. This tree is a naming excerpt, not a complete handoff: modal states, closing behavior, and layout still need to be prepared and checked.
 
+</details>
+
 ## Core idea
 
 Use the information where it belongs:
@@ -79,9 +71,7 @@ By default, the same element keeps its key and logical parent across prepared wi
 
 ## Why Actoglyph exists
 
-A picture shows how an interface looks. It does not reliably say whether two buttons are the same control, whether a mobile layout changes the content, or what should happen after a click. Actoglyph makes those decisions explicit so another person or tool can implement and check them.
-
-Actoglyph is not tied to any specific platform. It does not prescribe a particular framework, CMS, visual editor, runtime, or design-to-code tool. Target adapters may map the same contract to HTML/CSS, React, Vue, mobile UI, internal tools, or any other implementation surface.
+A coding agent can trace a decision to its source, find the affected scope and ask for missing evidence. When the snapshot or contract changes, it can plan again. Test the running application separately.
 
 <figure class="bridge-lesson-figure bridge-lesson-diagram">
 <img src="assets/tutorial/diagrams/dfc-bridge-coverage-map-en.svg" alt="Design and contract lead to separate source-check and implementation/runtime-QA paths" loading="lazy" width="481" height="947" />
@@ -132,7 +122,7 @@ Actoglyph is not tied to any specific platform. It does not prescribe a particul
 
 ## Tooling
 
-Actoglyph is a methodology, not a tool or a platform adapter. You can apply it without a plugin.
+AI agents can use the format through the CLI, MCP or the portable skill. The Figma plugin is optional.
 
 [Actoglyph Assistant](https://www.figma.com/community/plugin/1654485530503673254) is the optional companion Figma plugin. Its installable build is public in Figma Community, while its implementation repository is private. The methodology, documentation, schemas, checklists, and rule catalog in this repository remain open under MIT.
 
